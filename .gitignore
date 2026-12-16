@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+*.pyc
+runs/
+.cache/
+audio/
+public/
+manifest.json
+public_manifest.json
+models/*
+!models/whisper_features.py
