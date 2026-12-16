@@ -1,0 +1,14 @@
+[voxlock] en_clean_passthrough RTF=0.489 WER 0.0->0.0 before='And so my fellow Americans, ask not what your country can do for you, ask what you can do for your country.' after='And so my fellow Americans ask not what your country can do for you,  ask what you can do for your country.'
+[voxlock] en_overlap_zh_-6dB RTF=0.488 WER 0.182->0.091 before='And so my fellow Merrick,  at 9.5.  What your country can do for you  at what you can do for your country.' after='And so my fellow America asked not what your country can do for you  Ask what you can do for your country'
+[voxlock] en_overlap_zh_0dB RTF=0.484 WER 0.864->0.091 before='And so my job is to find a job at 5.5.  And so my job is to find a job at 5.5.' after='And so my fellow America asked not what your country can do for you,  ask what you can do for your country.'
+[voxlock] en_overlap_en2_-6dB RTF=0.489 WER 0.864->0.0 before='And so my soul America.  The devil truth in God for the boy.  Ask and be tempted him that 15 pieces of history can do for you.  And what you can do for your country.' after='And so my fellow Americans ask not what your country can do for you,  ask what you can do for your country.'
+[voxlock] en_overlap_en2_0dB RTF=0.501 WER 1.0->0.0 before='And so my travel teeth thin called for the boy and presented him with fifty pieces of glue  The travel teeth thin called for the boy' after='And so my fellow Americans ask not what your country can do for you,  ask what you can do for your country.'
+[voxlock] zh_clean_passthrough RTF=0.502 CER 0.077->0.077 before='放时间早上九点至下午五点' after='放时间早上九点至下午五点'
+[voxlock] zh_overlap_jfk_-6dB RTF=0.512 CER 0.154->0.077 before='饭时间早上九点至下午五点' after='放时间早上九点至下午五点'
+[voxlock] zh_overlap_jfk_0dB RTF=0.515 CER 0.154->0.077 before='饭时间早上九点至下午五点' after='放时间早上九点至下午五点'
+[voxlock] zh_overlap_en2_-6dB RTF=0.514 CER 0.154->0.154 before='饭时间早上九点至下午五点' after='饭时间早上九点至下午五点'
+[voxlock] background_only_zh_jfk_enroll RTF=0.494 WER 0.955->0.955 before="Time for breakfast at 9 o'clock." after="Time for breakfast at 9 o'clock, sleep at 5 o'clock."
+[voxlock] background_only_en2_jfk_enroll RTF=0.489 WER 1.045->1.136 before='The tribal chief thin called for the boy and presented him with fifty pieces of gold.  The tribal chief thin called for the boy.' after="The driver's teeth and car part of the bus and presented him with some pieces of cool.  The driver's teeth and car part of the bus."
+[voxlock] background_only_zh_en2_enroll RTF=0.48 WER 1.0->1.0 before="Open the clock, find 9 o'clock, and sleep at 5 o'clock." after='5.'
+[voxlock] rtf_4threads=0.652
+[voxlock] timeline_babble_zh_-6dB silero_only gap_fp=0.495 rec=0.612 -> voxlock+silero gap_fp=0.495 rec=0.616 F1=0.672 segments=[[0.74, 3.2], [4.29, 6.85], [7.9, 10.08]]

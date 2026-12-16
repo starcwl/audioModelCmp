@@ -191,7 +191,7 @@ RNNoise 确实把波形 SNR 抬高约 4–6dB（听感更干净），但三家 A
 
 **Easy-Turn（西北工业大学 ASLP + 华为）——纸面，未实测。** 仓库 github.com/ASLP-lab/Easy-Turn，权重 HF ASLP-lab/Easy-Turn，代码与权重 Apache-2.0，论文 arXiv:2509.23938。Whisper-Medium 编码器 + adaptor + Qwen2.5-0.5B 生成式四状态判停（complete/incomplete/backchannel/wait）并同时输出 ASR 转写；中文主力（1,145 小时训练），英文未经官方实证。权重 checkpoint.pt 3.45GB pickle、无 ONNX，官方推理为 WeNet 批处理 + 单卡 GPU（RTX 4090 延迟 263ms、显存 2559MB、自建集四状态准确率 91–98%，均为自报）。本机无 GPU/内存约 6GB 不适合，未下载未实测。定位：GPU 服务器上的中文语义判停（尤其 backchannel/wait 区分是 Smart Turn 没有的），不是 CPU 实时组件；判停榜列为 GPU 场景候选，不动 CPU 榜序。
 
-**VoxLock——纸面，未实测（安全拦截待批准）。** 仓库 github.com/arbazsiddiqui/voxlock，权重 HF arbazsiddiqui/voxlock，代码与权重 Apache-2.0，论文 arXiv:2610.40727。27M 因果 BSRNN 目标说话人提取，输出隔离后音频波形；免预注册（自动取通话前 15s 声纹，也可传 ≥3s sample），算法延迟 24ms；ONNX int8 两文件合计约 74MiB，pip 依赖仅 numpy/onnxruntime 等、无需 torch，官方单线程 RTF 0.77。自报 Krisp 基准 WER 4.95%、背景词泄漏 0.11/min（未独立验证）；训练为英文（LibriSpeech+AMI），中文无官方数据。本次探针在下载 wheel 核查时被执行安全检查拦截、未获批准运行，故未实测、未接入 bench。定位：与 §4.5 CAM++ 门控互补——门控解决「谁触发」，VoxLock 解决「把目标人声分离出来送 ASR」，且免注册；中文效果与重叠场景表现待批准后实测，暂列抗干扰榜纸面候选（TSE 路线里体积/因果性/部署形态目前最接近可用）。
+**VoxLock——原纸面（安全拦截待批准），后经用户批准已实测，见 §4.7。** 仓库 github.com/arbazsiddiqui/voxlock，权重 HF arbazsiddiqui/voxlock，代码与权重 Apache-2.0，论文 arXiv:2610.40727。27M 因果 BSRNN 目标说话人提取，输出隔离后音频波形；免预注册（自动取通话前 15s 声纹，也可传 ≥3s sample），算法延迟 24ms；ONNX int8 两文件合计约 74MiB，pip 依赖仅 numpy/onnxruntime 等、无需 torch，官方单线程 RTF 0.77。自报 Krisp 基准 WER 4.95%、背景词泄漏 0.11/min（未独立验证）；训练为英文（LibriSpeech+AMI），中文无官方数据。本次探针在下载 wheel 核查时被执行安全检查拦截、未获批准运行，故未实测、未接入 bench。定位：与 §4.5 CAM++ 门控互补——门控解决「谁触发」，VoxLock 解决「把目标人声分离出来送 ASR」，且免注册；中文效果与重叠场景表现待批准后实测，暂列抗干扰榜纸面候选（TSE 路线里体积/因果性/部署形态目前最接近可用）。
 
 **nomo-pvad（涂鸦智能 Tuya Nomo）——纸面，未实测。** 官方只发 HF TuyaNomo/nomo-pvad（未找到官方 GitHub），代码与权重 Apache-2.0。18.16M 参数单网络融合 VAD + 目标说话人判别，中英支持；必须注册音（建议 ≥10s），16kHz 按 160ms chunk 输出 P(target)，默认阈值 0.7。权重 nomo_pvad.pt 约 35MB，但推理依赖 torch+torchaudio+librosa+modelscope 全套且首次运行另下 ERes2NetV2 注册模型，本机依赖重、未实测；sherpa-onnx 有第三方 ONNX 集成 PR（非官方，保真度未核实）。定位：与 CAM++ 门控同类但帧级融合、理论延迟更低，中文对口；值得在装 torch 或 ONNX 路线核实后与 §4.5 门控同口径对比，暂列判停榜纸面候选。
 
@@ -199,7 +199,31 @@ RNNoise 确实把波形 SNR 抬高约 4–6dB（听感更干净），但三家 A
 
 **RightNow Duplex 小权重单独可跑性——代码核实，未实测。** encoder（155MB）+ controller（356MB）可逐个下载、成对脱离 Step-Audio 底座在 CPU 路径运行（依赖 torch+numpy+safetensors），输入 caller/agent 双路 16kHz 80ms 帧，输出 WAIT/START/STOP/BACKCHANNEL 四类概率；controller 单独不能吃原始音频。官方自陈它判不好 START（precision 0.566），正式系统只用它分 STOP vs BACKCHANNEL，轮次结束靠底座 yes/no judge；英文合成数据训练、中文未验证；CPU 实时性（80ms/步预算）未实测存疑。本机无 torch 未实测。完整系统仍需 33B 底座+GPU，全双工榜第 6 不变；小权重价值在「打断/附和声学裁判」可独立复用，英文场景可考虑，中文不可假设。
 
-**对排名的影响**：三榜榜首不变。判停榜第 1 名组合 Smart Turn 由纸面转实测（加噪不敏感、中文完整句高分，短片段与非 VAD caveat 明确）；新增纸面候选 Easy-Turn（GPU 中文四状态）、nomo-pvad（帧级个性化 VAD）、KE-SemanticVAD（文本裁判）。抗干扰榜新增 VoxLock 为 TSE 纸面候选（免注册、ONNX 轻量，待批准实测中文/重叠）。全双工榜不变，RightNow 小权重可独立跑的事实补入 §4.4 定位。
+**对排名的影响**：三榜榜首不变。判停榜第 1 名组合 Smart Turn 由纸面转实测（加噪不敏感、中文完整句高分，短片段与非 VAD caveat 明确）；新增纸面候选 Easy-Turn（GPU 中文四状态）、nomo-pvad（帧级个性化 VAD）、KE-SemanticVAD（文本裁判）。抗干扰榜新增 VoxLock 为 TSE 候选（后已实测中文/重叠，见 §4.7，列第 3）。全双工榜不变，RightNow 小权重可独立跑的事实补入 §4.4 定位。
+
+### 4.7 VoxLock 实测增补（2026-12-16，用户批准后）
+
+跑法：未安装/运行其 pip wheel（触发执行安全检查），改用已装 sherpa-onnx 2.0.4 内置 VoxLock denoiser
+跑官方 release 的 enroll.onnx（12,476,014 B）+ chunk_int8.onnx（66,608,910 B），Apache-2.0，
+init 自动下载（幂等）。注册音：JFK[8:11] 3s / 中文句[0:4] 4s / en2[0:4] 4s（中文注册音取自目标同一录音，偏乐观）。
+原始数据 `results/voxlock_results.json`，逐样本转写在报告与 `results/logs/VoxLock.log`。
+
+- **重叠提取（核心卖点，成立）**：英文 JFK 目标 + 中文干扰全重叠 −6dB/0dB，faster-whisper base
+  WER 提取前 0.23–0.96（两次运行 Whisper 本身有波动）→ 提取后 0.091/0.091；+ 英文干扰 −6dB/0dB
+  WER 0.864/1.0 → 0.0/0.0。中文目标 + JFK 干扰 −6dB/0dB，SenseVoice CER（参考「开放时间早上九点至下午五点」，
+  假设值）0.154 → 0.077；+ 英文干扰 −6dB CER 0.154 → 0.154（1 字之差，小样本）。英文训练、中文无官方数据，
+  但中文目标提取可用。
+- **干净直通无失真**：英文干净 WER 0→0，中文干净 CER 0.077→0.077（与未处理相同）。
+- **纯背景抑制不可靠（与官方泄漏指标有出入，配对依赖）**：无目标时英文背景（JFK 注册）RMS 0.173→0.009、
+  中文背景（en2 注册）0.133→0.010，压掉约 95%，但残余仍能被 Whisper 转出整句；中文背景 + JFK 注册音时
+  完全不压（RMS 0.133→0.143，转写完整泄漏）。时间轴背景人声 −6dB（间隙非重叠）VoxLock→Silero
+  静音误触发率 0.495，与 Silero 单独相同，CAM++ 门控同条件为 0.0。**结论：VoxLock 管重叠分离、不管触发，
+  不能替代 CAM++ 门控，两者互补。**官方 Krisp 泄漏 0.11 词/min 在本小样本的这一配对上未复现。
+- **速度**：单线程 RTF 约 0.48–0.50（官方称单线程可实时，量级一致）；4 线程 RTF 0.68 反而更慢
+  （int8 线程竞争），部署用 1 线程。加载约 2.4s。
+
+**对排名的影响**：抗干扰榜 VoxLock 由纸面候选升为第 3（重叠人声专科，实测），Paraformer/FireRedASR、
+DeepFilterNet3/MossFormer2、RNNoise、tiny 顺延；判停组合不变（触发仍靠 Silero+CAM++ 门控）。
 
 ---
 
@@ -208,10 +232,11 @@ RNNoise 确实把波形 SNR 抬高约 4–6dB（听感更干净），但三家 A
 ### 抗干扰榜（ASR 鲁棒性 + 增强，实测为主）
 1. **faster-whisper base**（实测 0–10dB 全程最佳；再往上 small/medium 纸面更强）— 通用抗噪 ASR 首选，MIT。
 2. **SenseVoice-Small**（实测 -5dB 反超、中文可用、带情感/事件标签；中高 SNR 英文不如 base）— 中文+多语种+标签场景。
-3. **Paraformer / FireRedASR2**（纸面中文精度更高，CER 约 3–4.6% 级）— 纯中文转写精度优先时选，未实测。
-4. **DeepFilterNet3 / MossFormer2_SE**（纸面增强质量第一梯队，协议宽松）— 给人听/录音清理，未实测；喂 ASR 前必须自测。
-5. **RNNoise**（实测：听感 SNR +6dB 但伤 ASR）— 只用于人耳链路/通话降噪，极轻量。
-6. faster-whisper tiny（实测抗噪明显弱于 base）— 只在算力极紧时用。
+3. **VoxLock**（实测重叠提取：英文目标 0dB 全重叠 WER→0–0.091，中文目标 CER 0.154→0.077，干净直通无失真，RTF 约 0.49；Apache-2.0）— 背景人声/重叠说话专科，提取后送 ASR；纯背景抑制配对依赖、不能替代 CAM++ 门控管触发，见 §4.7。
+4. **Paraformer / FireRedASR2**（纸面中文精度更高，CER 约 3–4.6% 级）— 纯中文转写精度优先时选，未实测。
+5. **DeepFilterNet3 / MossFormer2_SE**（纸面增强质量第一梯队，协议宽松）— 给人听/录音清理，未实测；喂 ASR 前必须自测。
+6. **RNNoise**（实测：听感 SNR +6dB 但伤 ASR）— 只用于人耳链路/通话降噪，极轻量。
+7. faster-whisper tiny（实测抗噪明显弱于 base）— 只在算力极紧时用。
 
 ### 判停/轮次榜（实测 VAD + 纸面判停模型）
 1. **Silero VAD + Smart Turn v3.2 组合**（Silero 实测抗噪零误触发；Smart Turn 已实测：完整句 0.86–0.98、截断句 0.07–0.18、加噪不敏感，见 §4.6）— 生产默认。纸面候选：Easy-Turn（GPU 中文四状态）、nomo-pvad（帧级个性化 VAD，torch 重依赖）、KE-SemanticVAD（ASR 后文本裁判）。
@@ -232,13 +257,13 @@ RNNoise 确实把波形 SNR 抬高约 4–6dB（听感更干净），但三家 A
 
 ### 总推荐（按场景）
 - **中文语音助手/客服（级联）**：Silero VAD（或实测后换 FireRedVAD）+ Smart Turn 判停 + Paraformer/FireRedASR（中文）或 faster-whisper base/small（多语种抗噪）+ LLM + TTS；增强只进人耳链路，不进 ASR 链路。
-- **嘈杂环境**：Silero 阈值调高 + min_silence 拉长防误触发；背景人声场景加 CAM++ embedding 门控（实测误触发 0.40–0.50→0–0.046，见 §4.5）或 FireRedChat pVAD；重叠说话才需要 TSE 分离（ClearerVoice/WeSep，纸面）。
+- **嘈杂环境**：Silero 阈值调高 + min_silence 拉长防误触发；背景人声场景加 CAM++ embedding 门控（实测误触发 0.40–0.50→0–0.046，见 §4.5）或 FireRedChat pVAD；重叠说话上 VoxLock 提取送 ASR（实测，§4.7），触发仍靠 CAM++ 门控。
 - **全双工探索**：有 GPU 先试 MiniCPM-o 4.5（中文）/ Moshi（英文低延迟）；无 GPU 或要商用可控，级联方案仍是正解。
 - **端侧/嵌入式**：TEN VAD（注意协议）或 Silero ONNX + RNNoise/GTCRN 降噪（人耳链路）。
 
 ## 六、局限与未实测清单
 - 实测样本小（英文 1 句 11s、中文 1 句），WER/F1 只作相对比较，不能当基准分数引用；VAD 真值含段内停顿，召回被低估。
-- 未实测：Easy-Turn（3.45GB/GPU 路径）、VoxLock（安全拦截待批准）、nomo-pvad（torch 重依赖）、KE-SemanticVAD（纯文本/988MB）、RightNow 小权重（无 torch）、DeepFilterNet、MossFormer/ClearerVoice、Paraformer、FireRedASR/VAD、FSMN-VAD、LiveKit/TEN 判停（Smart Turn 已于 §4.6 实测）、pyannote、全部全双工模型、AEC、目标说话人提取（TSE 本体）；embedding 门控已增补实测（§4.5，目标 1 人/干扰 2 人小样本）。原因：无 GPU / 需 torch 大依赖 / 模型体积与内存限制；已如实标注纸面。
+- 未实测：Easy-Turn（3.45GB/GPU 路径）、nomo-pvad（torch 重依赖）、KE-SemanticVAD（纯文本/988MB）、RightNow 小权重（无 torch）、DeepFilterNet、MossFormer/ClearerVoice、Paraformer、FireRedASR/VAD、FSMN-VAD、LiveKit/TEN 判停（Smart Turn 已于 §4.6 实测）、pyannote、全部全双工模型、AEC、ClearerVoice/WeSep 等 TSE（VoxLock 已实测 §4.7）；embedding 门控已增补实测（§4.5，目标 1 人/干扰 2 人小样本）。原因：无 GPU / 需 torch 大依赖 / 模型体积与内存限制；已如实标注纸面。
 - TEN VAD 官方 Python 包在本机缺 libc++ 无法加载，改用 sherpa-onnx 运行时跑同一 ONNX 权重，状态平滑逻辑与官方包可能有差异。
 - 协议信息来自二手汇总与模型卡摘录，商用前逐个核对权重 LICENSE。
 

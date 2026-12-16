@@ -1,0 +1,230 @@
+{
+ "model": "VoxLock enroll+chunk_int8 ONNX via sherpa-onnx OfflineSpeechDenoiser (Apache-2.0)",
+ "weights_bytes": {
+  "enroll": 12476014,
+  "chunk_int8": 66608910
+ },
+ "enrollment": "JFK speech[8:11] 3.0s / zh[0:4] 4.0s (zh enroll from same recording as target: optimistic)",
+ "zh_reference_assumed": "开放时间早上九点至下午五点",
+ "cases": [
+  {
+   "case": "en_clean_passthrough",
+   "note": "clean target only: distortion check",
+   "audio_s": 11.0,
+   "voxlock_rtf_1thread": 0.489,
+   "voxlock_s": 5.37,
+   "rms_in": 0.201,
+   "rms_out": 0.2152,
+   "err_before": 0.0,
+   "text_before": "And so my fellow Americans, ask not what your country can do for you, ask what you can do for your country.",
+   "err_after": 0.0,
+   "text_after": "And so my fellow Americans ask not what your country can do for you,  ask what you can do for your country.",
+   "err_metric": "WER"
+  },
+  {
+   "case": "en_overlap_zh_-6dB",
+   "note": "JFK target + zh interferer overlapped",
+   "audio_s": 11.0,
+   "voxlock_rtf_1thread": 0.488,
+   "voxlock_s": 5.37,
+   "rms_in": 0.226,
+   "rms_out": 0.2144,
+   "err_before": 0.182,
+   "text_before": "And so my fellow Merrick,  at 9.5.  What your country can do for you  at what you can do for your country.",
+   "err_after": 0.091,
+   "text_after": "And so my fellow America asked not what your country can do for you  Ask what you can do for your country",
+   "err_metric": "WER"
+  },
+  {
+   "case": "en_overlap_zh_0dB",
+   "note": "JFK target + zh interferer equal level",
+   "audio_s": 11.0,
+   "voxlock_rtf_1thread": 0.484,
+   "voxlock_s": 5.33,
+   "rms_in": 0.2861,
+   "rms_out": 0.209,
+   "err_before": 0.864,
+   "text_before": "And so my job is to find a job at 5.5.  And so my job is to find a job at 5.5.",
+   "err_after": 0.091,
+   "text_after": "And so my fellow America asked not what your country can do for you,  ask what you can do for your country.",
+   "err_metric": "WER"
+  },
+  {
+   "case": "en_overlap_en2_-6dB",
+   "note": "JFK target + English interferer overlapped",
+   "audio_s": 11.0,
+   "voxlock_rtf_1thread": 0.489,
+   "voxlock_s": 5.38,
+   "rms_in": 0.2245,
+   "rms_out": 0.2136,
+   "err_before": 0.864,
+   "text_before": "And so my soul America.  The devil truth in God for the boy.  Ask and be tempted him that 15 pieces of history can do for you.  And what you can do for your country.",
+   "err_after": 0.0,
+   "text_after": "And so my fellow Americans ask not what your country can do for you,  ask what you can do for your country.",
+   "err_metric": "WER"
+  },
+  {
+   "case": "en_overlap_en2_0dB",
+   "note": "JFK target + English interferer equal level",
+   "audio_s": 11.0,
+   "voxlock_rtf_1thread": 0.501,
+   "voxlock_s": 5.51,
+   "rms_in": 0.2838,
+   "rms_out": 0.2127,
+   "err_before": 1.0,
+   "text_before": "And so my travel teeth thin called for the boy and presented him with fifty pieces of glue  The travel teeth thin called for the boy",
+   "err_after": 0.0,
+   "text_after": "And so my fellow Americans ask not what your country can do for you,  ask what you can do for your country.",
+   "err_metric": "WER"
+  },
+  {
+   "case": "zh_clean_passthrough",
+   "note": "clean zh target only: distortion check (enroll from same recording, optimistic)",
+   "audio_s": 5.59,
+   "voxlock_rtf_1thread": 0.502,
+   "voxlock_s": 2.81,
+   "rms_in": 0.1321,
+   "rms_out": 0.1427,
+   "err_before": 0.077,
+   "text_before": "放时间早上九点至下午五点",
+   "err_after": 0.077,
+   "text_after": "放时间早上九点至下午五点",
+   "err_metric": "CER"
+  },
+  {
+   "case": "zh_overlap_jfk_-6dB",
+   "note": "zh target + JFK interferer overlapped",
+   "audio_s": 5.59,
+   "voxlock_rtf_1thread": 0.512,
+   "voxlock_s": 2.86,
+   "rms_in": 0.1492,
+   "rms_out": 0.1425,
+   "err_before": 0.154,
+   "text_before": "饭时间早上九点至下午五点",
+   "err_after": 0.077,
+   "text_after": "放时间早上九点至下午五点",
+   "err_metric": "CER"
+  },
+  {
+   "case": "zh_overlap_jfk_0dB",
+   "note": "zh target + JFK interferer equal level",
+   "audio_s": 5.59,
+   "voxlock_rtf_1thread": 0.515,
+   "voxlock_s": 2.88,
+   "rms_in": 0.189,
+   "rms_out": 0.1401,
+   "err_before": 0.154,
+   "text_before": "饭时间早上九点至下午五点",
+   "err_after": 0.077,
+   "text_after": "放时间早上九点至下午五点",
+   "err_metric": "CER"
+  },
+  {
+   "case": "zh_overlap_en2_-6dB",
+   "note": "zh target + English interferer overlapped",
+   "audio_s": 5.59,
+   "voxlock_rtf_1thread": 0.514,
+   "voxlock_s": 2.88,
+   "rms_in": 0.1466,
+   "rms_out": 0.1402,
+   "err_before": 0.154,
+   "text_before": "饭时间早上九点至下午五点",
+   "err_after": 0.154,
+   "text_after": "饭时间早上九点至下午五点",
+   "err_metric": "CER"
+  },
+  {
+   "case": "background_only_zh_jfk_enroll",
+   "note": "no target: leakage check, output should be near-silent",
+   "audio_s": 11.0,
+   "voxlock_rtf_1thread": 0.494,
+   "voxlock_s": 5.43,
+   "rms_in": 0.1332,
+   "rms_out": 0.1434,
+   "err_before": 0.955,
+   "text_before": "Time for breakfast at 9 o'clock.",
+   "err_after": 0.955,
+   "text_after": "Time for breakfast at 9 o'clock, sleep at 5 o'clock.",
+   "err_metric": "WER"
+  },
+  {
+   "case": "background_only_en2_jfk_enroll",
+   "note": "no target, English bg: leakage check",
+   "audio_s": 11.0,
+   "voxlock_rtf_1thread": 0.489,
+   "voxlock_s": 5.37,
+   "rms_in": 0.1725,
+   "rms_out": 0.0091,
+   "err_before": 1.045,
+   "text_before": "The tribal chief thin called for the boy and presented him with fifty pieces of gold.  The tribal chief thin called for the boy.",
+   "err_after": 1.136,
+   "text_after": "The driver's teeth and car part of the bus and presented him with some pieces of cool.  The driver's teeth and car part of the bus.",
+   "err_metric": "WER"
+  },
+  {
+   "case": "background_only_zh_en2_enroll",
+   "note": "no target, zh bg, en2 enrollment: pair-specificity check",
+   "audio_s": 11.0,
+   "voxlock_rtf_1thread": 0.48,
+   "voxlock_s": 5.28,
+   "rms_in": 0.1332,
+   "rms_out": 0.0097,
+   "err_before": 1.0,
+   "text_before": "Open the clock, find 9 o'clock, and sleep at 5 o'clock.",
+   "err_after": 1.0,
+   "text_after": "5.",
+   "err_metric": "WER"
+  }
+ ],
+ "load_s": {
+  "vox_vs_jfk.wav": 2.5,
+  "vox_vs_zh.wav": 2.61,
+  "vox_vs_en2.wav": 2.44
+ },
+ "rtf_4threads_en_overlap_zh_-6dB": 0.652,
+ "timeline_babble_zh_-6dB": {
+  "silero_only": {
+   "F1": 0.67,
+   "rec": 0.612,
+   "gap_fp_rate": 0.495,
+   "detected_segments": [
+    [
+     0.77,
+     1.02
+    ],
+    [
+     1.34,
+     3.2
+    ],
+    [
+     4.32,
+     6.85
+    ],
+    [
+     7.9,
+     10.08
+    ]
+   ]
+  },
+  "voxlock_then_silero": {
+   "F1": 0.672,
+   "rec": 0.616,
+   "gap_fp_rate": 0.495,
+   "detected_segments": [
+    [
+     0.74,
+     3.2
+    ],
+    [
+     4.29,
+     6.85
+    ],
+    [
+     7.9,
+     10.08
+    ]
+   ]
+  },
+  "campp_gate_reference": "see pvad_results B_diff_zh_-6dB: gap_fp 0.0 / rec 0.544 (win1.5s thr0.3)"
+ }
+}

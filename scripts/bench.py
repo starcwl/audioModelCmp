@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Audio model benchmark: VAD/endpointing, noise-robust ASR, CAM++ gate, Jev.
 
-Usage: bench.py [all|vad|asr|sense|pvad|jev|turn|report]
+Usage: bench.py [all|vad|asr|sense|pvad|jev|turn|voxlock|report]
 Writes results/*.json, results/logs/<model>.log, results/report.md.
 All numbers in the report are generated from the JSON of the same run.
 """
@@ -354,14 +354,114 @@ def run_turn():
     json.dump(out,open(RESULTS/'turn_results.json','w'),indent=1,ensure_ascii=False)
     return out
 
+# ---------- VoxLock TSE (via sherpa-onnx built-in, official ONNX int8) ----------
+ZH_REF = "开放时间早上九点至下午五点"  # assumed reference for SenseVoice zh.wav; raw texts shown too
+def cer(ref, hyp):
+    hyp = re.sub(r'[^一-鿿]', '', hyp)
+    d = np.zeros((len(ref)+1, len(hyp)+1), int)
+    for i in range(len(ref)+1): d[i,0] = i
+    for j in range(len(hyp)+1): d[0,j] = j
+    for i in range(1, len(ref)+1):
+        for j in range(1, len(hyp)+1):
+            d[i,j] = min(d[i-1,j]+1, d[i,j-1]+1, d[i-1,j-1]+(ref[i-1]!=hyp[j-1]))
+    return round(float(d[len(ref),len(hyp)]/len(ref)),3)
+
+def run_voxlock():
+    """VoxLock target-speaker extraction, run through sherpa-onnx's built-in
+    VoxLock denoiser with the official enroll+chunk_int8 ONNX weights
+    (Apache-2.0). Enrollment = voice sample wav (>=3s)."""
+    import sherpa_onnx
+    enroll_m, chunk_m = MODELS/'voxlock_enroll.onnx', MODELS/'voxlock_chunk_int8.onnx'
+    d = sense_dir()
+    if not enroll_m.exists() or not chunk_m.exists() or d is None:
+        msg = '[voxlock] SKIPPED: voxlock weights or sensevoice missing, run make init'
+        log('VoxLock', msg)
+        out = {'status':'skipped','reason':msg}
+        json.dump(out, open(RESULTS/'voxlock_results.json','w'), indent=1, ensure_ascii=False); return out
+    sp = speech(); zh = load(d/'test_wavs'/'zh.wav'); en2 = load(d/'test_wavs'/'en.wav')
+    DATA.mkdir(exist_ok=True)
+    vs_jfk, vs_zh, vs_en2 = DATA/'vox_vs_jfk.wav', DATA/'vox_vs_zh.wav', DATA/'vox_vs_en2.wav'
+    write_wav(vs_jfk, sp[8*SR:11*SR]); write_wav(vs_zh, zh[:4*SR]); write_wav(vs_en2, en2[:4*SR])
+    def make_den(vs, threads=1):
+        cfg = sherpa_onnx.OfflineSpeechDenoiserConfig()
+        cfg.model.voxlock.enroll_model = str(enroll_m)
+        cfg.model.voxlock.chunk_model = str(chunk_m)
+        cfg.model.voxlock.voice_sample = str(vs)
+        cfg.model.num_threads = threads
+        return sherpa_onnx.OfflineSpeechDenoiser(cfg)
+    def mix(target, interf, db):
+        it = np.tile(interf, int(np.ceil(len(target)/len(interf))))[:len(target)]
+        rms = np.sqrt(np.mean(target**2)); ir = np.sqrt(np.mean(it**2))
+        return (target + it*(rms/ir)*10**(db/20)).astype(np.float32)
+    # ASR engines
+    from faster_whisper import WhisperModel
+    fw = WhisperModel(str(MODELS/'fw-base'), device='cpu', compute_type='int8')
+    rec = sherpa_onnx.OfflineRecognizer.from_sense_voice(
+        model=str(d/'model.int8.onnx'), tokens=str(d/'tokens.txt'), num_threads=4, use_itn=True)
+    def asr_en(x):
+        segs,_ = fw.transcribe(x, language='en', beam_size=1, vad_filter=False)
+        t = ' '.join(s.text for s in segs).strip(); return t, wer(REF, t)
+    def asr_zh(x):
+        s = rec.create_stream(); s.accept_waveform(SR, x); rec.decode_stream(s)
+        return s.result.text, cer(ZH_REF, s.result.text)
+    # (case, enroll_vs, input_audio, lang, note)
+    cases = [
+        ('en_clean_passthrough', vs_jfk, sp, 'en', 'clean target only: distortion check'),
+        ('en_overlap_zh_-6dB', vs_jfk, mix(sp, zh, -6), 'en', 'JFK target + zh interferer overlapped'),
+        ('en_overlap_zh_0dB', vs_jfk, mix(sp, zh, 0), 'en', 'JFK target + zh interferer equal level'),
+        ('en_overlap_en2_-6dB', vs_jfk, mix(sp, en2, -6), 'en', 'JFK target + English interferer overlapped'),
+        ('en_overlap_en2_0dB', vs_jfk, mix(sp, en2, 0), 'en', 'JFK target + English interferer equal level'),
+        ('zh_clean_passthrough', vs_zh, zh, 'zh', 'clean zh target only: distortion check (enroll from same recording, optimistic)'),
+        ('zh_overlap_jfk_-6dB', vs_zh, mix(zh, sp, -6), 'zh', 'zh target + JFK interferer overlapped'),
+        ('zh_overlap_jfk_0dB', vs_zh, mix(zh, sp, 0), 'zh', 'zh target + JFK interferer equal level'),
+        ('zh_overlap_en2_-6dB', vs_zh, mix(zh, en2, -6), 'zh', 'zh target + English interferer overlapped'),
+        ('background_only_zh_jfk_enroll', vs_jfk, np.tile(zh,2)[:11*SR].copy(), 'en', 'no target: leakage check, output should be near-silent'),
+        ('background_only_en2_jfk_enroll', vs_jfk, np.tile(en2,2)[:11*SR].copy(), 'en', 'no target, English bg: leakage check'),
+        ('background_only_zh_en2_enroll', vs_en2, np.tile(zh,2)[:11*SR].copy(), 'en', 'no target, zh bg, en2 enrollment: pair-specificity check'),
+    ]
+    out = {'model':'VoxLock enroll+chunk_int8 ONNX via sherpa-onnx OfflineSpeechDenoiser (Apache-2.0)',
+           'weights_bytes':{'enroll':enroll_m.stat().st_size,'chunk_int8':chunk_m.stat().st_size},
+           'enrollment':'JFK speech[8:11] 3.0s / zh[0:4] 4.0s (zh enroll from same recording as target: optimistic)',
+           'zh_reference_assumed':ZH_REF,'cases':[]}
+    dens = {}
+    for name, vs, x, lang, note in cases:
+        if vs not in dens:
+            t0=time.time(); dens[vs]=make_den(vs); out.setdefault('load_s',{})[vs.name]=round(time.time()-t0,2)
+        den = dens[vs]
+        t0=time.time(); y=np.array(den.run(x,SR).samples,dtype=np.float32); dt=time.time()-t0
+        asr = asr_en if lang=='en' else asr_zh
+        raw_text, raw_err = asr(x); ext_text, ext_err = asr(y)
+        recd = {'case':name,'note':note,'audio_s':round(len(x)/SR,2),
+                'voxlock_rtf_1thread':round(dt/(len(x)/SR),3),'voxlock_s':round(dt,2),
+                'rms_in':round(float(np.sqrt(np.mean(x**2))),4),'rms_out':round(float(np.sqrt(np.mean(y**2))),4),
+                'err_before':raw_err,'text_before':raw_text,'err_after':ext_err,'text_after':ext_text,
+                'err_metric':'WER' if lang=='en' else 'CER'}
+        out['cases'].append(recd)
+        log('VoxLock', f'[voxlock] {name} RTF={recd["voxlock_rtf_1thread"]} {recd["err_metric"]} {raw_err}->{ext_err} before={raw_text!r} after={ext_text!r}')
+    # 4-thread RTF on one case
+    den4 = make_den(vs_jfk, threads=4); x = mix(sp, zh, -6)
+    t0=time.time(); den4.run(x,SR); out['rtf_4threads_en_overlap_zh_-6dB']=round((time.time()-t0)/(len(x)/SR),3)
+    log('VoxLock', f'[voxlock] rtf_4threads={out["rtf_4threads_en_overlap_zh_-6dB"]}')
+    # timeline babble -6dB (non-overlap bg in gaps): Silero gap_fp after VoxLock vs alone / CAM++ gate
+    xt, gt = build_timeline(None, babble=True, interf=zh, level_db=-6, overlap=False)
+    probs,hop = silero_probs(xt); m0 = metrics(probs,hop,gt)
+    yt = np.array(dens[vs_jfk].run(xt,SR).samples,dtype=np.float32)
+    probs2,hop2 = silero_probs(yt); m1 = metrics(probs2,hop2,gt)
+    out['timeline_babble_zh_-6dB'] = {'silero_only':{k:m0[k] for k in ('F1','rec','gap_fp_rate','detected_segments')},
+        'voxlock_then_silero':{k:m1[k] for k in ('F1','rec','gap_fp_rate','detected_segments')},
+        'campp_gate_reference':'see pvad_results B_diff_zh_-6dB: gap_fp 0.0 / rec 0.544 (win1.5s thr0.3)'}
+    log('VoxLock', f'[voxlock] timeline_babble_zh_-6dB silero_only gap_fp={m0["gap_fp_rate"]} rec={m0["rec"]} -> voxlock+silero gap_fp={m1["gap_fp_rate"]} rec={m1["rec"]} F1={m1["F1"]} segments={m1["detected_segments"]}')
+    json.dump(out, open(RESULTS/'voxlock_results.json','w'), indent=1, ensure_ascii=False)
+    return out
+
 # ---------- report ----------
 def load_json(name):
     p=RESULTS/name
     return json.loads(p.read_text()) if p.exists() else None
 
 def make_report():
-    vad,asr,sense,pvad,jev,turn=(load_json(n) for n in
-        ('vad_results.json','asr_results.json','sense_results.json','pvad_results.json','jev_results.json','turn_results.json'))
+    vad,asr,sense,pvad,jev,turn,vox=(load_json(n) for n in
+        ('vad_results.json','asr_results.json','sense_results.json','pvad_results.json','jev_results.json','turn_results.json','voxlock_results.json'))
     L=[f'# Audio 模型实测报告','',
        f'生成时间：{datetime.datetime.now().isoformat(timespec="seconds")}；机器：{platform.platform()}；'
        f'Python {platform.python_version()}；CPU 核数 {os.cpu_count()}。',
@@ -418,6 +518,25 @@ def make_report():
             for c in turn['cases']:
                 L.append(f'| {c["case"]} | {c["seconds_audio"]} | {c["expected"]} | {c["p_complete"]} | {c["verdict"]} | {c["infer_ms"]} |')
             L.append('')
+
+    if vox:
+        L+=['## VoxLock 目标说话人提取（sherpa-onnx 内置 + 官方 ONNX int8）','']
+        if vox.get('status')=='skipped': L+=[vox['reason'],'']
+        else:
+            L+=[f'模型：{vox["model"]}；权重字节 {vox["weights_bytes"]}；注册音：{vox["enrollment"]}。',
+                f'中文参考（假设）：`{vox["zh_reference_assumed"]}`，CER 按此算，原始转写一并列出。',
+                f'4 线程 RTF（en_overlap_zh_-6dB）：{vox.get("rtf_4threads_en_overlap_zh_-6dB")}','',
+                '| case | 指标 | 提取前 | 提取后 | RTF(1线程) | RMS in→out |','|---|---|---|---|---|---|']
+            for c in vox['cases']:
+                L.append(f'| {c["case"]} | {c["err_metric"]} | {c["err_before"]} | {c["err_after"]} | {c["voxlock_rtf_1thread"]} | {c["rms_in"]}→{c["rms_out"]} |')
+            L+=['','提取前后实际转写：','']
+            for c in vox['cases']:
+                L+=[f'- **{c["case"]}**（{c["note"]}）',f'  - 前：{c["text_before"]}',f'  - 后：{c["text_after"]}']
+            tb=vox.get('timeline_babble_zh_-6dB')
+            if tb:
+                L+=['',f'时间轴背景人声 -6dB（间隙非重叠）：Silero 单独 gap_fp={tb["silero_only"]["gap_fp_rate"]} rec={tb["silero_only"]["rec"]}；'
+                    f'VoxLock→Silero gap_fp={tb["voxlock_then_silero"]["gap_fp_rate"]} rec={tb["voxlock_then_silero"]["rec"]} F1={tb["voxlock_then_silero"]["F1"]} '
+                    f'段={tb["voxlock_then_silero"]["detected_segments"]}；CAM++ 门控参照：{tb["campp_gate_reference"]}','']
     RESULTS.mkdir(exist_ok=True)
     (RESULTS/'report.md').write_text('\n'.join(L))
     print(f'[report] wrote {RESULTS/"report.md"}')
@@ -431,6 +550,7 @@ def main():
     if cmd in ('all','pvad'): run_pvad()
     if cmd in ('all','jev'): run_jev()
     if cmd in ('all','turn'): run_turn()
+    if cmd in ('all','voxlock'): run_voxlock()
     if cmd in ('all','report'): make_report()
 
 if __name__=='__main__':
