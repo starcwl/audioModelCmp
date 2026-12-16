@@ -1,0 +1,26 @@
+[pvad] enrollment=JFK[8:11] sanity_cosine={'jfk0-4': 0.726, 'jfk4-8': 0.824, 'zh0-4': 0.07, 'en2_0-4': 0.013}
+[pvad] A_original_same_speaker_-6dB silero_only gap_fp=0.642 rec=0.616 F1=0.65 segments=[[0.19, 3.2], [4.32, 6.85], [7.9, 10.08]]
+[pvad] A_original_same_speaker_-6dB win=0.75s cos_target=0.45 cos_gap=0.487 thr0.3={'F1': 0.551, 'prec': 0.64, 'rec': 0.484, 'gap_fp_rate': 0.624, 'detected_segments': [[0.26, 2.24], [3.01, 3.2], [4.51, 6.85], [8.0, 10.08]]}
+[pvad] A_original_same_speaker_-6dB win=1.0s cos_target=0.524 cos_gap=0.525 thr0.3={'F1': 0.62, 'prec': 0.678, 'rec': 0.572, 'gap_fp_rate': 0.624, 'detected_segments': [[0.26, 3.2], [4.32, 6.85], [8.0, 10.08]]}
+[pvad] A_original_same_speaker_-6dB win=1.5s cos_target=0.646 cos_gap=0.59 thr0.3={'F1': 0.653, 'prec': 0.694, 'rec': 0.616, 'gap_fp_rate': 0.624, 'detected_segments': [[0.26, 3.2], [4.32, 6.85], [7.9, 10.08]]}
+[pvad] A_original_same_speaker_-6dB win=2.0s cos_target=0.726 cos_gap=0.667 thr0.3={'F1': 0.653, 'prec': 0.694, 'rec': 0.616, 'gap_fp_rate': 0.624, 'detected_segments': [[0.26, 3.2], [4.32, 6.85], [7.9, 10.08]]}
+[pvad] B_diff_zh_-6dB silero_only gap_fp=0.495 rec=0.612 F1=0.67 segments=[[0.77, 1.02], [1.34, 3.2], [4.32, 6.85], [7.9, 10.08]]
+[pvad] B_diff_zh_-6dB win=0.75s cos_target=0.378 cos_gap=0.062 thr0.3={'F1': 0.584, 'prec': 1.0, 'rec': 0.412, 'gap_fp_rate': 0.0, 'detected_segments': [[1.5, 2.24], [3.01, 3.2], [4.51, 4.8], [8.0, 10.08]]}
+[pvad] B_diff_zh_-6dB win=1.0s cos_target=0.41 cos_gap=0.072 thr0.3={'F1': 0.667, 'prec': 1.0, 'rec': 0.5, 'gap_fp_rate': 0.0, 'detected_segments': [[1.5, 3.2], [4.32, 4.8], [8.0, 10.08]]}
+[pvad] B_diff_zh_-6dB win=1.5s cos_target=0.457 cos_gap=0.133 thr0.3={'F1': 0.705, 'prec': 1.0, 'rec': 0.544, 'gap_fp_rate': 0.0, 'detected_segments': [[1.5, 3.2], [4.32, 4.8], [7.9, 10.08]]}
+[pvad] B_diff_zh_-6dB win=2.0s cos_target=0.476 cos_gap=0.223 thr0.3={'F1': 0.695, 'prec': 1.0, 'rec': 0.532, 'gap_fp_rate': 0.0, 'detected_segments': [[1.5, 3.2], [4.32, 4.8], [8.0, 10.08]]}
+[pvad] C_diff_en_-6dB silero_only gap_fp=0.404 rec=0.608 F1=0.682 segments=[[1.34, 3.2], [4.32, 6.85], [7.9, 10.08]]
+[pvad] C_diff_en_-6dB win=0.75s cos_target=0.393 cos_gap=0.097 thr0.3={'F1': 0.595, 'prec': 0.956, 'rec': 0.432, 'gap_fp_rate': 0.046, 'detected_segments': [[1.34, 2.24], [3.01, 3.2], [4.51, 5.25], [8.0, 10.08]]}
+[pvad] C_diff_en_-6dB win=1.0s cos_target=0.438 cos_gap=0.116 thr0.3={'F1': 0.658, 'prec': 0.962, 'rec': 0.5, 'gap_fp_rate': 0.046, 'detected_segments': [[1.5, 3.2], [4.32, 5.25], [8.0, 10.08]]}
+[pvad] C_diff_en_-6dB win=1.5s cos_target=0.494 cos_gap=0.18 thr0.3={'F1': 0.696, 'prec': 0.965, 'rec': 0.544, 'gap_fp_rate': 0.046, 'detected_segments': [[1.5, 3.2], [4.32, 5.25], [7.9, 10.08]]}
+[pvad] C_diff_en_-6dB win=2.0s cos_target=0.518 cos_gap=0.276 thr0.3={'F1': 0.686, 'prec': 0.964, 'rec': 0.532, 'gap_fp_rate': 0.046, 'detected_segments': [[1.5, 3.2], [4.32, 5.25], [8.0, 10.08]]}
+[pvad] D_diff_zh_0dB silero_only gap_fp=0.495 rec=0.612 F1=0.67 segments=[[0.77, 1.02], [1.34, 3.2], [4.32, 6.85], [7.9, 10.08]]
+[pvad] D_diff_zh_0dB win=0.75s cos_target=0.376 cos_gap=0.061 thr0.3={'F1': 0.584, 'prec': 1.0, 'rec': 0.412, 'gap_fp_rate': 0.0, 'detected_segments': [[1.5, 2.24], [3.01, 3.2], [4.51, 4.8], [8.0, 10.08]]}
+[pvad] D_diff_zh_0dB win=1.0s cos_target=0.402 cos_gap=0.068 thr0.3={'F1': 0.667, 'prec': 1.0, 'rec': 0.5, 'gap_fp_rate': 0.0, 'detected_segments': [[1.5, 3.2], [4.32, 4.8], [8.0, 10.08]]}
+[pvad] D_diff_zh_0dB win=1.5s cos_target=0.445 cos_gap=0.123 thr0.3={'F1': 0.705, 'prec': 1.0, 'rec': 0.544, 'gap_fp_rate': 0.0, 'detected_segments': [[1.5, 3.2], [4.32, 4.8], [7.9, 10.08]]}
+[pvad] D_diff_zh_0dB win=2.0s cos_target=0.465 cos_gap=0.214 thr0.3={'F1': 0.695, 'prec': 1.0, 'rec': 0.532, 'gap_fp_rate': 0.0, 'detected_segments': [[1.5, 3.2], [4.32, 4.8], [8.0, 10.08]]}
+[pvad] E_overlap_zh_-6dB silero_only gap_fp=0.174 rec=0.944 F1=0.935 segments=[[0.77, 5.06], [6.34, 10.66]]
+[pvad] E_overlap_zh_-6dB win=0.75s cos_target=0.076 cos_gap=0.094 thr0.3={'F1': 0.0, 'prec': 0.0, 'rec': 0.0, 'gap_fp_rate': 0.0, 'detected_segments': []}
+[pvad] E_overlap_zh_-6dB win=1.0s cos_target=0.069 cos_gap=0.107 thr0.3={'F1': 0.0, 'prec': 0.0, 'rec': 0.0, 'gap_fp_rate': 0.0, 'detected_segments': []}
+[pvad] E_overlap_zh_-6dB win=1.5s cos_target=0.066 cos_gap=0.107 thr0.3={'F1': 0.0, 'prec': 0.0, 'rec': 0.0, 'gap_fp_rate': 0.0, 'detected_segments': []}
+[pvad] E_overlap_zh_-6dB win=2.0s cos_target=0.065 cos_gap=0.103 thr0.3={'F1': 0.0, 'prec': 0.0, 'rec': 0.0, 'gap_fp_rate': 0.0, 'detected_segments': []}

@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+*.pyc
+models/
+data/
+*.onnx
+*.bin
+*.tar.bz2
+*.flac
+*.wav
+*.rnnn

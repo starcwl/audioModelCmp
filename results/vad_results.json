@@ -1,0 +1,818 @@
+{
+ "clean": {
+  "SileroVAD": {
+   "F1": 0.756,
+   "prec": 1.0,
+   "rec": 0.608,
+   "gap_fp_rate": 0.0,
+   "onset_err_s": 0.312,
+   "offset_err_s": -0.42,
+   "detected_segments": [
+    [
+     1.31,
+     3.2
+    ],
+    [
+     4.32,
+     4.8
+    ],
+    [
+     6.53,
+     6.85
+    ],
+    [
+     7.9,
+     10.08
+    ]
+   ],
+   "gt_segments": [
+    [
+     1.0,
+     5.0
+    ],
+    [
+     6.5,
+     10.5
+    ]
+   ],
+   "rtf": 0.03,
+   "proc_s": 0.345
+  },
+  "TEN-VAD": {
+   "F1": 0.822,
+   "prec": 1.0,
+   "rec": 0.698,
+   "gap_fp_rate": 0.0,
+   "onset_err_s": 0.056,
+   "offset_err_s": -0.356,
+   "detected_segments": [
+    [
+     1.06,
+     3.33
+    ],
+    [
+     4.3,
+     4.93
+    ],
+    [
+     6.53,
+     6.99
+    ],
+    [
+     7.92,
+     10.14
+    ]
+   ],
+   "gt_segments": [
+    [
+     1.0,
+     5.0
+    ],
+    [
+     6.5,
+     10.5
+    ]
+   ],
+   "rtf": 0.0231,
+   "proc_s": 0.266
+  },
+  "WebRTC-mode2": {
+   "F1": 0.925,
+   "prec": 0.975,
+   "rec": 0.88,
+   "gap_fp_rate": 0.052,
+   "onset_err_s": 0.05,
+   "offset_err_s": 0.09,
+   "detected_segments": [
+    [
+     1.05,
+     3.96
+    ],
+    [
+     4.29,
+     5.07
+    ],
+    [
+     6.48,
+     10.59
+    ]
+   ],
+   "gt_segments": [
+    [
+     1.0,
+     5.0
+    ],
+    [
+     6.5,
+     10.5
+    ]
+   ],
+   "rtf": 0.0049,
+   "proc_s": 0.057
+  },
+  "WebRTC-mode3": {
+   "F1": 0.925,
+   "prec": 0.975,
+   "rec": 0.88,
+   "gap_fp_rate": 0.052,
+   "onset_err_s": 0.05,
+   "offset_err_s": 0.09,
+   "detected_segments": [
+    [
+     1.05,
+     3.96
+    ],
+    [
+     4.29,
+     5.07
+    ],
+    [
+     6.48,
+     10.59
+    ]
+   ],
+   "gt_segments": [
+    [
+     1.0,
+     5.0
+    ],
+    [
+     6.5,
+     10.5
+    ]
+   ],
+   "rtf": 0.0002,
+   "proc_s": 0.002
+  },
+  "EnergyBaseline": {
+   "F1": 0.753,
+   "prec": 1.0,
+   "rec": 0.604,
+   "gap_fp_rate": 0.0,
+   "onset_err_s": 0.312,
+   "offset_err_s": -0.292,
+   "detected_segments": [
+    [
+     1.31,
+     3.14
+    ],
+    [
+     4.29,
+     4.99
+    ],
+    [
+     6.5,
+     6.82
+    ],
+    [
+     7.9,
+     10.21
+    ]
+   ],
+   "gt_segments": [
+    [
+     1.0,
+     5.0
+    ],
+    [
+     6.5,
+     10.5
+    ]
+   ],
+   "rtf": 0.0003,
+   "proc_s": 0.003
+  }
+ },
+ "white10dB": {
+  "SileroVAD": {
+   "F1": 0.756,
+   "prec": 1.0,
+   "rec": 0.608,
+   "gap_fp_rate": 0.0,
+   "onset_err_s": 0.344,
+   "offset_err_s": -0.42,
+   "detected_segments": [
+    [
+     1.34,
+     3.17
+    ],
+    [
+     4.29,
+     4.77
+    ],
+    [
+     6.5,
+     6.88
+    ],
+    [
+     7.9,
+     10.08
+    ]
+   ],
+   "gt_segments": [
+    [
+     1.0,
+     5.0
+    ],
+    [
+     6.5,
+     10.5
+    ]
+   ],
+   "rtf": 0.0115,
+   "proc_s": 0.132
+  },
+  "TEN-VAD": {
+   "F1": 0.875,
+   "prec": 0.824,
+   "rec": 0.934,
+   "gap_fp_rate": 0.459,
+   "onset_err_s": 0.344,
+   "offset_err_s": 0.38,
+   "detected_segments": [
+    [
+     1.34,
+     6.21
+    ],
+    [
+     6.54,
+     10.88
+    ]
+   ],
+   "gt_segments": [
+    [
+     1.0,
+     5.0
+    ],
+    [
+     6.5,
+     10.5
+    ]
+   ],
+   "rtf": 0.0071,
+   "proc_s": 0.081
+  },
+  "WebRTC-mode2": {
+   "F1": 0.822,
+   "prec": 0.697,
+   "rec": 1.0,
+   "gap_fp_rate": 1.0,
+   "onset_err_s": -0.49,
+   "offset_err_s": 0.99,
+   "detected_segments": [
+    [
+     0.0,
+     11.49
+    ]
+   ],
+   "gt_segments": [
+    [
+     1.0,
+     5.0
+    ],
+    [
+     6.5,
+     10.5
+    ]
+   ],
+   "rtf": 0.0002,
+   "proc_s": 0.003
+  },
+  "WebRTC-mode3": {
+   "F1": 0.822,
+   "prec": 0.697,
+   "rec": 1.0,
+   "gap_fp_rate": 1.0,
+   "onset_err_s": -0.49,
+   "offset_err_s": 0.99,
+   "detected_segments": [
+    [
+     0.0,
+     11.49
+    ]
+   ],
+   "gt_segments": [
+    [
+     1.0,
+     5.0
+    ],
+    [
+     6.5,
+     10.5
+    ]
+   ],
+   "rtf": 0.0002,
+   "proc_s": 0.002
+  },
+  "EnergyBaseline": {
+   "F1": 0.821,
+   "prec": 0.696,
+   "rec": 1.0,
+   "gap_fp_rate": 1.0,
+   "onset_err_s": -0.488,
+   "offset_err_s": 0.988,
+   "detected_segments": [
+    [
+     0.0,
+     11.49
+    ]
+   ],
+   "gt_segments": [
+    [
+     1.0,
+     5.0
+    ],
+    [
+     6.5,
+     10.5
+    ]
+   ],
+   "rtf": 0.0003,
+   "proc_s": 0.003
+  }
+ },
+ "white0dB": {
+  "SileroVAD": {
+   "F1": 0.718,
+   "prec": 1.0,
+   "rec": 0.56,
+   "gap_fp_rate": 0.0,
+   "onset_err_s": 0.472,
+   "offset_err_s": -0.388,
+   "detected_segments": [
+    [
+     1.47,
+     3.1
+    ],
+    [
+     4.32,
+     4.74
+    ],
+    [
+     6.53,
+     6.88
+    ],
+    [
+     7.94,
+     10.11
+    ]
+   ],
+   "gt_segments": [
+    [
+     1.0,
+     5.0
+    ],
+    [
+     6.5,
+     10.5
+    ]
+   ],
+   "rtf": 0.0132,
+   "proc_s": 0.152
+  },
+  "TEN-VAD": {
+   "F1": 0.819,
+   "prec": 0.749,
+   "rec": 0.902,
+   "gap_fp_rate": 0.693,
+   "onset_err_s": 0.36,
+   "offset_err_s": 0.988,
+   "detected_segments": [
+    [
+     0.1,
+     0.3
+    ],
+    [
+     1.36,
+     6.21
+    ],
+    [
+     6.54,
+     11.49
+    ]
+   ],
+   "gt_segments": [
+    [
+     1.0,
+     5.0
+    ],
+    [
+     6.5,
+     10.5
+    ]
+   ],
+   "rtf": 0.0129,
+   "proc_s": 0.149
+  },
+  "WebRTC-mode2": {
+   "F1": 0.822,
+   "prec": 0.697,
+   "rec": 1.0,
+   "gap_fp_rate": 1.0,
+   "onset_err_s": -0.49,
+   "offset_err_s": 0.99,
+   "detected_segments": [
+    [
+     0.0,
+     11.49
+    ]
+   ],
+   "gt_segments": [
+    [
+     1.0,
+     5.0
+    ],
+    [
+     6.5,
+     10.5
+    ]
+   ],
+   "rtf": 0.0002,
+   "proc_s": 0.002
+  },
+  "WebRTC-mode3": {
+   "F1": 0.822,
+   "prec": 0.697,
+   "rec": 1.0,
+   "gap_fp_rate": 1.0,
+   "onset_err_s": -0.49,
+   "offset_err_s": 0.99,
+   "detected_segments": [
+    [
+     0.0,
+     11.49
+    ]
+   ],
+   "gt_segments": [
+    [
+     1.0,
+     5.0
+    ],
+    [
+     6.5,
+     10.5
+    ]
+   ],
+   "rtf": 0.0002,
+   "proc_s": 0.002
+  },
+  "EnergyBaseline": {
+   "F1": 0.821,
+   "prec": 0.696,
+   "rec": 1.0,
+   "gap_fp_rate": 1.0,
+   "onset_err_s": -0.488,
+   "offset_err_s": 0.988,
+   "detected_segments": [
+    [
+     0.0,
+     11.49
+    ]
+   ],
+   "gt_segments": [
+    [
+     1.0,
+     5.0
+    ],
+    [
+     6.5,
+     10.5
+    ]
+   ],
+   "rtf": 0.0003,
+   "proc_s": 0.003
+  }
+ },
+ "pink0dB": {
+  "SileroVAD": {
+   "F1": 0.731,
+   "prec": 1.0,
+   "rec": 0.576,
+   "gap_fp_rate": 0.0,
+   "onset_err_s": 0.376,
+   "offset_err_s": -0.42,
+   "detected_segments": [
+    [
+     1.38,
+     3.1
+    ],
+    [
+     4.32,
+     4.74
+    ],
+    [
+     6.53,
+     6.88
+    ],
+    [
+     7.94,
+     10.08
+    ]
+   ],
+   "gt_segments": [
+    [
+     1.0,
+     5.0
+    ],
+    [
+     6.5,
+     10.5
+    ]
+   ],
+   "rtf": 0.0098,
+   "proc_s": 0.113
+  },
+  "TEN-VAD": {
+   "F1": 0.847,
+   "prec": 0.943,
+   "rec": 0.768,
+   "gap_fp_rate": 0.106,
+   "onset_err_s": 0.36,
+   "offset_err_s": 0.108,
+   "detected_segments": [
+    [
+     1.36,
+     3.66
+    ],
+    [
+     4.34,
+     5.25
+    ],
+    [
+     6.54,
+     7.17
+    ],
+    [
+     7.94,
+     10.61
+    ]
+   ],
+   "gt_segments": [
+    [
+     1.0,
+     5.0
+    ],
+    [
+     6.5,
+     10.5
+    ]
+   ],
+   "rtf": 0.0082,
+   "proc_s": 0.094
+  },
+  "WebRTC-mode2": {
+   "F1": 0.822,
+   "prec": 0.697,
+   "rec": 1.0,
+   "gap_fp_rate": 1.0,
+   "onset_err_s": -0.49,
+   "offset_err_s": 0.99,
+   "detected_segments": [
+    [
+     0.0,
+     11.49
+    ]
+   ],
+   "gt_segments": [
+    [
+     1.0,
+     5.0
+    ],
+    [
+     6.5,
+     10.5
+    ]
+   ],
+   "rtf": 0.0003,
+   "proc_s": 0.003
+  },
+  "WebRTC-mode3": {
+   "F1": 0.822,
+   "prec": 0.697,
+   "rec": 1.0,
+   "gap_fp_rate": 1.0,
+   "onset_err_s": -0.49,
+   "offset_err_s": 0.99,
+   "detected_segments": [
+    [
+     0.0,
+     11.49
+    ]
+   ],
+   "gt_segments": [
+    [
+     1.0,
+     5.0
+    ],
+    [
+     6.5,
+     10.5
+    ]
+   ],
+   "rtf": 0.0002,
+   "proc_s": 0.003
+  },
+  "EnergyBaseline": {
+   "F1": 0.821,
+   "prec": 0.696,
+   "rec": 1.0,
+   "gap_fp_rate": 1.0,
+   "onset_err_s": -0.488,
+   "offset_err_s": 0.988,
+   "detected_segments": [
+    [
+     0.0,
+     11.49
+    ]
+   ],
+   "gt_segments": [
+    [
+     1.0,
+     5.0
+    ],
+    [
+     6.5,
+     10.5
+    ]
+   ],
+   "rtf": 0.0003,
+   "proc_s": 0.004
+  }
+ },
+ "babble-6dB": {
+  "SileroVAD": {
+   "F1": 0.65,
+   "prec": 0.688,
+   "rec": 0.616,
+   "gap_fp_rate": 0.642,
+   "onset_err_s": -0.488,
+   "offset_err_s": -0.42,
+   "detected_segments": [
+    [
+     0.19,
+     3.2
+    ],
+    [
+     4.32,
+     6.85
+    ],
+    [
+     7.9,
+     10.08
+    ]
+   ],
+   "gt_segments": [
+    [
+     1.0,
+     5.0
+    ],
+    [
+     6.5,
+     10.5
+    ]
+   ],
+   "rtf": 0.0118,
+   "proc_s": 0.135
+  },
+  "TEN-VAD": {
+   "F1": 0.674,
+   "prec": 0.691,
+   "rec": 0.658,
+   "gap_fp_rate": 0.674,
+   "onset_err_s": -0.488,
+   "offset_err_s": -0.356,
+   "detected_segments": [
+    [
+     0.13,
+     1.01
+    ],
+    [
+     1.34,
+     3.22
+    ],
+    [
+     4.3,
+     7.02
+    ],
+    [
+     7.92,
+     10.14
+    ]
+   ],
+   "gt_segments": [
+    [
+     1.0,
+     5.0
+    ],
+    [
+     6.5,
+     10.5
+    ]
+   ],
+   "rtf": 0.0116,
+   "proc_s": 0.134
+  },
+  "WebRTC-mode2": {
+   "F1": 0.724,
+   "prec": 0.711,
+   "rec": 0.738,
+   "gap_fp_rate": 0.69,
+   "onset_err_s": -0.49,
+   "offset_err_s": -0.36,
+   "detected_segments": [
+    [
+     0.0,
+     3.96
+    ],
+    [
+     4.29,
+     6.99
+    ],
+    [
+     7.53,
+     10.14
+    ]
+   ],
+   "gt_segments": [
+    [
+     1.0,
+     5.0
+    ],
+    [
+     6.5,
+     10.5
+    ]
+   ],
+   "rtf": 0.0002,
+   "proc_s": 0.003
+  },
+  "WebRTC-mode3": {
+   "F1": 0.724,
+   "prec": 0.711,
+   "rec": 0.738,
+   "gap_fp_rate": 0.69,
+   "onset_err_s": -0.49,
+   "offset_err_s": -0.36,
+   "detected_segments": [
+    [
+     0.0,
+     3.96
+    ],
+    [
+     4.29,
+     6.99
+    ],
+    [
+     7.53,
+     10.14
+    ]
+   ],
+   "gt_segments": [
+    [
+     1.0,
+     5.0
+    ],
+    [
+     6.5,
+     10.5
+    ]
+   ],
+   "rtf": 0.0002,
+   "proc_s": 0.002
+  },
+  "EnergyBaseline": {
+   "F1": 0.657,
+   "prec": 0.714,
+   "rec": 0.608,
+   "gap_fp_rate": 0.56,
+   "onset_err_s": -0.488,
+   "offset_err_s": -0.292,
+   "detected_segments": [
+    [
+     0.19,
+     3.14
+    ],
+    [
+     4.29,
+     6.82
+    ],
+    [
+     7.9,
+     10.21
+    ]
+   ],
+   "gt_segments": [
+    [
+     1.0,
+     5.0
+    ],
+    [
+     6.5,
+     10.5
+    ]
+   ],
+   "rtf": 0.0003,
+   "proc_s": 0.003
+  }
+ }
+}

@@ -1,0 +1,382 @@
+#!/usr/bin/env python3
+"""Audio model benchmark: VAD/endpointing, noise-robust ASR, CAM++ gate, Jev.
+
+Usage: bench.py [all|vad|asr|sense|pvad|jev|report]
+Writes results/*.json, results/logs/<model>.log, results/report.md.
+All numbers in the report are generated from the JSON of the same run.
+"""
+import os, sys, time, json, subprocess, re, wave, platform, datetime
+from pathlib import Path
+ROOT = Path(__file__).resolve().parent.parent
+if os.environ.get('AUDIO_PYLIBS'): sys.path.insert(0, os.environ['AUDIO_PYLIBS'])
+import numpy as np
+SR = 16000
+MODELS, DATA, RESULTS = ROOT/'models', ROOT/'data', ROOT/'results'
+LOGS = RESULTS/'logs'
+REF = "and so my fellow americans ask not what your country can do for you ask what you can do for your country"
+GT_SEGMENTS = [[1.0,5.0],[6.5,10.5]]
+
+def log(name, text):
+    LOGS.mkdir(parents=True, exist_ok=True)
+    with open(LOGS/f'{name}.log','a') as f: f.write(text+'\n')
+    print(text, flush=True)
+
+def load(p):
+    r = subprocess.check_output(['ffmpeg','-v','error','-i',str(p),'-ar','16000','-ac','1','-f','f32le','-'])
+    return np.frombuffer(r, dtype=np.float32).copy()
+
+def speech():
+    return load(DATA/'jfk.flac')
+
+def pink(rng, n):
+    w = rng.standard_normal(n); f = np.fft.rfft(w); fr = np.fft.rfftfreq(n,1/SR); fr[0]=fr[1]
+    y = np.fft.irfft(f/np.sqrt(fr), n); return (y/np.sqrt(np.mean(y**2))).astype(np.float32)
+
+def add_noise(rng, x, snr, kind='white', ref=None):
+    if snr is None: return x.copy()
+    n = rng.standard_normal(len(x)).astype(np.float32) if kind=='white' else pink(rng,len(x))
+    ps = np.mean((ref if ref is not None else x)**2)
+    return (x + n*np.sqrt(ps/(np.mean(n**2)*10**(snr/10)))).astype(np.float32)
+
+def write_wav(path, x):
+    with wave.open(str(path),'wb') as w:
+        w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR)
+        w.writeframes((np.clip(x,-1,1)*32767).astype(np.int16).tobytes())
+
+ASR_CONDS = [('clean',None,'white'),('white10',10,'white'),('white5',5,'white'),
+             ('white0',0,'white'),('white-5',-5,'white'),('pink0',0,'pink')]
+
+def gen_audio():
+    DATA.mkdir(exist_ok=True)
+    sp = speech(); rng = np.random.default_rng(7)
+    for name,snr,kind in ASR_CONDS:
+        p = DATA/f'asr_{name}.wav'
+        if not p.exists(): write_wav(p, add_noise(rng, sp, snr, kind))
+    for inp,out,filt in [('asr_white0','asr_white0_rnnoise','aresample=48000,arnndn=m=models/sh.rnnn,aresample=16000'),
+                         ('asr_white0','asr_white0_afftdn','afftdn=nf=-25'),
+                         ('asr_white-5','asr_white-5_rnnoise','aresample=48000,arnndn=m=models/sh.rnnn,aresample=16000')]:
+        if not (DATA/f'{out}.wav').exists():
+            r = subprocess.run(['ffmpeg','-y','-v','error','-i',str(DATA/f'{inp}.wav'),'-af',filt,'-ar','16000',str(DATA/f'{out}.wav')],cwd=ROOT,capture_output=True,text=True)
+            if r.returncode: print(f'WARN enhance {out} failed: {r.stderr[:200]}')
+    # Jev control clips
+    if not (DATA/'noise_only.wav').exists():
+        write_wav(DATA/'noise_only.wav', np.random.default_rng(1).standard_normal(4*SR).astype(np.float32)*0.1)
+    if not (DATA/'silence.wav').exists():
+        write_wav(DATA/'silence.wav', np.zeros(4*SR,np.float32))
+    print('[data] test wavs ready in data/')
+
+# ---------- VAD ----------
+def build_timeline(snr,kind='white',babble=False,interf=None,level_db=-6,overlap=False):
+    sp = speech(); seg1,seg2 = sp[:4*SR],sp[4*SR:8*SR]
+    x = np.concatenate([np.zeros(SR,np.float32),seg1,np.zeros(int(1.5*SR),np.float32),seg2,np.zeros(SR,np.float32)])
+    gt = np.zeros(len(x),bool); gt[SR:5*SR]=True; gt[int(6.5*SR):int(10.5*SR)]=True
+    if babble:
+        src = interf if interf is not None else sp[8*SR:]
+        if overlap:
+            it = np.tile(src,int(np.ceil(len(x)/len(src))))[:len(x)].copy()
+        else:
+            it = np.concatenate([src[:SR],np.zeros(4*SR,np.float32),src[SR:int(2.5*SR)],np.zeros(SR,np.float32)])
+            it = np.pad(it,(0,max(0,len(x)-len(it))))[:len(x)]
+        rms = np.sqrt(np.mean(seg1**2)); ir = np.sqrt(np.mean(it[it!=0]**2))
+        x = x + it*(rms/ir)*10**(level_db/20)
+    if snr is not None:
+        rng = np.random.default_rng(42)
+        x = add_noise(rng, x, snr, kind, ref=x[gt])
+    return x.astype(np.float32), gt
+
+def silero_probs(x):
+    import onnxruntime as ort
+    sess = ort.InferenceSession(str(MODELS/'silero_vad.onnx'),providers=['CPUExecutionProvider'])
+    state = np.zeros((2,1,128),np.float32); ctx = np.zeros(64,np.float32); probs=[]
+    for i in range(0,len(x)-512,512):
+        chunk = np.concatenate([ctx,x[i:i+512]])[None,:].astype(np.float32)
+        out,state = sess.run(None,{'input':chunk,'state':state,'sr':np.array(SR,np.int64)})
+        probs.append(float(out[0][0])); ctx = x[i+512-64:i+512]
+    return np.array(probs), 512/SR
+
+def webrtc_probs(x,mode=2):
+    import webrtcvad
+    v = webrtcvad.Vad(mode); pcm = (np.clip(x,-1,1)*32767).astype(np.int16); out=[]; step=int(0.03*SR)
+    for i in range(0,len(pcm)-step,step): out.append(1.0 if v.is_speech(pcm[i:i+step].tobytes(),SR) else 0.0)
+    return np.array(out),0.03
+
+def ten_probs(x):
+    import sherpa_onnx
+    cfg = sherpa_onnx.VadModelConfig()
+    cfg.ten_vad.model = str(MODELS/'ten-vad.onnx'); cfg.ten_vad.threshold=0.5
+    cfg.ten_vad.min_silence_duration=0.0; cfg.ten_vad.min_speech_duration=0.0; cfg.sample_rate=SR
+    vad = sherpa_onnx.VoiceActivityDetector(cfg,buffer_size_in_seconds=30)
+    out=[]; win=256
+    for i in range(0,len(x)-win,win):
+        vad.accept_waveform(x[i:i+win]); out.append(1.0 if vad.is_speech_detected() else 0.0)
+    return np.array(out),win/SR
+
+def energy_probs(x):
+    out=[]
+    for i in range(0,len(x)-512,512):
+        out.append(1.0 if np.sqrt(np.mean(x[i:i+512]**2))>0.02 else 0.0)
+    return np.array(out),512/SR
+
+def segments(pred,hop,merge_gap=0.3,min_dur=0.1):
+    segs=[]; start=None
+    for i,p in enumerate(pred):
+        if p and start is None: start=i*hop
+        if not p and start is not None: segs.append([start,i*hop]); start=None
+    if start is not None: segs.append([start,len(pred)*hop])
+    merged=[]
+    for s in segs:
+        if merged and s[0]-merged[-1][1]<=merge_gap: merged[-1][1]=s[1]
+        else: merged.append(s[:])
+    return [[round(a,2),round(b,2)] for a,b in merged if b-a>=min_dur]
+
+def metrics(probs,hop,gt,thr=0.5):
+    pred = probs>=thr
+    centers = np.clip(((np.arange(len(pred))+0.5)*hop*SR).astype(int),0,len(gt)-1); g=gt[centers]
+    tp=int(np.sum(pred&g)); fp=int(np.sum(pred&~g)); fn=int(np.sum(~pred&g))
+    prec=tp/max(tp+fp,1); rec=tp/max(tp+fn,1); f1=2*prec*rec/max(prec+rec,1e-9)
+    t=np.arange(len(pred))*hop
+    on=t[(t>0.5)&(t<2)&pred]; off=t[(t>9)&pred]
+    return dict(F1=round(f1,3),prec=round(prec,3),rec=round(rec,3),
+        gap_fp_rate=round(float(np.mean(pred[~g])),3),
+        onset_err_s=round(float(on[0]-1.0),3) if len(on) else None,
+        offset_err_s=round(float(off[-1]+hop-10.5),3) if len(off) else None,
+        detected_segments=segments(pred,hop), gt_segments=GT_SEGMENTS)
+
+def run_vad():
+    conds=[('clean',None,'white',False),('white10dB',10,'white',False),('white0dB',0,'white',False),
+           ('pink0dB',0,'pink',False),('babble-6dB',None,'white',True)]
+    models=[('SileroVAD',silero_probs),('TEN-VAD',ten_probs),('WebRTC-mode2',lambda x:webrtc_probs(x,2)),
+            ('WebRTC-mode3',lambda x:webrtc_probs(x,3)),('EnergyBaseline',energy_probs)]
+    results={}
+    for cname,snr,kind,bab in conds:
+        x,gt = build_timeline(snr,kind,bab); results[cname]={}
+        for mname,fn in models:
+            try:
+                t0=time.time(); probs,hop=fn(x); dt=time.time()-t0
+                m=metrics(probs,hop,gt); m['rtf']=round(dt/(len(x)/SR),4); m['proc_s']=round(dt,3)
+            except Exception as e:
+                m={'error':str(e)[:300]}
+            results[cname][mname]=m
+            log(mname, f'[vad] {cname} {mname} {json.dumps(m,ensure_ascii=False)}')
+    RESULTS.mkdir(exist_ok=True)
+    json.dump(results,open(RESULTS/'vad_results.json','w'),indent=1,ensure_ascii=False)
+    return results
+
+# ---------- ASR ----------
+def wer(ref,hyp):
+    r=ref.split(); h=re.sub(r'[^a-z ]','',hyp.lower()).split()
+    d=np.zeros((len(r)+1,len(h)+1),int)
+    for i in range(len(r)+1): d[i,0]=i
+    for j in range(len(h)+1): d[0,j]=j
+    for i in range(1,len(r)+1):
+        for j in range(1,len(h)+1):
+            d[i,j]=min(d[i-1,j]+1,d[i,j-1]+1,d[i-1,j-1]+(r[i-1]!=h[j-1]))
+    return round(float(d[len(r),len(h)]/len(r)),3)
+
+def snr_vs_clean(x,sp):
+    a,b=sp[:8*SR],x[:8*SR]
+    corr=np.correlate(b-b.mean(),a-a.mean(),'full'); lag=int(np.argmax(corr)-(len(a)-1))
+    if lag>0: xx,ss=x[lag:],sp[:len(x)-lag]
+    else: xx,ss=x[:len(sp)+lag],sp[-lag:]
+    n=min(len(xx),len(ss)); xx,ss=xx[:n],ss[:n]
+    g=np.dot(xx,ss)/max(np.dot(xx,xx),1e-9); err=ss-g*xx
+    return round(float(10*np.log10(np.mean(ss**2)/np.mean(err**2))),2)
+
+def run_asr():
+    gen_audio(); sp=speech()
+    names=[c[0] for c in ASR_CONDS]+['white0_rnnoise','white0_afftdn','white-5_rnnoise']
+    results={'reference_text':REF,'waveform_snr_db':{}}
+    for n in ['white0','white0_rnnoise','white0_afftdn','white-5','white-5_rnnoise']:
+        p=DATA/f'asr_{n}.wav'
+        if p.exists(): results['waveform_snr_db'][n]=snr_vs_clean(load(p),sp)
+    from faster_whisper import WhisperModel
+    for size in ('tiny','base'):
+        t0=time.time(); model=WhisperModel(str(MODELS/f'fw-{size}'),device='cpu',compute_type='int8')
+        results[size]={'load_s':round(time.time()-t0,2)}
+        for name in names:
+            p=DATA/f'asr_{name}.wav'
+            if not p.exists(): continue
+            t0=time.time(); segs,info=model.transcribe(load(p),language='en',beam_size=1,vad_filter=False)
+            text=' '.join(s.text for s in segs).strip(); dt=time.time()-t0
+            results[size][name]={'wer':wer(REF,text),'rtf':round(dt/11,3),'seconds':round(dt,2),'text':text}
+            log(f'faster-whisper-{size}', f'[asr] {name} WER={results[size][name]["wer"]} {dt:.2f}s text={text!r}')
+        del model
+    json.dump(results,open(RESULTS/'asr_results.json','w'),indent=1,ensure_ascii=False)
+    return results
+
+def sense_dir():
+    d=sorted(MODELS.glob('sherpa-onnx-sense-voice*'))
+    return d[0] if d else None
+
+def run_sense():
+    import sherpa_onnx
+    d=sense_dir()
+    if d is None: log('SenseVoice','[sense] SKIPPED: model dir not found, run make init'); return {}
+    t0=time.time()
+    rec=sherpa_onnx.OfflineRecognizer.from_sense_voice(model=str(d/'model.int8.onnx'),tokens=str(d/'tokens.txt'),num_threads=4,use_itn=True)
+    out={'load_s':round(time.time()-t0,2),'reference_text_en':REF}
+    def run(x):
+        s=rec.create_stream(); s.accept_waveform(SR,x); t=time.time(); rec.decode_stream(s)
+        return s.result.text, time.time()-t
+    for name in [c[0] for c in ASR_CONDS]+['white0_rnnoise','white0_afftdn']:
+        p=DATA/f'asr_{name}.wav'
+        if not p.exists(): continue
+        text,dt=run(load(p)); out[name]={'wer':wer(REF,text),'rtf':round(dt/11,3),'seconds':round(dt,2),'text':text}
+        log('SenseVoice', f'[sense] {name} WER={out[name]["wer"]} {dt:.2f}s text={text!r}')
+    zh=load(d/'test_wavs'/'zh.wav'); rng=np.random.default_rng(3)
+    for snr in (None,10,0):
+        x=add_noise(rng,zh,snr) if snr is not None else zh.copy()
+        text,dt=run(x.astype(np.float32))
+        out[f'zh_{snr}']={'rtf':round(dt/(len(zh)/SR),3),'seconds':round(dt,2),'text':text}
+        log('SenseVoice', f'[sense] zh snr={snr} {dt:.2f}s text={text!r}')
+    json.dump(out,open(RESULTS/'sense_results.json','w'),indent=1,ensure_ascii=False)
+    return out
+
+# ---------- CAM++ gate ----------
+def run_pvad():
+    import sherpa_onnx
+    d=sense_dir()
+    if d is None or not (MODELS/'campplus.onnx').exists():
+        log('CAM++-gate','[pvad] SKIPPED: campplus/sensevoice missing, run make init'); return {}
+    sp=speech(); zh=load(d/'test_wavs'/'zh.wav'); en2=load(d/'test_wavs'/'en.wav')
+    cfg=sherpa_onnx.SpeakerEmbeddingExtractorConfig(model=str(MODELS/'campplus.onnx'),num_threads=2)
+    extractor=sherpa_onnx.SpeakerEmbeddingExtractor(cfg)
+    def emb(x):
+        s=extractor.create_stream(); s.accept_waveform(SR,x); s.input_finished()
+        v=np.array(extractor.compute(s),dtype=np.float64); return v/np.linalg.norm(v)
+    enroll=emb(sp[8*SR:11*SR])
+    sanity={'jfk0-4':round(float(emb(sp[:4*SR])@enroll),3),'jfk4-8':round(float(emb(sp[4*SR:8*SR])@enroll),3),
+            'zh0-4':round(float(emb(zh[:4*SR])@enroll),3),'en2_0-4':round(float(emb(en2[:4*SR])@enroll),3)}
+    log('CAM++-gate', f'[pvad] enrollment=JFK[8:11] sanity_cosine={sanity}')
+    conds={'A_original_same_speaker_-6dB':(None,-6,False),'B_diff_zh_-6dB':(zh,-6,False),
+           'C_diff_en_-6dB':(en2,-6,False),'D_diff_zh_0dB':(zh,0,False),'E_overlap_zh_-6dB':(zh,-6,True)}
+    out={'model':'3dspeaker_speech_campplus_sv_zh_en_16k-common_advanced.onnx',
+         'enrollment':'JFK speech[8:11] 3.0s','sanity_cosine_vs_enrollment':sanity,'conditions':{}}
+    for cname,(interf,level,overlap) in conds.items():
+        x,gt=build_timeline(None,babble=True,interf=interf,level_db=level,overlap=overlap)
+        t0=time.time(); probs,hop=silero_probs(x); sil_dt=time.time()-t0
+        base=metrics(probs,hop,gt); base['rtf']=round(sil_dt/(len(x)/SR),4)
+        entry={'silero_only':base,'windows':{}}
+        log('CAM++-gate', f'[pvad] {cname} silero_only gap_fp={base["gap_fp_rate"]} rec={base["rec"]} F1={base["F1"]} segments={base["detected_segments"]}')
+        for win_s in (0.75,1.0,1.5,2.0):
+            ends=[]; cos=[]; t_emb=0.0; t=0.25
+            while t<=len(x)/SR+1e-9:
+                a=max(0,int((t-win_s)*SR)); b=int(t*SR); tt=time.time()
+                cos.append(float(emb(x[a:b])@enroll)); t_emb+=time.time()-tt; ends.append(t); t+=0.25
+            ends=np.array(ends); cos=np.array(cos)
+            frame_t=(np.arange(len(probs))+0.5)*hop
+            idx=np.clip(np.searchsorted(ends,frame_t),0,len(cos)-1)
+            frame_cos=cos[idx]
+            centers=np.clip(((np.arange(len(probs))+0.5)*hop*SR).astype(int),0,len(gt)-1); g=gt[centers]
+            ths={}
+            for thr in (0.2,0.3,0.4,0.5,0.6):
+                pred=(probs>=0.5)&(frame_cos>=thr)
+                tp=int(np.sum(pred&g)); fp=int(np.sum(pred&~g)); fn=int(np.sum(~pred&g))
+                prec=tp/max(tp+fp,1); rec=tp/max(tp+fn,1)
+                ths[str(thr)]={'F1':round(2*prec*rec/max(prec+rec,1e-9),3),'prec':round(prec,3),
+                               'rec':round(rec,3),'gap_fp_rate':round(float(np.mean(pred[~g])),3),
+                               'detected_segments':segments(pred,hop)}
+            entry['windows'][str(win_s)]={'emb_ms_per_window':round(t_emb/len(cos)*1000,1),
+                'rtf_total':round((sil_dt+t_emb)/(len(x)/SR),4),
+                'cos_target_mean':round(float(np.mean(frame_cos[g])),3),
+                'cos_gap_mean':round(float(np.mean(frame_cos[~g])),3),'thresholds':ths}
+            log('CAM++-gate', f'[pvad] {cname} win={win_s}s cos_target={entry["windows"][str(win_s)]["cos_target_mean"]} cos_gap={entry["windows"][str(win_s)]["cos_gap_mean"]} thr0.3={ths["0.3"]}')
+        out['conditions'][cname]=entry
+    json.dump(out,open(RESULTS/'pvad_results.json','w'),indent=1,ensure_ascii=False)
+    return out
+
+# ---------- Jev ----------
+def run_jev():
+    repo=MODELS/'jev-repo'; ckpt=repo/'checkpoints'/'jev-tiny'
+    if not ckpt.exists():
+        msg='[jev] SKIPPED: weights not present (CC BY-NC-SA-4.0 non-commercial, ~1.85GB). Run WITH_JEV=1 make init and place Tiny weights per upstream README.'
+        log('Qwen-Audio-Jev-Tiny',msg)
+        out={'status':'skipped','reason':msg}
+        json.dump(out,open(RESULTS/'jev_results.json','w'),indent=1,ensure_ascii=False); return out
+    sys.path.insert(0,str(repo/'src'))
+    from qwen_audio_jev import JevModel
+    m=JevModel(checkpoint=str(ckpt),gpus=0)
+    cases=[('speech_clean','asr_clean.wav'),('speech_white10','asr_white10.wav'),('speech_white0','asr_white0.wav'),
+           ('speech_white-5','asr_white-5.wav'),('speech_pink0','asr_pink0.wav'),
+           ('noise_only','noise_only.wav'),('silence','silence.wav')]
+    out={'model':'Qwen-Audio-3.1-Jev-Tiny','device':'CPU','cases':[]}
+    for qid,audio in cases:
+        t=time.time()
+        r=m.predict(audio=[str(DATA/audio)],question='Is there human speech in this audio?',task='noul',
+                    criteria={'true':'Yes.','false':'No.'},question_id=qid)
+        rec={'case':qid,'audio':audio,'seconds':round(time.time()-t,2),'result':r}
+        out['cases'].append(rec); log('Qwen-Audio-Jev-Tiny',f'[jev] {qid} {rec["seconds"]}s {json.dumps(r)[:300]}')
+    json.dump(out,open(RESULTS/'jev_results.json','w'),indent=1,ensure_ascii=False,default=str)
+    return out
+
+# ---------- report ----------
+def load_json(name):
+    p=RESULTS/name
+    return json.loads(p.read_text()) if p.exists() else None
+
+def make_report():
+    vad,asr,sense,pvad,jev=(load_json(n) for n in
+        ('vad_results.json','asr_results.json','sense_results.json','pvad_results.json','jev_results.json'))
+    L=[f'# Audio 模型实测报告','',
+       f'生成时间：{datetime.datetime.now().isoformat(timespec="seconds")}；机器：{platform.platform()}；'
+       f'Python {platform.python_version()}；CPU 核数 {os.cpu_count()}。',
+       '本报告由 `scripts/bench.py` 从同目录 `*_results.json` 自动生成，数字为本次运行实测；'
+       '逐样本原始输出见 `logs/*.log`。样本小（英文 JFK 11s + 中文 1 句），只作相对比较。','']
+    if vad:
+        L+=['## VAD / 判停（真值语音段 [1.0,5.0]s、[6.5,10.5]s）','',
+            '| 条件 | 模型 | F1 | 静音误触发率 | 起始误差(s) | 结束误差(s) | RTF | 检测到的语音段 |',
+            '|---|---|---|---|---|---|---|---|']
+        for cond,ms in vad.items():
+            for m,v in ms.items():
+                if 'error' in v: L.append(f'| {cond} | {m} | ERROR | {v["error"]} | | | | |'); continue
+                L.append(f'| {cond} | {m} | {v["F1"]} | {v["gap_fp_rate"]} | {v["onset_err_s"]} | {v["offset_err_s"]} | {v["rtf"]} | {v["detected_segments"]} |')
+        L.append('')
+    if asr:
+        L+=['## 抗干扰 ASR','',f'参考文本：`{asr["reference_text"]}`','',
+            f'波形 SNR（对齐+最优增益，dB）：{asr.get("waveform_snr_db")}','']
+        for size in ('tiny','base'):
+            if size not in asr: continue
+            L+=[f'### faster-whisper {size}（load {asr[size].get("load_s")}s）','',
+                '| 条件 | WER | RTF | 实际转写 |','|---|---|---|---|']
+            for k,v in asr[size].items():
+                if isinstance(v,dict): L.append(f'| {k} | {v["wer"]} | {v["rtf"]} | {v["text"]} |')
+            L.append('')
+    if sense:
+        L+=['## SenseVoice-Small int8','',f'英文参考：`{sense.get("reference_text_en")}`','',
+            '| 条件 | WER | RTF | 实际转写 |','|---|---|---|---|']
+        for k,v in sense.items():
+            if isinstance(v,dict): L.append(f'| {k} | {v.get("wer","-")} | {v["rtf"]} | {v["text"]} |')
+        L.append('')
+    if pvad:
+        L+=['## Silero + CAM++ 说话人门控','',
+            f'注册音：{pvad["enrollment"]}；健全性余弦：{pvad["sanity_cosine_vs_enrollment"]}','',
+            '| 条件 | Silero 单独误触发/召回 | +门控(窗1.5s,阈0.3)误触发/召回/F1 | 目标余弦均值 | 背景余弦均值 |',
+            '|---|---|---|---|---|']
+        for c,e in pvad['conditions'].items():
+            w=e['windows']['1.5']; th=w['thresholds']['0.3']; s=e['silero_only']
+            L.append(f'| {c} | {s["gap_fp_rate"]} / {s["rec"]} | {th["gap_fp_rate"]} / {th["rec"]} / {th["F1"]} | {w["cos_target_mean"]} | {w["cos_gap_mean"]} |')
+        L.append('')
+    if jev:
+        L+=['## Qwen-Audio-Jev-Tiny','']
+        if jev.get('status')=='skipped': L+=[jev['reason'],'']
+        else:
+            L+=['| case | 音频 | 耗时(s) | 原始结果 |','|---|---|---|---|']
+            for c in jev.get('cases',[]):
+                L.append(f'| {c["case"]} | {c["audio"]} | {c["seconds"]} | `{json.dumps(c["result"],ensure_ascii=False)[:200]}` |')
+            L.append('')
+    RESULTS.mkdir(exist_ok=True)
+    (RESULTS/'report.md').write_text('\n'.join(L))
+    print(f'[report] wrote {RESULTS/"report.md"}')
+
+def main():
+    cmd=sys.argv[1] if len(sys.argv)>1 else 'all'
+    LOGS.mkdir(parents=True,exist_ok=True)
+    if cmd in ('all','vad'): run_vad()
+    if cmd in ('all','asr'): run_asr()
+    if cmd in ('all','sense'): run_sense()
+    if cmd in ('all','pvad'): run_pvad()
+    if cmd in ('all','jev'): run_jev()
+    if cmd in ('all','report'): make_report()
+
+if __name__=='__main__':
+    main()

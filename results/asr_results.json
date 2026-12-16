@@ -1,0 +1,124 @@
+{
+ "reference_text": "and so my fellow americans ask not what your country can do for you ask what you can do for your country",
+ "waveform_snr_db": {
+  "white0": 2.98,
+  "white0_rnnoise": 9.0,
+  "white0_afftdn": 3.61,
+  "white-5": 1.14,
+  "white-5_rnnoise": 4.84
+ },
+ "tiny": {
+  "load_s": 0.65,
+  "clean": {
+   "wer": 0.0,
+   "rtf": 0.137,
+   "seconds": 1.51,
+   "text": "And so my fellow Americans ask not what your country can do for you ask what you can do for your country."
+  },
+  "white10": {
+   "wer": 0.0,
+   "rtf": 0.099,
+   "seconds": 1.09,
+   "text": "And so my fellow Americans  ask not  what your country can do for you  ask what you can do for your country."
+  },
+  "white5": {
+   "wer": 0.182,
+   "rtf": 0.08,
+   "seconds": 0.88,
+   "text": "And so my fellow nerd,  and not watch your country can do for you  as what you can do for your country."
+  },
+  "white0": {
+   "wer": 0.182,
+   "rtf": 0.081,
+   "seconds": 0.89,
+   "text": "And so my fellow nurse, S.  Not what your country can do for you, S.  But you can do for your country."
+  },
+  "white-5": {
+   "wer": 0.636,
+   "rtf": 0.09,
+   "seconds": 0.99,
+   "text": "And so my soul on earth  And not  What's going to happen to you  And what you can do"
+  },
+  "pink0": {
+   "wer": 0.227,
+   "rtf": 0.082,
+   "seconds": 0.9,
+   "text": "and so my fellow nurse, and not what your husband can do for you, and what you can do for your husband."
+  },
+  "white0_rnnoise": {
+   "wer": 0.591,
+   "rtf": 0.129,
+   "seconds": 1.42,
+   "text": "And so my fellow nurse,  ask not  What's your fudging fudging fudging news?  Ask for fudging fudging"
+  },
+  "white0_afftdn": {
+   "wer": 0.182,
+   "rtf": 0.071,
+   "seconds": 0.78,
+   "text": "And so my fellow nurse,  ass not  what your country can do for you  ass like you can do for your country"
+  },
+  "white-5_rnnoise": {
+   "wer": 0.909,
+   "rtf": 0.076,
+   "seconds": 0.83,
+   "text": "And go my soul and earth, and stop.  Watch the fudge, fudge, fudge, fudge, fudge, fudge, fudge, fudge, fudge, fudge, fudge."
+  }
+ },
+ "base": {
+  "load_s": 0.99,
+  "clean": {
+   "wer": 0.0,
+   "rtf": 0.119,
+   "seconds": 1.31,
+   "text": "And so my fellow Americans ask not what your country can do for you,  ask what you can do for your country."
+  },
+  "white10": {
+   "wer": 0.0,
+   "rtf": 0.12,
+   "seconds": 1.32,
+   "text": "And so my fellow Americans, ask not what your country can do for you,  ask what you can do for your country."
+  },
+  "white5": {
+   "wer": 0.0,
+   "rtf": 0.142,
+   "seconds": 1.57,
+   "text": "And so my fellow Americans, ask not what your country can do for you,  ask what you can do for your country."
+  },
+  "white0": {
+   "wer": 0.091,
+   "rtf": 0.128,
+   "seconds": 1.41,
+   "text": "And so my fellow Americans,  As not,  What your country can do for you,  As what you can do for your country."
+  },
+  "white-5": {
+   "wer": 0.591,
+   "rtf": 0.126,
+   "seconds": 1.39,
+   "text": "And so my fellow nerds  And not  What about husband and groom to do?  And for you to do to your husband"
+  },
+  "pink0": {
+   "wer": 0.091,
+   "rtf": 0.12,
+   "seconds": 1.32,
+   "text": "and so my fellow Americans,  and not what your country can do for you,  and what you can do for your country."
+  },
+  "white0_rnnoise": {
+   "wer": 0.227,
+   "rtf": 0.136,
+   "seconds": 1.49,
+   "text": "And so my fellow nurse,  ask not what your searching can do to you,  ask what you can do to your search."
+  },
+  "white0_afftdn": {
+   "wer": 0.136,
+   "rtf": 0.12,
+   "seconds": 1.32,
+   "text": "And so my fellow America  has not  what your country can do for you  has what you can do for your country"
+  },
+  "white-5_rnnoise": {
+   "wer": 0.773,
+   "rtf": 0.142,
+   "seconds": 1.56,
+   "text": "And so am I, so under, and not what those such things do to do, and such things do to look like."
+  }
+ }
+}
