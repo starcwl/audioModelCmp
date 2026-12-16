@@ -68,6 +68,10 @@ PY
     printf '%s  %s\n' 1cb535bb0ffe3ffa0ac941bae4898aeb87adef7b88bb58f665af08eded6f6070 models/easy.pt > .cache/easy.sha
     check .cache/easy.sha
 fi
+if [ "$mode" = --full ]; then
+    bash extensions/speaker/prepare.sh "$PWD"
+    bash extensions/ke/prepare.sh "$PWD"
+fi
 printf '%s\n' "$mode" > .cache/profile.tmp
 mv .cache/profile.tmp .cache/profile
 echo "Environment ready: $mode"

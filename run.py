@@ -5,9 +5,23 @@ from pathlib import Path
 import numpy as np
 
 ROOT=Path(__file__).resolve().parent
+CORE = {
+    "silero_smart": ("bench.py", {"results.csv":408, "smart_scores.csv":None}),
+    "fsmn": ("fsmn.py", {"fsmn_results.csv":204}),
+    "smart_public": ("real.py", {"public_scores.csv":96}),
+    "easy_prefix": ("easy_eval.py", {"easy_prefix_results.csv":80}),
+}
+EXTRA = {
+    "speaker": ("extensions/speaker/eval_speaker.py", "speaker", ["--root", str(ROOT)]),
+    "ke_semanticvad": ("extensions/ke/evaluate.py", "ke-semanticvad", [
+        "--cache", str(ROOT/"models/ke-semanticvad"), "--manifest", str(ROOT/"manifest.json")]),
+    "rightnow_duplex": ("extensions/duplex/rightnow_eval.py", "rightnow-duplex", ["--root", str(ROOT)]),
+}
 def table(headers,rows):
     return ["| "+" | ".join(headers)+" |","|"+"|".join("---" for _ in headers)+"|"]+[
         "| "+" | ".join(str(v).replace("|","\\|").replace("\n"," ") for v in row)+" |" for row in rows]
+def extension_report(name):
+    return "rightnow_report.md" if name=="rightnow_duplex" else "report.md"
 def csv_rows(dir,f):
     p=dir/f
     with p.open() as stream: return list(csv.DictReader(stream))
@@ -67,16 +81,33 @@ def report(dir,m):
        lines+=["","### 误判样例（每模型／条件／标签最多 2 条）","",*table(["模型","条件","样本 ID","标注","预测","原始分数／转写"],examples)]
     detail=[f"[{name}]({file})" for name,file in [("公开样本逐条结果","public_scores.csv"),("同片段比较","easy_prefix_results.csv"),("运行元数据／输入校验和","run.json")] if (dir/file).exists()]
     lines+=[""," · ".join(detail),
-      "样本编号可在音频 manifest 里找到。固定片段 CPU 耗时不能当实时开口延迟；没有测试旁人、回声、误打断或全双工。",
-      "","","未实现 adapters：SoulX-Duplug、Fish ATD、DualTurn 和其它全双工系统，没有本地实测分数。"]
+      "样本编号可在音频 manifest 里找到。固定片段 CPU 耗时不能当实时开口延迟；这部分没有测试旁人、回声或打断。",
+      "", "## 其他测试：不能和音频判停混排", ""]
+    for name, title in [("speaker", "目标说话人：VoxLock / nomo-pvad"),
+                        ("ke_semanticvad", "文本完句：KE-SemanticVAD"),
+                        ("rightnow_duplex", "全双工：RightNow Duplex")]:
+        if name not in status:
+            continue
+        stage=status[name]
+        _, sub, _=EXTRA[name]
+        filename=extension_report(name)
+        links=[f"[子报告]({sub}/{filename})"] if (dir/sub/filename).is_file() else []
+        if (dir/sub/"status.json").is_file(): links.append(f"[状态]({sub}/status.json)")
+        if (dir/f"{name}.log").is_file(): links.append(f"[执行日志]({name}.log)")
+        if stage["status"] != "OK" and stage.get("reason"): links.append(stage["reason"])
+        lines.append(f"- {title}：{stage['status']}。" + " · ".join(links))
+    lines+=["","不在本次范围：SoulX-Duplug、Fish ATD、DualTurn。"]
     (dir/"report.md").write_text("\n".join(lines)+"\n")
 
 def main():
     p=argparse.ArgumentParser(description=__doc__)
-    p.add_argument("--lite",action="store_true",help="Skip Easy Turn (no PyTorch checkpoint needed)")
+    p.add_argument("--lite", action="store_true", help="Only run the lightweight core inference")
+    p.add_argument("--only", action="append", choices=[*CORE, *EXTRA],
+                   help="Only run this named stage; repeat for multiple stages")
     args=p.parse_args()
     profile=(ROOT/".cache/profile").read_text().strip()
-    if args.lite:profile="--lite"
+    if args.lite: profile="--lite"
+    selected=list(dict.fromkeys(args.only or [*CORE, *EXTRA]))
     now_id=datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S%fZ")
     out=ROOT/"runs"/now_id
     out.mkdir(parents=True)
@@ -84,7 +115,11 @@ def main():
     from input_manifest import verify
     os.chdir(ROOT)
     try:
-        verify("manifest.json",102);verify("public_manifest.json",96)
+        if (any(name in selected for name in ("silero_smart","fsmn","easy_prefix"))
+                or ("rightnow_duplex" in selected and os.environ.get("RIGHTNOW_WS_URL"))):
+            verify("manifest.json",102)
+        if any(name in selected for name in ("smart_public","easy_prefix")):
+            verify("public_manifest.json",96)
     except Exception as ex:
         (out/"preflight.log").write_text(str(ex)+"\n")
         (out/"report.md").write_text("# 本次未执行推理\n\n输入缺失或校验失败。请重跑 init.sh。见 [预检日志](preflight.log)。\n")
@@ -93,39 +128,56 @@ def main():
     if Path("/proc/cpuinfo").exists():
         cpu=next((l.split(":",1)[1].strip() for l in Path("/proc/cpuinfo").read_text().splitlines() if l.startswith("model name")),cpu)
     pkgs={}
-    for name in ["onnxruntime","numpy","scipy","funasr-onnx","torch","transformers"]:
+    for name in ["onnxruntime","numpy","scipy","funasr-onnx","torch","transformers","voxlock","modelscope","torchaudio","soundfile","aiohttp"]:
         try:pkgs[name]=importlib.metadata.version(name)
         except importlib.metadata.PackageNotFoundError:pass
     assets=["models/silero.onnx","models/smart.onnx","models/fsmn/model.onnx","models/fsmn/config.yaml","models/fsmn/am.mvn","manifest.json","public_manifest.json"]
-    if profile=="--full":assets.append("models/easy.pt")
+    if profile=="--full" and "easy_prefix" in selected: assets.append("models/easy.pt")
+    if "speaker" in selected: assets.append("extensions/speaker/prepare.sh")
+    if "ke_semanticvad" in selected: assets.append("extensions/ke/SHA256SUMS")
+    for stage in selected:
+        if stage in EXTRA: assets.append(EXTRA[stage][0])
     asset_hash={n:digest(ROOT/n) for n in assets if (ROOT/n).is_file()}
     m={"start_utc":now(),"platform":platform.platform(),"cpu":cpu,"python":platform.python_version(),"profile":profile,
        "package_versions":pkgs,"asset_sha256":asset_hash,"stages":{}}
     for f in ("models","audio","public"):
         (out/f).symlink_to(ROOT/f,target_is_directory=True)
     for f in ("manifest.json","public_manifest.json"):
-        (out/f).write_bytes((ROOT/f).read_bytes())
-    stages=[("silero_smart","bench.py",{"results.csv":408,"smart_scores.csv":None}),
-            ("fsmn","fsmn.py",{"fsmn_results.csv":204}),
-            ("smart_public","real.py",{"public_scores.csv":96}),
-            ("easy_prefix","easy_eval.py",{"easy_prefix_results.csv":80})]
+        if (ROOT/f).is_file(): (out/f).write_bytes((ROOT/f).read_bytes())
     failures=0
-    for stage,script,expect in stages:
-        if stage=="easy_prefix" and profile=="--lite":
-            m["stages"][stage]={"status":"SKIPPED","reason":"轻量模式未运行 Easy Turn"}
+    for stage in selected:
+        if (profile=="--lite" and stage in {"easy_prefix",*EXTRA}
+                and not (stage=="rightnow_duplex" and args.only)):
+            m["stages"][stage]={"status":"SKIPPED","reason":"轻量模式未初始化此阶段"}
             continue
+        if stage in CORE:
+            script,expect=CORE[stage]
+            cmd=[str(ROOT/script)]
+            destination=None
+        else:
+            script,sub,arguments=EXTRA[stage]
+            destination=out/sub
+            destination.mkdir()
+            cmd=[str(ROOT/script),*arguments,"--out",str(destination)]
+            expect={}
         print(f"Running {stage} ...",flush=True)
         t=time.perf_counter()
         with (out/f"{stage}.log").open("w") as f:
-            proc=subprocess.run([sys.executable,"-u",str(ROOT/script)],cwd=out,stdout=f,stderr=subprocess.STDOUT)
+            proc=subprocess.run([sys.executable,"-u",*cmd],cwd=out,stdout=f,stderr=subprocess.STDOUT)
         entry={"seconds":round(time.perf_counter()-t,3),"exit_code":proc.returncode}
         try:
-            if proc.returncode: raise RuntimeError(f"exit {proc.returncode}")
+            if stage=="rightnow_duplex" and proc.returncode==77 and (destination/"status.json").is_file():
+                detail=json.loads((destination/"status.json").read_text())
+                entry.update(status="SKIPPED",reason=detail.get("reason","未配置本地 GPU 服务"))
+            elif proc.returncode:
+                raise RuntimeError(f"exit {proc.returncode}")
+            elif destination is not None and not (destination/extension_report(stage)).is_file():
+                raise RuntimeError("missing extension report.md")
             for file,n in expect.items():
                 size=len(csv_rows(out,file))
                 if (n is None and not size) or (n is not None and size!=n):
                     raise ValueError(f"{file}: {size} rows, expected {n}")
-            entry["status"]="OK"
+            entry.setdefault("status","OK")
         except Exception as ex:
             entry.update(status="FAILED",reason=str(ex));failures+=1
         m["stages"][stage]=entry
