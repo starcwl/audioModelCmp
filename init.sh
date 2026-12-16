@@ -71,6 +71,7 @@ fi
 if [ "$mode" = --full ]; then
     bash extensions/speaker/prepare.sh "$PWD"
     bash extensions/ke/prepare.sh "$PWD"
+    bash extensions/jev/prepare.sh "$PWD"
 fi
 printf '%s\n' "$mode" > .cache/profile.tmp
 mv .cache/profile.tmp .cache/profile

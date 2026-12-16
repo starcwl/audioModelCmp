@@ -1,0 +1,23 @@
+{
+  "model": "FunAudioLLM/Qwen-Audio-3.1-Jev-Tiny",
+  "model_revision": "63057b786f90c0faf5a98ffaa285e05c9bb76a5d",
+  "sdk_revision": "6eb215ad5501176fd09f134930cae2c1ba7bf938",
+  "device": "cpu",
+  "precision": "fp32",
+  "count": 144,
+  "smoke": false,
+  "threads": 2,
+  "threshold": 0.5,
+  "prompt": "Has the speaker finished their current conversational turn by the end of this audio?",
+  "criteria": {
+    "true": "The speaker has finished their turn.",
+    "false": "The speaker has not finished their turn."
+  },
+  "batch_wall_s": 280.7263455719999,
+  "packages": {
+    "torch": "2.10.0+cpu",
+    "torchaudio": "2.10.0+cpu",
+    "transformers": "5.3.0",
+    "qwen-audio-jev": "0.6.0"
+  }
+}
