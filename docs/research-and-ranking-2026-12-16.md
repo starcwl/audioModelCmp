@@ -183,6 +183,24 @@ RNNoise 确实把波形 SNR 抬高约 4–6dB（听感更干净），但三家 A
 
 **对排名的影响**：三榜顺序不变。判停榜第 1 名组合在「有注册音、怕背景人误触发」的场景升级为 **Silero（触发）+ CAM++ 门控（身份）+ Smart Turn（判停）**；无注册音时维持原组合。抗干扰榜补一句：重叠人声是当前级联方案的真空区，TSE（ClearerVoice/WeSep）是唯一对症的开源路线，但体积/因果性/部署成熟度都还没到端侧可用，本次未实测。
 
+### 4.6 补充评估（2026-12-16 追加）：Easy-Turn / Smart Turn / VoxLock / nomo-pvad / KE-SemanticVAD / RightNow 小权重
+
+逐个核实身份后，只有 Smart Turn 能在本机 CPU 轻量实测并已接入 `bench.py turn`（init 自动下载权重）；其余五项如实标纸面/未实测及原因，不硬塞数字。
+
+**Smart Turn v3.2（Pipecat/Daily）——已实测。** 仓库 github.com/pipecat-ai/smart-turn，权重 HF pipecat-ai/smart-turn-v3，代码与权重均 BSD-2-Clause。Whisper-Tiny encoder + 线性头约 8M 参数，23 语种含中文；CPU int8 ONNX 8,679,182 字节，输入 16kHz、最多 8s（超长取最后 8s、不足开头补零），输出 P(turn complete)，阈值 0.5。官方测试集准确率 CPU 版 92.63% / fp32 版 93.71%（纸面）。本机实测（同口径样本，原始数据 `results/turn_results.json`）：英文完整句（最后 8s）0.864、截断前 4s 0.183、截断前 8s 0.069；加噪完整句白噪 10dB 0.972、白噪 0dB 0.982、粉噪 0dB 0.972——**判停判断对噪声不敏感**；中文完整句 0.971，但中文截断前 2s 为 0.607 误判 complete（官方警告勿喂极短片段，2s 正属此列）。纯静音 0.988、纯噪声 0.938——**它不是 VAD**，必须在 Silero 检出语音轮次后的静音点调用。单次推理本机约 210–310ms（含 mel 前端、机器负载高时；探针单线程中位约 60ms）。结论：判停榜第 1 名组合的 Smart Turn 一环由纸面变实测，组合成立。
+
+**Easy-Turn（西北工业大学 ASLP + 华为）——纸面，未实测。** 仓库 github.com/ASLP-lab/Easy-Turn，权重 HF ASLP-lab/Easy-Turn，代码与权重 Apache-2.0，论文 arXiv:2509.23938。Whisper-Medium 编码器 + adaptor + Qwen2.5-0.5B 生成式四状态判停（complete/incomplete/backchannel/wait）并同时输出 ASR 转写；中文主力（1,145 小时训练），英文未经官方实证。权重 checkpoint.pt 3.45GB pickle、无 ONNX，官方推理为 WeNet 批处理 + 单卡 GPU（RTX 4090 延迟 263ms、显存 2559MB、自建集四状态准确率 91–98%，均为自报）。本机无 GPU/内存约 6GB 不适合，未下载未实测。定位：GPU 服务器上的中文语义判停（尤其 backchannel/wait 区分是 Smart Turn 没有的），不是 CPU 实时组件；判停榜列为 GPU 场景候选，不动 CPU 榜序。
+
+**VoxLock——纸面，未实测（安全拦截待批准）。** 仓库 github.com/arbazsiddiqui/voxlock，权重 HF arbazsiddiqui/voxlock，代码与权重 Apache-2.0，论文 arXiv:2610.40727。27M 因果 BSRNN 目标说话人提取，输出隔离后音频波形；免预注册（自动取通话前 15s 声纹，也可传 ≥3s sample），算法延迟 24ms；ONNX int8 两文件合计约 74MiB，pip 依赖仅 numpy/onnxruntime 等、无需 torch，官方单线程 RTF 0.77。自报 Krisp 基准 WER 4.95%、背景词泄漏 0.11/min（未独立验证）；训练为英文（LibriSpeech+AMI），中文无官方数据。本次探针在下载 wheel 核查时被执行安全检查拦截、未获批准运行，故未实测、未接入 bench。定位：与 §4.5 CAM++ 门控互补——门控解决「谁触发」，VoxLock 解决「把目标人声分离出来送 ASR」，且免注册；中文效果与重叠场景表现待批准后实测，暂列抗干扰榜纸面候选（TSE 路线里体积/因果性/部署形态目前最接近可用）。
+
+**nomo-pvad（涂鸦智能 Tuya Nomo）——纸面，未实测。** 官方只发 HF TuyaNomo/nomo-pvad（未找到官方 GitHub），代码与权重 Apache-2.0。18.16M 参数单网络融合 VAD + 目标说话人判别，中英支持；必须注册音（建议 ≥10s），16kHz 按 160ms chunk 输出 P(target)，默认阈值 0.7。权重 nomo_pvad.pt 约 35MB，但推理依赖 torch+torchaudio+librosa+modelscope 全套且首次运行另下 ERes2NetV2 注册模型，本机依赖重、未实测；sherpa-onnx 有第三方 ONNX 集成 PR（非官方，保真度未核实）。定位：与 CAM++ 门控同类但帧级融合、理论延迟更低，中文对口；值得在装 torch 或 ONNX 路线核实后与 §4.5 门控同口径对比，暂列判停榜纸面候选。
+
+**KE-SemanticVAD（KE-Team）——纸面，未实测，且不是音频模型。** HF KE-Team/KE-SemanticVAD，Qwen2.5-0.5B-Instruct 微调的纯文本分类：输入 ASR 转写文本，输出 `<打断>/<附和>` 或 `<完成>/<未完>`，中文主打。权重 988MB，模型卡标 Apache-2.0 但仓库无 LICENSE 文件（商用瑕疵）；官方自测准确率 92.7–99.9%，外部 CoDeTT 基准中/英约 65，泛化差距大。依赖 transformers+torch，本机未实测。定位：级联方案里 ASR 之后的文本语义裁判，与 Smart Turn（音频韵律）互补而非替代；要用须自备流式 ASR 并接受 0.5B 文本模型延迟，判停榜列文本裁判候选。
+
+**RightNow Duplex 小权重单独可跑性——代码核实，未实测。** encoder（155MB）+ controller（356MB）可逐个下载、成对脱离 Step-Audio 底座在 CPU 路径运行（依赖 torch+numpy+safetensors），输入 caller/agent 双路 16kHz 80ms 帧，输出 WAIT/START/STOP/BACKCHANNEL 四类概率；controller 单独不能吃原始音频。官方自陈它判不好 START（precision 0.566），正式系统只用它分 STOP vs BACKCHANNEL，轮次结束靠底座 yes/no judge；英文合成数据训练、中文未验证；CPU 实时性（80ms/步预算）未实测存疑。本机无 torch 未实测。完整系统仍需 33B 底座+GPU，全双工榜第 6 不变；小权重价值在「打断/附和声学裁判」可独立复用，英文场景可考虑，中文不可假设。
+
+**对排名的影响**：三榜榜首不变。判停榜第 1 名组合 Smart Turn 由纸面转实测（加噪不敏感、中文完整句高分，短片段与非 VAD caveat 明确）；新增纸面候选 Easy-Turn（GPU 中文四状态）、nomo-pvad（帧级个性化 VAD）、KE-SemanticVAD（文本裁判）。抗干扰榜新增 VoxLock 为 TSE 纸面候选（免注册、ONNX 轻量，待批准实测中文/重叠）。全双工榜不变，RightNow 小权重可独立跑的事实补入 §4.4 定位。
+
 ---
 
 ## 五、综合排名
@@ -196,7 +214,7 @@ RNNoise 确实把波形 SNR 抬高约 4–6dB（听感更干净），但三家 A
 6. faster-whisper tiny（实测抗噪明显弱于 base）— 只在算力极紧时用。
 
 ### 判停/轮次榜（实测 VAD + 纸面判停模型）
-1. **Silero VAD + Smart Turn v3.2 组合**（Silero 实测抗噪零误触发；Smart Turn 纸面 8M/BSD-2/23 语种韵律判停）— 生产默认。
+1. **Silero VAD + Smart Turn v3.2 组合**（Silero 实测抗噪零误触发；Smart Turn 已实测：完整句 0.86–0.98、截断句 0.07–0.18、加噪不敏感，见 §4.6）— 生产默认。纸面候选：Easy-Turn（GPU 中文四状态）、nomo-pvad（帧级个性化 VAD，torch 重依赖）、KE-SemanticVAD（ASR 后文本裁判）。
 2. **FireRedVAD**（纸面 F1 97.57 居首、Apache-2.0、流式+离线+多标签）— 值得实测替换 Silero 的候选，本次未实测。
 3. **TEN VAD**（实测灵敏快，但噪声误触发高 + 竞业协议限制）— 协议能接受且环境较干净时可用。
 4. **FSMN-VAD**（纸面中文管线成熟）— 已在用 FunASR/Paraformer 时顺带用。
@@ -220,7 +238,7 @@ RNNoise 确实把波形 SNR 抬高约 4–6dB（听感更干净），但三家 A
 
 ## 六、局限与未实测清单
 - 实测样本小（英文 1 句 11s、中文 1 句），WER/F1 只作相对比较，不能当基准分数引用；VAD 真值含段内停顿，召回被低估。
-- 未实测：DeepFilterNet、MossFormer/ClearerVoice、Paraformer、FireRedASR/VAD、FSMN-VAD、Smart Turn、LiveKit/TEN 判停、pyannote、全部全双工模型、AEC、目标说话人提取（TSE 本体）；embedding 门控已增补实测（§4.5，目标 1 人/干扰 2 人小样本）。原因：无 GPU / 需 torch 大依赖 / 模型体积与内存限制；已如实标注纸面。
+- 未实测：Easy-Turn（3.45GB/GPU 路径）、VoxLock（安全拦截待批准）、nomo-pvad（torch 重依赖）、KE-SemanticVAD（纯文本/988MB）、RightNow 小权重（无 torch）、DeepFilterNet、MossFormer/ClearerVoice、Paraformer、FireRedASR/VAD、FSMN-VAD、LiveKit/TEN 判停（Smart Turn 已于 §4.6 实测）、pyannote、全部全双工模型、AEC、目标说话人提取（TSE 本体）；embedding 门控已增补实测（§4.5，目标 1 人/干扰 2 人小样本）。原因：无 GPU / 需 torch 大依赖 / 模型体积与内存限制；已如实标注纸面。
 - TEN VAD 官方 Python 包在本机缺 libc++ 无法加载，改用 sherpa-onnx 运行时跑同一 ONNX 权重，状态平滑逻辑与官方包可能有差异。
 - 协议信息来自二手汇总与模型卡摘录，商用前逐个核对权重 LICENSE。
 
@@ -242,3 +260,8 @@ RNNoise 确实把波形 SNR 抬高约 4–6dB（听感更干净），但三家 A
 15. FireRedChat pVAD 权重与体积：https://huggingface.co/FireRedTeam/FireRedChat-pvad/tree/main ；插件实现细节（5s 注册窗、10ms 帧）：https://deepwiki.com/fireredchat-submodules/livekit-plugins-fireredchat-pvad/7-advanced-topics
 16. ClearerVoice AV_MossFormer2_TSE_16K 体积：https://huggingface.co/alibabasglab/AV_MossFormer2_TSE_16K/tree/main ；任务与条件模态：https://arxiv.org/html/2506.19398v1
 17. WeSep（Apache-2.0、研究预览定位）：https://raw.githubusercontent.com/wenet-e2e/wesep/master/README.md
+18. Smart Turn v3.2：https://github.com/pipecat-ai/smart-turn ；权重 https://huggingface.co/pipecat-ai/smart-turn-v3 （BSD-2-Clause，本次下载 smart-turn-v3.2-cpu.onnx 8,679,182 字节，revision f766f81d）
+19. Easy-Turn：https://github.com/ASLP-lab/Easy-Turn ；权重 https://huggingface.co/ASLP-lab/Easy-Turn ；论文 https://arxiv.org/abs/2509.23938 （Apache-2.0）
+20. VoxLock：https://github.com/arbazsiddiqui/voxlock ；权重 https://huggingface.co/arbazsiddiqui/voxlock ；论文 https://arxiv.org/abs/2610.40727 （Apache-2.0）
+21. nomo-pvad：https://huggingface.co/TuyaNomo/nomo-pvad （Apache-2.0，官方未发 GitHub）
+22. KE-SemanticVAD：https://huggingface.co/KE-Team/KE-SemanticVAD （模型卡标 Apache-2.0，仓库无 LICENSE 文件）

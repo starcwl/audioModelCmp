@@ -9,6 +9,7 @@ FILES = [
  ('models/silero_vad.onnx','https://github.com/snakers4/silero-vad/raw/master/src/silero_vad/data/silero_vad.onnx'),
  ('models/ten-vad.onnx','https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/ten-vad.onnx'),
  ('models/campplus.onnx','https://github.com/k2-fsa/sherpa-onnx/releases/download/speaker-recongition-models/3dspeaker_speech_campplus_sv_zh_en_16k-common_advanced.onnx'),
+ ('models/smart-turn-v3.2-cpu.onnx','https://huggingface.co/pipecat-ai/smart-turn-v3/resolve/f766f81d3cfdf7737ac64aad813d91bbfd56bf93/smart-turn-v3.2-cpu.onnx'),
  ('models/sh.rnnn','https://github.com/richardpl/arnndn-models/raw/master/sh.rnnn'),
  ('models/sensevoice.tar.bz2','https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/sherpa-onnx-sense-voice-zh-en-ja-ko-yue-int8-2025-09-09.tar.bz2'),
 ]

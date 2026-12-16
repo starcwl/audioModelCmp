@@ -1,0 +1,10 @@
+[turn] en_complete_last8s expect=complete p_complete=0.864268 verdict=complete 198.3ms
+[turn] en_truncated_first4s expect=incomplete p_complete=0.182916 verdict=incomplete 279.9ms
+[turn] en_truncated_first8s expect=incomplete p_complete=0.069167 verdict=incomplete 205.8ms
+[turn] en_complete_white10_last8s expect=complete p_complete=0.971937 verdict=complete 210.7ms
+[turn] en_complete_white0_last8s expect=complete p_complete=0.98232 verdict=complete 214.9ms
+[turn] en_complete_pink0_last8s expect=complete p_complete=0.971937 verdict=complete 202.6ms
+[turn] zh_complete expect=complete p_complete=0.970843 verdict=complete 219.8ms
+[turn] zh_truncated_first2s expect=incomplete p_complete=0.606652 verdict=complete 286.0ms
+[turn] caveat_silence expect=n/a (not VAD) p_complete=0.988465 verdict=complete 206.1ms
+[turn] caveat_noise_only expect=n/a (not VAD) p_complete=0.938064 verdict=complete 292.7ms

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Audio model benchmark: VAD/endpointing, noise-robust ASR, CAM++ gate, Jev.
 
-Usage: bench.py [all|vad|asr|sense|pvad|jev|report]
+Usage: bench.py [all|vad|asr|sense|pvad|jev|turn|report]
 Writes results/*.json, results/logs/<model>.log, results/report.md.
 All numbers in the report are generated from the JSON of the same run.
 """
@@ -309,14 +309,59 @@ def run_jev():
     json.dump(out,open(RESULTS/'jev_results.json','w'),indent=1,ensure_ascii=False,default=str)
     return out
 
+
+# ---------- Smart Turn (semantic endpointing, ONNX) ----------
+def run_turn():
+    """Smart Turn v3.2 CPU: P(turn complete) on <=8s 16kHz audio. Not a VAD:
+    call it at VAD-detected silence after a speech turn (silence/noise alone
+    also score high, shown as caveat cases)."""
+    import onnxruntime as ort
+    from faster_whisper.feature_extractor import FeatureExtractor
+    mp = MODELS/'smart-turn-v3.2-cpu.onnx'
+    if not mp.exists():
+        msg='[turn] SKIPPED: smart-turn-v3.2-cpu.onnx not present, run make init'
+        log('SmartTurn-v3.2',msg)
+        out={'status':'skipped','reason':msg}
+        json.dump(out,open(RESULTS/'turn_results.json','w'),indent=1,ensure_ascii=False); return out
+    t0=time.time(); sess=ort.InferenceSession(str(mp),providers=['CPUExecutionProvider'])
+    fe=FeatureExtractor(); load_s=round(time.time()-t0,3)
+    def predict(x):
+        x=np.asarray(x,dtype=np.float32)[-8*SR:]
+        if len(x)<8*SR: x=np.concatenate([np.zeros(8*SR-len(x),np.float32),x])
+        t=time.time(); mel=fe(x)[:, :800]  # (80,800) whisper log-mel (drop pad frame)
+        mel=(mel-mel.mean())/(mel.std()+1e-5)
+        out=sess.run(None,{'input_features':mel[None].astype(np.float32)})[0]
+        return float(np.ravel(out)[0]), round((time.time()-t)*1000,1)
+    sp=speech(); d=sense_dir(); zh=load(d/'test_wavs'/'zh.wav') if d else None
+    cases=[('en_complete_last8s',sp[-8*SR:],'complete'),
+           ('en_truncated_first4s',sp[:4*SR],'incomplete'),
+           ('en_truncated_first8s',sp[:8*SR],'incomplete')]
+    for name in ('white10','white0','pink0'):
+        p=DATA/f'asr_{name}.wav'
+        if p.exists(): cases.append((f'en_complete_{name}_last8s',load(p)[-8*SR:],'complete'))
+    if zh is not None:
+        cases += [('zh_complete',zh,'complete'),('zh_truncated_first2s',zh[:2*SR],'incomplete')]
+    for name in ('silence','noise_only'):
+        p=DATA/f'{name}.wav'
+        if p.exists(): cases.append((f'caveat_{name}',load(p),'n/a (not VAD)'))
+    out={'model':'pipecat-ai/smart-turn-v3.2-cpu.onnx (BSD-2-Clause)','load_s':load_s,'threshold':0.5,'cases':[]}
+    for name,x,expect in cases:
+        prob,ms=predict(x)
+        rec={'case':name,'seconds_audio':round(len(x)/SR,2),'expected':expect,
+             'p_complete':round(prob,6),'verdict':'complete' if prob>=0.5 else 'incomplete','infer_ms':ms}
+        out['cases'].append(rec)
+        log('SmartTurn-v3.2',f'[turn] {name} expect={expect} p_complete={rec["p_complete"]} verdict={rec["verdict"]} {ms}ms')
+    json.dump(out,open(RESULTS/'turn_results.json','w'),indent=1,ensure_ascii=False)
+    return out
+
 # ---------- report ----------
 def load_json(name):
     p=RESULTS/name
     return json.loads(p.read_text()) if p.exists() else None
 
 def make_report():
-    vad,asr,sense,pvad,jev=(load_json(n) for n in
-        ('vad_results.json','asr_results.json','sense_results.json','pvad_results.json','jev_results.json'))
+    vad,asr,sense,pvad,jev,turn=(load_json(n) for n in
+        ('vad_results.json','asr_results.json','sense_results.json','pvad_results.json','jev_results.json','turn_results.json'))
     L=[f'# Audio 模型实测报告','',
        f'生成时间：{datetime.datetime.now().isoformat(timespec="seconds")}；机器：{platform.platform()}；'
        f'Python {platform.python_version()}；CPU 核数 {os.cpu_count()}。',
@@ -364,6 +409,15 @@ def make_report():
             for c in jev.get('cases',[]):
                 L.append(f'| {c["case"]} | {c["audio"]} | {c["seconds"]} | `{json.dumps(c["result"],ensure_ascii=False)[:200]}` |')
             L.append('')
+    if turn:
+        L+=['## Smart Turn v3.2 语义判停（P(complete)，阈值 0.5）','']
+        if turn.get('status')=='skipped': L+=[turn['reason'],'']
+        else:
+            L+=[f'模型：{turn["model"]}；加载 {turn["load_s"]}s。注意：它不是 VAD，纯静音/噪声也会给高分（caveat 行），须在 VAD 检出语音轮次后的静音点调用。','',
+                '| case | 音频(s) | 期望 | P(complete) | 判定 | 推理(ms) |','|---|---|---|---|---|---|']
+            for c in turn['cases']:
+                L.append(f'| {c["case"]} | {c["seconds_audio"]} | {c["expected"]} | {c["p_complete"]} | {c["verdict"]} | {c["infer_ms"]} |')
+            L.append('')
     RESULTS.mkdir(exist_ok=True)
     (RESULTS/'report.md').write_text('\n'.join(L))
     print(f'[report] wrote {RESULTS/"report.md"}')
@@ -376,6 +430,7 @@ def main():
     if cmd in ('all','sense'): run_sense()
     if cmd in ('all','pvad'): run_pvad()
     if cmd in ('all','jev'): run_jev()
+    if cmd in ('all','turn'): run_turn()
     if cmd in ('all','report'): make_report()
 
 if __name__=='__main__':

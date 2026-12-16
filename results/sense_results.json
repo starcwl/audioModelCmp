@@ -1,67 +1,67 @@
 {
- "load_s": 1.76,
+ "load_s": 1.75,
  "reference_text_en": "and so my fellow americans ask not what your country can do for you ask what you can do for your country",
  "clean": {
   "wer": 0.0,
-  "rtf": 0.106,
-  "seconds": 1.16,
+  "rtf": 0.103,
+  "seconds": 1.14,
   "text": "AND SO MY FELLOW AMERICANS ASK NOT WHAT YOUR COUNTRY CAN DO FOR YOU ASK WHAT YOU CAN DO FOR YOUR COUNTRY"
  },
  "white10": {
   "wer": 0.136,
-  "rtf": 0.104,
-  "seconds": 1.14,
+  "rtf": 0.083,
+  "seconds": 0.91,
   "text": "AND SO MY FELLOW AMERICA AND NOT WHAT YOUR COUNTRY CAN DO FOR YOU AND WHAT YOU CAN DO FOR YOUR COUNTRY"
  },
  "white5": {
   "wer": 0.182,
-  "rtf": 0.087,
-  "seconds": 0.96,
+  "rtf": 0.077,
+  "seconds": 0.85,
   "text": "AND SO MY FELOW AMERCA ASN NOT WHAT YOUR COUNTRY CAN DO FOR YOU AND WHAT YOU CAN DO FOR YOUR COUNTRY"
  },
  "white0": {
   "wer": 0.273,
-  "rtf": 0.068,
-  "seconds": 0.75,
+  "rtf": 0.072,
+  "seconds": 0.79,
   "text": "AND SO MY SOLL AMEC AS NOT WHAT YOUR HUNTING CAN DO FOR YOU A WHAT YOU CAN DO FOR YOUR HUNTIN"
  },
  "white-5": {
   "wer": 0.409,
-  "rtf": 0.102,
-  "seconds": 1.13,
+  "rtf": 0.097,
+  "seconds": 1.07,
   "text": "AND SO MY SON AS NOT WHAT YOR HUUSING CAN DO TO YOU AND WHAT YOU CAN DO TO YOUR PU"
  },
  "pink0": {
   "wer": 0.136,
-  "rtf": 0.072,
-  "seconds": 0.79,
+  "rtf": 0.087,
+  "seconds": 0.95,
   "text": "AND SO MY FELLOW AMERICA AS NOT WHAT YOUR COUNTRY CAN DO FOR YOU AND WHAT YOU CAN DO FOR YOUR COUNTRY"
  },
  "white0_rnnoise": {
   "wer": 0.318,
-  "rtf": 0.108,
-  "seconds": 1.19,
+  "rtf": 0.078,
+  "seconds": 0.86,
   "text": "ND SO MY SOO ME AS NOT WHAT YOUR HUNCTING CAN DO FOR YOU ASD WHAT YOU CAN DO FOR YOUR HUNCTN"
  },
  "white0_afftdn": {
   "wer": 0.273,
-  "rtf": 0.123,
-  "seconds": 1.36,
+  "rtf": 0.106,
+  "seconds": 1.17,
   "text": "AND SO MY FOLLOW AMARCA AS NOT WHAT YOUR HUNTRY CAN DO FOR YOU AS WHAT YOU CAN DO FOR YOUR HUNTRY"
  },
  "zh_None": {
-  "rtf": 0.094,
-  "seconds": 0.53,
+  "rtf": 0.126,
+  "seconds": 0.71,
   "text": "放时间早上九点至下午五点"
  },
  "zh_10": {
-  "rtf": 0.141,
-  "seconds": 0.79,
+  "rtf": 0.091,
+  "seconds": 0.51,
   "text": "开饭时间早上九点至下午五点"
  },
  "zh_0": {
-  "rtf": 0.106,
-  "seconds": 0.59,
+  "rtf": 0.104,
+  "seconds": 0.58,
   "text": "开饭时间早上九点至下午十点"
  }
 }

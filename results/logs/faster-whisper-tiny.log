@@ -1,9 +1,9 @@
-[asr] clean WER=0.0 1.51s text='And so my fellow Americans ask not what your country can do for you ask what you can do for your country.'
-[asr] white10 WER=0.0 1.09s text='And so my fellow Americans  ask not  what your country can do for you  ask what you can do for your country.'
-[asr] white5 WER=0.182 0.88s text='And so my fellow nerd,  and not watch your country can do for you  as what you can do for your country.'
-[asr] white0 WER=0.182 0.89s text='And so my fellow nurse, S.  Not what your country can do for you, S.  But you can do for your country.'
-[asr] white-5 WER=0.636 0.99s text="And so my soul on earth  And not  What's going to happen to you  And what you can do"
-[asr] pink0 WER=0.227 0.90s text='and so my fellow nurse, and not what your husband can do for you, and what you can do for your husband.'
-[asr] white0_rnnoise WER=0.591 1.42s text="And so my fellow nurse,  ask not  What's your fudging fudging fudging news?  Ask for fudging fudging"
+[asr] clean WER=0.0 0.97s text='And so my fellow Americans ask not what your country can do for you ask what you can do for your country.'
+[asr] white10 WER=0.0 0.85s text='And so my fellow Americans  ask not  what your country can do for you  ask what you can do for your country.'
+[asr] white5 WER=0.182 0.82s text='And so my fellow nerd,  and not watch your country can do for you  as what you can do for your country.'
+[asr] white0 WER=0.182 0.71s text='And so my fellow nurse, S.  Not what your country can do for you, S.  But you can do for your country.'
+[asr] white-5 WER=0.636 0.90s text="And so my soul on earth  And not  What's going to happen to you  And what you can do"
+[asr] pink0 WER=0.227 0.79s text='and so my fellow nurse, and not what your husband can do for you, and what you can do for your husband.'
+[asr] white0_rnnoise WER=0.682 3.01s text='And throw my soul on earth and stop!  Watch your fudging and do some news!  Ask for two, to do for your fudging!'
 [asr] white0_afftdn WER=0.182 0.78s text='And so my fellow nurse,  ass not  what your country can do for you  ass like you can do for your country'
-[asr] white-5_rnnoise WER=0.909 0.83s text='And go my soul and earth, and stop.  Watch the fudge, fudge, fudge, fudge, fudge, fudge, fudge, fudge, fudge, fudge, fudge.'
+[asr] white-5_rnnoise WER=0.909 0.93s text='And go my soul and earth, and stop.  Watch the fudge, fudge, fudge, fudge, fudge, fudge, fudge, fudge, fudge, fudge, fudge.'
