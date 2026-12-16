@@ -5,7 +5,8 @@ cd "$repo"
 py=.venv/bin/python
 assets="$repo/models/speaker"
 mkdir -p "$assets"/{vox,eres,fixtures} "$repo/.cache"
-"$py" -m pip install 'voxlock==1.3.1' 'modelscope==1.34.0' 'addict==2.4.0'
+# ModelScope 1.34 imports pkg_resources, which newer setuptools releases remove.
+"$py" -m pip install -c requirements.txt 'setuptools==80.9.0' 'voxlock==1.3.1' 'modelscope==1.34.0' 'addict==2.4.0'
 hash_of() {
     "$py" -c 'import hashlib,sys; f=open(sys.argv[1],"rb"); print(hashlib.file_digest(f,"sha256").hexdigest())' "$1"
 }
