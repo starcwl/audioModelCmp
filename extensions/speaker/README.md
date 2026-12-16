@@ -1,0 +1,18 @@
+# 指定说话人流式评测：VoxLock 与 nomo-pvad
+
+主流程通过 `bash init.sh` 准备这两项资源，`bash test.sh` 运行；`--lite` 跳过此轨。从已准备的源码目录单跑：
+
+```bash
+.venv/bin/python extensions/speaker/eval_speaker.py --root "$PWD" --out runs/speaker-only
+```
+
+测试使用 [ERes2NetV2 官方公开示例](https://modelscope.cn/models/iic/speech_eres2netv2_sv_zh-cn_16k-common) 的三段普通话。目标注册与测试是不同句子；两个模型都用相同的前 3 秒干净注册音。目标和干扰分别选能量最大的连续 4 秒并等 RMS 归一化，确定性混合为静音、仅目标、仅干扰、重叠（目标相对干扰 −5/0/+5 dB）六档。每档重置状态。各重叠测试复用一组讲话人，不是独立样本；不存在对人群的泛化评估，也不能用来推断真实设备延迟。数据不会提交到仓库。
+
+| 模型 | 任务 | 日志及指标 |
+| --- | --- | --- |
+| [VoxLock](https://github.com/arbazsiddiqui/voxlock) | 目标说话人提取（输出声音），显式注册、int8 | 流式输入 20 ms；逐 160 ms 写入输入、目标、干扰及输出的 RMS。汇总其它人衰减、目标音量变化与形变、重叠 SI-SDR 改善和实际 CPU 计算时间。 |
+| [nomo-pvad](https://github.com/tuya/nomo-pvad) | 给 160 ms 音频块打目标说话人存在分数 | 写入模型概率、已知目标/干扰能量代理标签和 CPU 计算时间。阈值 0.5/0.7/0.8 下分别汇总目标召回、误报率及原始计数，不把框内能量阈值当人工标注。 |
+
+两者任务不同，不比较跨指标的“总准确率”；也不把抑制其他人等同于语义判停。日志在运行目录的 speaker 子目录：`report.md`、`summary.json`、`voxlock_frames.csv`、`nomo_pvad_frames.csv`。任一模型失败，另一条仍独立执行并留存结果，runner 非零退出。
+
+代码、权重、公开示例版本固定在 `prepare.sh`，所下载的文件有 SHA-256 校验。模型和原始示例留在 `models/speaker/`；测试只读取本地模型。

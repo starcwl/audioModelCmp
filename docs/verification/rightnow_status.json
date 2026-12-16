@@ -1,0 +1,5 @@
+{
+  "status": "SKIPPED",
+  "reason": "未配置 RIGHTNOW_WS_URL；需要本地 RightNow Duplex v0 + Step-Audio 推理服务。未运行真实权重。",
+  "expected_upstream_revision": "578bf707da5541e36c93994861966920c0b52aae"
+}

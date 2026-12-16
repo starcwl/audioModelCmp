@@ -1,0 +1,32 @@
+▶ streaming detection (one frame per 160ms) …
+    0.16s  p=0.42  · non-target / silence
+    0.32s  p=0.65  · non-target / silence
+    0.48s  p=0.72  █ target speaker
+    0.64s  p=0.78  █ target speaker
+    0.80s  p=0.79  █ target speaker
+    0.96s  p=0.75  █ target speaker
+    1.12s  p=0.72  █ target speaker
+    1.28s  p=0.58  · non-target / silence
+    1.44s  p=0.56  · non-target / silence
+    1.60s  p=0.67  · non-target / silence
+    1.76s  p=0.81  █ target speaker
+    1.92s  p=0.74  █ target speaker
+    2.08s  p=0.58  · non-target / silence
+    2.24s  p=0.55  · non-target / silence
+    2.40s  p=0.50  · non-target / silence
+    2.56s  p=0.49  · non-target / silence
+    2.72s  p=0.34  · non-target / silence
+    2.88s  p=0.65  · non-target / silence
+    3.04s  p=0.74  █ target speaker
+    3.20s  p=0.89  █ target speaker
+    3.36s  p=0.89  █ target speaker
+    3.52s  p=0.72  █ target speaker
+    3.68s  p=0.74  █ target speaker
+    3.84s  p=0.68  · non-target / silence
+    4.00s  p=0.90  █ target speaker
+
+  0s          2s           4s
+  ··█████···██······█████·█
+  █ target speaking     · non-target / silence
+
+Result: ✅ target speaker detected (~2.1s of target speech, 52%)
