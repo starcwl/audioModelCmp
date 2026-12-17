@@ -1,0 +1,7 @@
+{
+  "status": "OK",
+  "clips": 102,
+  "results": 204,
+  "paired_candidates": 286,
+  "checks": "asset hashes; WAV hashes; VAD schedule; identical causal prefixes; first triggers; outcomes"
+}

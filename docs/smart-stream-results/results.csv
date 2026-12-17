@@ -1,0 +1,205 @@
+id,group,text,noise,end_sample,pause_end,file,sha256,model,trigger_sample,trigger_ms,delay_ms,outcome
+p00_480,incomplete_pause,我想订一张 | 明天去上海的高铁票。,clean,61600,31520,audio/p00_480_clean.wav,45529ef1ea88f4dd8f3da928cb0ecd4fded675ebfb6815d7f7e4386a9e45f6be,v2,27648,1728.0,-2122.0,early
+p00_480,incomplete_pause,我想订一张 | 明天去上海的高铁票。,clean,61600,31520,audio/p00_480_clean.wav,45529ef1ea88f4dd8f3da928cb0ecd4fded675ebfb6815d7f7e4386a9e45f6be,v3.2,27648,1728.0,-2122.0,early
+p00_480,incomplete_pause,我想订一张 | 明天去上海的高铁票。,pink_5dB,61600,31520,audio/p00_480_pink_5dB.wav,44f5b7e49a0a0177f25d1c2cde042668c2ac9f2b6f11b4307f2c97cf98904a5b,v2,28160,1760.0,-2090.0,early
+p00_480,incomplete_pause,我想订一张 | 明天去上海的高铁票。,pink_5dB,61600,31520,audio/p00_480_pink_5dB.wav,44f5b7e49a0a0177f25d1c2cde042668c2ac9f2b6f11b4307f2c97cf98904a5b,v3.2,28160,1760.0,-2090.0,early
+p00_800,incomplete_pause,我想订一张 | 明天去上海的高铁票。,clean,66720,36640,audio/p00_800_clean.wav,a0ff3068c29cf25441f3a54e6b49df8db43f21d7b54d1d21bb1de0c0791a6525,v2,27648,1728.0,-2442.0,early
+p00_800,incomplete_pause,我想订一张 | 明天去上海的高铁票。,clean,66720,36640,audio/p00_800_clean.wav,a0ff3068c29cf25441f3a54e6b49df8db43f21d7b54d1d21bb1de0c0791a6525,v3.2,27648,1728.0,-2442.0,early
+p00_800,incomplete_pause,我想订一张 | 明天去上海的高铁票。,pink_5dB,66720,36640,audio/p00_800_pink_5dB.wav,8c1e776955db28dc43c216f15c023935fc8bc48d12e24e51c2a7c7c4784aab9c,v2,27648,1728.0,-2442.0,early
+p00_800,incomplete_pause,我想订一张 | 明天去上海的高铁票。,pink_5dB,66720,36640,audio/p00_800_pink_5dB.wav,8c1e776955db28dc43c216f15c023935fc8bc48d12e24e51c2a7c7c4784aab9c,v3.2,27648,1728.0,-2442.0,early
+p00_1200,incomplete_pause,我想订一张 | 明天去上海的高铁票。,clean,73120,43040,audio/p00_1200_clean.wav,5c8329845a786a69ff72bf05121e896441ac2dda2a07831be6bc2291b7aa5001,v2,27648,1728.0,-2842.0,early
+p00_1200,incomplete_pause,我想订一张 | 明天去上海的高铁票。,clean,73120,43040,audio/p00_1200_clean.wav,5c8329845a786a69ff72bf05121e896441ac2dda2a07831be6bc2291b7aa5001,v3.2,27648,1728.0,-2842.0,early
+p00_1200,incomplete_pause,我想订一张 | 明天去上海的高铁票。,pink_5dB,73120,43040,audio/p00_1200_pink_5dB.wav,f42983d11281580d526684bef6939f2922aa884d42a5424a20677cb792875007,v2,27648,1728.0,-2842.0,early
+p00_1200,incomplete_pause,我想订一张 | 明天去上海的高铁票。,pink_5dB,73120,43040,audio/p00_1200_pink_5dB.wav,f42983d11281580d526684bef6939f2922aa884d42a5424a20677cb792875007,v3.2,27648,1728.0,-2842.0,early
+p01_480,incomplete_pause,麻烦帮我查一下 | 明天下午的天气。,clean,64800,39200,audio/p01_480_clean.wav,24cbc570c89ab9ad91e770dbdaddd27cc41c807131d25992c90cb9a92345ca94,v2,35328,2208.0,-1842.0,early
+p01_480,incomplete_pause,麻烦帮我查一下 | 明天下午的天气。,clean,64800,39200,audio/p01_480_clean.wav,24cbc570c89ab9ad91e770dbdaddd27cc41c807131d25992c90cb9a92345ca94,v3.2,35328,2208.0,-1842.0,early
+p01_480,incomplete_pause,麻烦帮我查一下 | 明天下午的天气。,pink_5dB,64800,39200,audio/p01_480_pink_5dB.wav,d4f34debc86421cbe038510be306a13a3f24c590df846804de09b47076990585,v2,35328,2208.0,-1842.0,early
+p01_480,incomplete_pause,麻烦帮我查一下 | 明天下午的天气。,pink_5dB,64800,39200,audio/p01_480_pink_5dB.wav,d4f34debc86421cbe038510be306a13a3f24c590df846804de09b47076990585,v3.2,35328,2208.0,-1842.0,early
+p01_800,incomplete_pause,麻烦帮我查一下 | 明天下午的天气。,clean,69920,44320,audio/p01_800_clean.wav,edfd2fd2e45c2279d42587990ef70eac4730a95423888c51435c068cda91f96e,v2,35328,2208.0,-2162.0,early
+p01_800,incomplete_pause,麻烦帮我查一下 | 明天下午的天气。,clean,69920,44320,audio/p01_800_clean.wav,edfd2fd2e45c2279d42587990ef70eac4730a95423888c51435c068cda91f96e,v3.2,35328,2208.0,-2162.0,early
+p01_800,incomplete_pause,麻烦帮我查一下 | 明天下午的天气。,pink_5dB,69920,44320,audio/p01_800_pink_5dB.wav,919da11ae8d725ffa7470c4dbd20bd6f38b0bc6773e2a6bd2ee8df23118a9545,v2,35328,2208.0,-2162.0,early
+p01_800,incomplete_pause,麻烦帮我查一下 | 明天下午的天气。,pink_5dB,69920,44320,audio/p01_800_pink_5dB.wav,919da11ae8d725ffa7470c4dbd20bd6f38b0bc6773e2a6bd2ee8df23118a9545,v3.2,35328,2208.0,-2162.0,early
+p01_1200,incomplete_pause,麻烦帮我查一下 | 明天下午的天气。,clean,76320,50720,audio/p01_1200_clean.wav,5c452e219a1f51f6b5f4e914f692a62b02d7c603c36fa21aff34c8c48cf0e35d,v2,35328,2208.0,-2562.0,early
+p01_1200,incomplete_pause,麻烦帮我查一下 | 明天下午的天气。,clean,76320,50720,audio/p01_1200_clean.wav,5c452e219a1f51f6b5f4e914f692a62b02d7c603c36fa21aff34c8c48cf0e35d,v3.2,35328,2208.0,-2562.0,early
+p01_1200,incomplete_pause,麻烦帮我查一下 | 明天下午的天气。,pink_5dB,76320,50720,audio/p01_1200_pink_5dB.wav,edc24d39edf72420151fda8405e1884b36f47f286ec6846a939950a6d05eef7d,v2,35328,2208.0,-2562.0,early
+p01_1200,incomplete_pause,麻烦帮我查一下 | 明天下午的天气。,pink_5dB,76320,50720,audio/p01_1200_pink_5dB.wav,edc24d39edf72420151fda8405e1884b36f47f286ec6846a939950a6d05eef7d,v3.2,35328,2208.0,-2562.0,early
+p02_480,incomplete_pause,如果明天还下雨 | 那我们就改到周六。,clean,66720,40480,audio/p02_480_clean.wav,150778aa32d8f7ccef71c65145489d4cc868e19686dd52f7b986fe32def3a78c,v2,36864,2304.0,-1866.0,early
+p02_480,incomplete_pause,如果明天还下雨 | 那我们就改到周六。,clean,66720,40480,audio/p02_480_clean.wav,150778aa32d8f7ccef71c65145489d4cc868e19686dd52f7b986fe32def3a78c,v3.2,,,,miss
+p02_480,incomplete_pause,如果明天还下雨 | 那我们就改到周六。,pink_5dB,66720,40480,audio/p02_480_pink_5dB.wav,7941a88c1a71a91d7e99fed1e46852f3db83b1aac40cb40d44aa7a683064ae61,v2,35328,2208.0,-1962.0,early
+p02_480,incomplete_pause,如果明天还下雨 | 那我们就改到周六。,pink_5dB,66720,40480,audio/p02_480_pink_5dB.wav,7941a88c1a71a91d7e99fed1e46852f3db83b1aac40cb40d44aa7a683064ae61,v3.2,35328,2208.0,-1962.0,early
+p02_800,incomplete_pause,如果明天还下雨 | 那我们就改到周六。,clean,71840,45600,audio/p02_800_clean.wav,910f9dd9421da641449851d07af19fd5091f8b5cce4eea066c36a23ddef5c7cf,v2,36864,2304.0,-2186.0,early
+p02_800,incomplete_pause,如果明天还下雨 | 那我们就改到周六。,clean,71840,45600,audio/p02_800_clean.wav,910f9dd9421da641449851d07af19fd5091f8b5cce4eea066c36a23ddef5c7cf,v3.2,,,,miss
+p02_800,incomplete_pause,如果明天还下雨 | 那我们就改到周六。,pink_5dB,71840,45600,audio/p02_800_pink_5dB.wav,f629ac8fa99385479d81e43beee6693479af1529473022c5c74c22d0bb087e98,v2,35328,2208.0,-2282.0,early
+p02_800,incomplete_pause,如果明天还下雨 | 那我们就改到周六。,pink_5dB,71840,45600,audio/p02_800_pink_5dB.wav,f629ac8fa99385479d81e43beee6693479af1529473022c5c74c22d0bb087e98,v3.2,35328,2208.0,-2282.0,early
+p02_1200,incomplete_pause,如果明天还下雨 | 那我们就改到周六。,clean,78240,52000,audio/p02_1200_clean.wav,b8601b523ab1299b2de692f6cd470c4cc57877854f5ae957397b7db26ee2def2,v2,36864,2304.0,-2586.0,early
+p02_1200,incomplete_pause,如果明天还下雨 | 那我们就改到周六。,clean,78240,52000,audio/p02_1200_clean.wav,b8601b523ab1299b2de692f6cd470c4cc57877854f5ae957397b7db26ee2def2,v3.2,49152,3072.0,-1818.0,early
+p02_1200,incomplete_pause,如果明天还下雨 | 那我们就改到周六。,pink_5dB,78240,52000,audio/p02_1200_pink_5dB.wav,6b95a77ffd57947230f4e923d2dabedae8c1cf369e7e823831600d926353e6f6,v2,35840,2240.0,-2650.0,early
+p02_1200,incomplete_pause,如果明天还下雨 | 那我们就改到周六。,pink_5dB,78240,52000,audio/p02_1200_pink_5dB.wav,6b95a77ffd57947230f4e923d2dabedae8c1cf369e7e823831600d926353e6f6,v3.2,35840,2240.0,-2650.0,early
+p03_480,incomplete_pause,我刚才的意思是 | 不用取消原来的预约。,clean,65760,34720,audio/p03_480_clean.wav,bf5e1714a895050b29fe6bbb5f922314a846e66a668037e1e31c5202faf6fe00,v2,31232,1952.0,-2158.0,early
+p03_480,incomplete_pause,我刚才的意思是 | 不用取消原来的预约。,clean,65760,34720,audio/p03_480_clean.wav,bf5e1714a895050b29fe6bbb5f922314a846e66a668037e1e31c5202faf6fe00,v3.2,69632,4352.0,242.0,on_time
+p03_480,incomplete_pause,我刚才的意思是 | 不用取消原来的预约。,pink_5dB,65760,34720,audio/p03_480_pink_5dB.wav,e848d22d0069a3724e8d4dd1ccfc1a26b1a016d3aa8d147e1edf192b2c803901,v2,31232,1952.0,-2158.0,early
+p03_480,incomplete_pause,我刚才的意思是 | 不用取消原来的预约。,pink_5dB,65760,34720,audio/p03_480_pink_5dB.wav,e848d22d0069a3724e8d4dd1ccfc1a26b1a016d3aa8d147e1edf192b2c803901,v3.2,73728,4608.0,498.0,on_time
+p03_800,incomplete_pause,我刚才的意思是 | 不用取消原来的预约。,clean,70880,39840,audio/p03_800_clean.wav,bde534a6a948e3b269fc6adc08bc89179187ff023065e309688b7229f7acf880,v2,31232,1952.0,-2478.0,early
+p03_800,incomplete_pause,我刚才的意思是 | 不用取消原来的预约。,clean,70880,39840,audio/p03_800_clean.wav,bde534a6a948e3b269fc6adc08bc89179187ff023065e309688b7229f7acf880,v3.2,74752,4672.0,242.0,on_time
+p03_800,incomplete_pause,我刚才的意思是 | 不用取消原来的预约。,pink_5dB,70880,39840,audio/p03_800_pink_5dB.wav,29c8dddfd10b3fb9fc629bfa9e832939c19f491766f96dedf8703b54d8b457e1,v2,31232,1952.0,-2478.0,early
+p03_800,incomplete_pause,我刚才的意思是 | 不用取消原来的预约。,pink_5dB,70880,39840,audio/p03_800_pink_5dB.wav,29c8dddfd10b3fb9fc629bfa9e832939c19f491766f96dedf8703b54d8b457e1,v3.2,33280,2080.0,-2350.0,early
+p03_1200,incomplete_pause,我刚才的意思是 | 不用取消原来的预约。,clean,77280,46240,audio/p03_1200_clean.wav,f624abae07186b9e62f86c440efd7a1ceefe01e42659d5e3ec8ad3291e2e65dd,v2,31232,1952.0,-2878.0,early
+p03_1200,incomplete_pause,我刚才的意思是 | 不用取消原来的预约。,clean,77280,46240,audio/p03_1200_clean.wav,f624abae07186b9e62f86c440efd7a1ceefe01e42659d5e3ec8ad3291e2e65dd,v3.2,41472,2592.0,-2238.0,early
+p03_1200,incomplete_pause,我刚才的意思是 | 不用取消原来的预约。,pink_5dB,77280,46240,audio/p03_1200_pink_5dB.wav,25c65e97b1c0315bb164752ea55316b600b338963cac8f4f8cef72b5bad24b19,v2,31744,1984.0,-2846.0,early
+p03_1200,incomplete_pause,我刚才的意思是 | 不用取消原来的预约。,pink_5dB,77280,46240,audio/p03_1200_pink_5dB.wav,25c65e97b1c0315bb164752ea55316b600b338963cac8f4f8cef72b5bad24b19,v3.2,33792,2112.0,-2718.0,early
+p04_480,incomplete_pause,把那份报告发给 | 负责项目的小王。,clean,65600,41280,audio/p04_480_clean.wav,160835910b157550258e1b6d77afbc14f11ed5d1cbff95756bc6da0f998cdaf6,v2,37376,2336.0,-1764.0,early
+p04_480,incomplete_pause,把那份报告发给 | 负责项目的小王。,clean,65600,41280,audio/p04_480_clean.wav,160835910b157550258e1b6d77afbc14f11ed5d1cbff95756bc6da0f998cdaf6,v3.2,39424,2464.0,-1636.0,early
+p04_480,incomplete_pause,把那份报告发给 | 负责项目的小王。,pink_5dB,65600,41280,audio/p04_480_pink_5dB.wav,4bc7cb0664d74c78592e73e8d2311433cd7c7aa31b7411fd4c18423f68f3dd83,v2,37376,2336.0,-1764.0,early
+p04_480,incomplete_pause,把那份报告发给 | 负责项目的小王。,pink_5dB,65600,41280,audio/p04_480_pink_5dB.wav,4bc7cb0664d74c78592e73e8d2311433cd7c7aa31b7411fd4c18423f68f3dd83,v3.2,37376,2336.0,-1764.0,early
+p04_800,incomplete_pause,把那份报告发给 | 负责项目的小王。,clean,70720,46400,audio/p04_800_clean.wav,0654245a566db7f078f7efb3edf0b342a41f02625ff8ef840d153417c35548ba,v2,37376,2336.0,-2084.0,early
+p04_800,incomplete_pause,把那份报告发给 | 负责项目的小王。,clean,70720,46400,audio/p04_800_clean.wav,0654245a566db7f078f7efb3edf0b342a41f02625ff8ef840d153417c35548ba,v3.2,39424,2464.0,-1956.0,early
+p04_800,incomplete_pause,把那份报告发给 | 负责项目的小王。,pink_5dB,70720,46400,audio/p04_800_pink_5dB.wav,c8d0b8ca60550ae753cd23ec74cf33f164c71c30bdba0067410cd3fd8cacafc8,v2,37888,2368.0,-2052.0,early
+p04_800,incomplete_pause,把那份报告发给 | 负责项目的小王。,pink_5dB,70720,46400,audio/p04_800_pink_5dB.wav,c8d0b8ca60550ae753cd23ec74cf33f164c71c30bdba0067410cd3fd8cacafc8,v3.2,37888,2368.0,-2052.0,early
+p04_1200,incomplete_pause,把那份报告发给 | 负责项目的小王。,clean,77120,52800,audio/p04_1200_clean.wav,2145a7ece626d293280c3b7ec36244bfc21eb55823cd9be1fcdec564a541616b,v2,37376,2336.0,-2484.0,early
+p04_1200,incomplete_pause,把那份报告发给 | 负责项目的小王。,clean,77120,52800,audio/p04_1200_clean.wav,2145a7ece626d293280c3b7ec36244bfc21eb55823cd9be1fcdec564a541616b,v3.2,39424,2464.0,-2356.0,early
+p04_1200,incomplete_pause,把那份报告发给 | 负责项目的小王。,pink_5dB,77120,52800,audio/p04_1200_pink_5dB.wav,5b525d296949b090e7fb64fe112e45d81cce6e1a2839bf3b9ca4550840260d5d,v2,37376,2336.0,-2484.0,early
+p04_1200,incomplete_pause,把那份报告发给 | 负责项目的小王。,pink_5dB,77120,52800,audio/p04_1200_pink_5dB.wav,5b525d296949b090e7fb64fe112e45d81cce6e1a2839bf3b9ca4550840260d5d,v3.2,37376,2336.0,-2484.0,early
+p05_480,incomplete_pause,请把闹钟设成 | 明天早上七点半。,clean,66080,39360,audio/p05_480_clean.wav,041acbc10fe56671a47779d9421520c8631efaeddde19f917275adda6aa3c9db,v2,35328,2208.0,-1922.0,early
+p05_480,incomplete_pause,请把闹钟设成 | 明天早上七点半。,clean,66080,39360,audio/p05_480_clean.wav,041acbc10fe56671a47779d9421520c8631efaeddde19f917275adda6aa3c9db,v3.2,35328,2208.0,-1922.0,early
+p05_480,incomplete_pause,请把闹钟设成 | 明天早上七点半。,pink_5dB,66080,39360,audio/p05_480_pink_5dB.wav,b4cf50be353fa901335ae53505248f590355c86eb713eb17db5e44e6af57cdaa,v2,35328,2208.0,-1922.0,early
+p05_480,incomplete_pause,请把闹钟设成 | 明天早上七点半。,pink_5dB,66080,39360,audio/p05_480_pink_5dB.wav,b4cf50be353fa901335ae53505248f590355c86eb713eb17db5e44e6af57cdaa,v3.2,35328,2208.0,-1922.0,early
+p05_800,incomplete_pause,请把闹钟设成 | 明天早上七点半。,clean,71200,44480,audio/p05_800_clean.wav,e958bcc7edba2de809d0c513daa5763dc7af21960b680c58023f2b41fc054cfc,v2,35328,2208.0,-2242.0,early
+p05_800,incomplete_pause,请把闹钟设成 | 明天早上七点半。,clean,71200,44480,audio/p05_800_clean.wav,e958bcc7edba2de809d0c513daa5763dc7af21960b680c58023f2b41fc054cfc,v3.2,35328,2208.0,-2242.0,early
+p05_800,incomplete_pause,请把闹钟设成 | 明天早上七点半。,pink_5dB,71200,44480,audio/p05_800_pink_5dB.wav,633705107b6c8e7bb99cd3089c0325f3cad58ae7fb568ab39e9e2c5bdcdb37ea,v2,35328,2208.0,-2242.0,early
+p05_800,incomplete_pause,请把闹钟设成 | 明天早上七点半。,pink_5dB,71200,44480,audio/p05_800_pink_5dB.wav,633705107b6c8e7bb99cd3089c0325f3cad58ae7fb568ab39e9e2c5bdcdb37ea,v3.2,35328,2208.0,-2242.0,early
+p05_1200,incomplete_pause,请把闹钟设成 | 明天早上七点半。,clean,77600,50880,audio/p05_1200_clean.wav,d5ea707fcecfbb7839c5b41f87b0f8930bc9f4f71147667bd604cc798c9fce7f,v2,35328,2208.0,-2642.0,early
+p05_1200,incomplete_pause,请把闹钟设成 | 明天早上七点半。,clean,77600,50880,audio/p05_1200_clean.wav,d5ea707fcecfbb7839c5b41f87b0f8930bc9f4f71147667bd604cc798c9fce7f,v3.2,35328,2208.0,-2642.0,early
+p05_1200,incomplete_pause,请把闹钟设成 | 明天早上七点半。,pink_5dB,77600,50880,audio/p05_1200_pink_5dB.wav,a628e0358376ea874d51675952bdc0b0dcf640b2cdf8ee2c9bd39c71848dd5e0,v2,35328,2208.0,-2642.0,early
+p05_1200,incomplete_pause,请把闹钟设成 | 明天早上七点半。,pink_5dB,77600,50880,audio/p05_1200_pink_5dB.wav,a628e0358376ea874d51675952bdc0b0dcf640b2cdf8ee2c9bd39c71848dd5e0,v3.2,35328,2208.0,-2642.0,early
+p06_480,incomplete_pause,我的订单号是 | 三二八九零一。,clean,55840,32800,audio/p06_480_clean.wav,13d48fc4888b113f2ccb2e19b2c1c896c2407ac14f1812e74b4f1ab06d2b97a4,v2,59904,3744.0,254.0,on_time
+p06_480,incomplete_pause,我的订单号是 | 三二八九零一。,clean,55840,32800,audio/p06_480_clean.wav,13d48fc4888b113f2ccb2e19b2c1c896c2407ac14f1812e74b4f1ab06d2b97a4,v3.2,70144,4384.0,894.0,on_time
+p06_480,incomplete_pause,我的订单号是 | 三二八九零一。,pink_5dB,55840,32800,audio/p06_480_pink_5dB.wav,8f480907117faf7ea60c4863f4a682d2828934e903dfd3d5559554c4e5ff0b26,v2,29696,1856.0,-1634.0,early
+p06_480,incomplete_pause,我的订单号是 | 三二八九零一。,pink_5dB,55840,32800,audio/p06_480_pink_5dB.wav,8f480907117faf7ea60c4863f4a682d2828934e903dfd3d5559554c4e5ff0b26,v3.2,58880,3680.0,190.0,on_time
+p06_800,incomplete_pause,我的订单号是 | 三二八九零一。,clean,60960,37920,audio/p06_800_clean.wav,5b35e9bf399ee55b748a786f1015eda71f9266123968a3a61c453c21725a3418,v2,65024,4064.0,254.0,on_time
+p06_800,incomplete_pause,我的订单号是 | 三二八九零一。,clean,60960,37920,audio/p06_800_clean.wav,5b35e9bf399ee55b748a786f1015eda71f9266123968a3a61c453c21725a3418,v3.2,77312,4832.0,1022.0,on_time
+p06_800,incomplete_pause,我的订单号是 | 三二八九零一。,pink_5dB,60960,37920,audio/p06_800_pink_5dB.wav,0de41faf38d9267fcdb2e172c6aa518b3d4b88bdf261aa321148c38bb9f85834,v2,29696,1856.0,-1954.0,early
+p06_800,incomplete_pause,我的订单号是 | 三二八九零一。,pink_5dB,60960,37920,audio/p06_800_pink_5dB.wav,0de41faf38d9267fcdb2e172c6aa518b3d4b88bdf261aa321148c38bb9f85834,v3.2,33792,2112.0,-1698.0,early
+p06_1200,incomplete_pause,我的订单号是 | 三二八九零一。,clean,67360,44320,audio/p06_1200_clean.wav,eebca695724259fd27b1f2baede414e9adff9070c5cf49e3c0d96c688e32414c,v2,41472,2592.0,-1618.0,early
+p06_1200,incomplete_pause,我的订单号是 | 三二八九零一。,clean,67360,44320,audio/p06_1200_clean.wav,eebca695724259fd27b1f2baede414e9adff9070c5cf49e3c0d96c688e32414c,v3.2,81408,5088.0,878.0,on_time
+p06_1200,incomplete_pause,我的订单号是 | 三二八九零一。,pink_5dB,67360,44320,audio/p06_1200_pink_5dB.wav,16da1f049f1b83bcf285db01388a5d6867f0c95a1ab2f5d1000af2007b3a14f0,v2,29184,1824.0,-2386.0,early
+p06_1200,incomplete_pause,我的订单号是 | 三二八九零一。,pink_5dB,67360,44320,audio/p06_1200_pink_5dB.wav,16da1f049f1b83bcf285db01388a5d6867f0c95a1ab2f5d1000af2007b3a14f0,v3.2,31232,1952.0,-2258.0,early
+p07_480,incomplete_pause,我想确认的问题是 | 现在还能不能退票。,clean,67840,37760,audio/p07_480_clean.wav,17fe1cf6457724dda9b7c344a48365016d6a78f00ce24b63ceb3c1d1b08aad97,v2,33792,2112.0,-2128.0,early
+p07_480,incomplete_pause,我想确认的问题是 | 现在还能不能退票。,clean,67840,37760,audio/p07_480_clean.wav,17fe1cf6457724dda9b7c344a48365016d6a78f00ce24b63ceb3c1d1b08aad97,v3.2,33792,2112.0,-2128.0,early
+p07_480,incomplete_pause,我想确认的问题是 | 现在还能不能退票。,pink_5dB,67840,37760,audio/p07_480_pink_5dB.wav,c7383c75d0e8ec58d21f732c8896221466157bb84ef7942a4d028899640ea510,v2,34816,2176.0,-2064.0,early
+p07_480,incomplete_pause,我想确认的问题是 | 现在还能不能退票。,pink_5dB,67840,37760,audio/p07_480_pink_5dB.wav,c7383c75d0e8ec58d21f732c8896221466157bb84ef7942a4d028899640ea510,v3.2,34816,2176.0,-2064.0,early
+p07_800,incomplete_pause,我想确认的问题是 | 现在还能不能退票。,clean,72960,42880,audio/p07_800_clean.wav,28af4930e75d467a299839c01359699afe0fad4e4feefa51849be4c2bc1ce8eb,v2,33792,2112.0,-2448.0,early
+p07_800,incomplete_pause,我想确认的问题是 | 现在还能不能退票。,clean,72960,42880,audio/p07_800_clean.wav,28af4930e75d467a299839c01359699afe0fad4e4feefa51849be4c2bc1ce8eb,v3.2,33792,2112.0,-2448.0,early
+p07_800,incomplete_pause,我想确认的问题是 | 现在还能不能退票。,pink_5dB,72960,42880,audio/p07_800_pink_5dB.wav,2d419883905aee503b58b2eb5246bbe4b59c24490f3df01033800798a25976a2,v2,34816,2176.0,-2384.0,early
+p07_800,incomplete_pause,我想确认的问题是 | 现在还能不能退票。,pink_5dB,72960,42880,audio/p07_800_pink_5dB.wav,2d419883905aee503b58b2eb5246bbe4b59c24490f3df01033800798a25976a2,v3.2,34816,2176.0,-2384.0,early
+p07_1200,incomplete_pause,我想确认的问题是 | 现在还能不能退票。,clean,79360,49280,audio/p07_1200_clean.wav,9d347452594466a55db1ef016eddfd1be2f325ed22a9936cf6fd3f598ec33760,v2,33792,2112.0,-2848.0,early
+p07_1200,incomplete_pause,我想确认的问题是 | 现在还能不能退票。,clean,79360,49280,audio/p07_1200_clean.wav,9d347452594466a55db1ef016eddfd1be2f325ed22a9936cf6fd3f598ec33760,v3.2,33792,2112.0,-2848.0,early
+p07_1200,incomplete_pause,我想确认的问题是 | 现在还能不能退票。,pink_5dB,79360,49280,audio/p07_1200_pink_5dB.wav,4f33c40e7982ba21a1e3a952d45e7b162c745193e655bc96da86e170a2d2e587,v2,34304,2144.0,-2816.0,early
+p07_1200,incomplete_pause,我想确认的问题是 | 现在还能不能退票。,pink_5dB,79360,49280,audio/p07_1200_pink_5dB.wav,4f33c40e7982ba21a1e3a952d45e7b162c745193e655bc96da86e170a2d2e587,v3.2,34304,2144.0,-2816.0,early
+p08_480,incomplete_pause,明天下午三点 | 我想改到四点半。,clean,66080,39200,audio/p08_480_clean.wav,022a8870876ccf571f4b85f4888d89ce293ea212d27d12d554f97ef43107edb2,v2,35328,2208.0,-1922.0,early
+p08_480,incomplete_pause,明天下午三点 | 我想改到四点半。,clean,66080,39200,audio/p08_480_clean.wav,022a8870876ccf571f4b85f4888d89ce293ea212d27d12d554f97ef43107edb2,v3.2,35328,2208.0,-1922.0,early
+p08_480,incomplete_pause,明天下午三点 | 我想改到四点半。,pink_5dB,66080,39200,audio/p08_480_pink_5dB.wav,8382d09da59d3e5d0070882151866564317b5e55b563bcb52f03d9b8c522676f,v2,35328,2208.0,-1922.0,early
+p08_480,incomplete_pause,明天下午三点 | 我想改到四点半。,pink_5dB,66080,39200,audio/p08_480_pink_5dB.wav,8382d09da59d3e5d0070882151866564317b5e55b563bcb52f03d9b8c522676f,v3.2,35328,2208.0,-1922.0,early
+p08_800,incomplete_pause,明天下午三点 | 我想改到四点半。,clean,71200,44320,audio/p08_800_clean.wav,4b9ccdcb067426d5a7fa6714efc70e1c3de1fa388e28d9a39ed7da744fb5c00e,v2,35328,2208.0,-2242.0,early
+p08_800,incomplete_pause,明天下午三点 | 我想改到四点半。,clean,71200,44320,audio/p08_800_clean.wav,4b9ccdcb067426d5a7fa6714efc70e1c3de1fa388e28d9a39ed7da744fb5c00e,v3.2,35328,2208.0,-2242.0,early
+p08_800,incomplete_pause,明天下午三点 | 我想改到四点半。,pink_5dB,71200,44320,audio/p08_800_pink_5dB.wav,71adf1f331c54473c00dfcf46f3a2a45bcf17e923e7a0aee0132b8a9ccf06c9e,v2,35840,2240.0,-2210.0,early
+p08_800,incomplete_pause,明天下午三点 | 我想改到四点半。,pink_5dB,71200,44320,audio/p08_800_pink_5dB.wav,71adf1f331c54473c00dfcf46f3a2a45bcf17e923e7a0aee0132b8a9ccf06c9e,v3.2,35840,2240.0,-2210.0,early
+p08_1200,incomplete_pause,明天下午三点 | 我想改到四点半。,clean,77600,50720,audio/p08_1200_clean.wav,d74221ee2b0064eff831038cb408b0722f0b53cc2ed30e6da6b9bf5d9de011c3,v2,35328,2208.0,-2642.0,early
+p08_1200,incomplete_pause,明天下午三点 | 我想改到四点半。,clean,77600,50720,audio/p08_1200_clean.wav,d74221ee2b0064eff831038cb408b0722f0b53cc2ed30e6da6b9bf5d9de011c3,v3.2,35328,2208.0,-2642.0,early
+p08_1200,incomplete_pause,明天下午三点 | 我想改到四点半。,pink_5dB,77600,50720,audio/p08_1200_pink_5dB.wav,b38bea05934d55b98b49e7e7674c7b5d5eb666d1d6edbc214b8994b6e61ff5ba,v2,35328,2208.0,-2642.0,early
+p08_1200,incomplete_pause,明天下午三点 | 我想改到四点半。,pink_5dB,77600,50720,audio/p08_1200_pink_5dB.wav,b38bea05934d55b98b49e7e7674c7b5d5eb666d1d6edbc214b8994b6e61ff5ba,v3.2,35328,2208.0,-2642.0,early
+p09_480,complete_clause_pause,就选第二个吧。 | 另外帮我问问能不能送货。,clean,76000,34560,audio/p09_480_clean.wav,67d5bf8b58e1c3426f9c71164fe8e4e052d7095042ad51757e9d1f39af8f7941,v2,30720,1920.0,-2830.0,early
+p09_480,complete_clause_pause,就选第二个吧。 | 另外帮我问问能不能送货。,clean,76000,34560,audio/p09_480_clean.wav,67d5bf8b58e1c3426f9c71164fe8e4e052d7095042ad51757e9d1f39af8f7941,v3.2,30720,1920.0,-2830.0,early
+p09_480,complete_clause_pause,就选第二个吧。 | 另外帮我问问能不能送货。,pink_5dB,76000,34560,audio/p09_480_pink_5dB.wav,ddbbb87cb1b64a119ce42d80901e316149bea4ec52be77a9468e3361959cfa3a,v2,30208,1888.0,-2862.0,early
+p09_480,complete_clause_pause,就选第二个吧。 | 另外帮我问问能不能送货。,pink_5dB,76000,34560,audio/p09_480_pink_5dB.wav,ddbbb87cb1b64a119ce42d80901e316149bea4ec52be77a9468e3361959cfa3a,v3.2,30208,1888.0,-2862.0,early
+p09_800,complete_clause_pause,就选第二个吧。 | 另外帮我问问能不能送货。,clean,81120,39680,audio/p09_800_clean.wav,faa06df1408d03269f617a8fb049e89d1bad1c03ab268e6d88ec302da3c33753,v2,30720,1920.0,-3150.0,early
+p09_800,complete_clause_pause,就选第二个吧。 | 另外帮我问问能不能送货。,clean,81120,39680,audio/p09_800_clean.wav,faa06df1408d03269f617a8fb049e89d1bad1c03ab268e6d88ec302da3c33753,v3.2,30720,1920.0,-3150.0,early
+p09_800,complete_clause_pause,就选第二个吧。 | 另外帮我问问能不能送货。,pink_5dB,81120,39680,audio/p09_800_pink_5dB.wav,b4d9ae9d30d87338ea3713632e442f8e99a46e6e5af24879d636dc3ee8762368,v2,30720,1920.0,-3150.0,early
+p09_800,complete_clause_pause,就选第二个吧。 | 另外帮我问问能不能送货。,pink_5dB,81120,39680,audio/p09_800_pink_5dB.wav,b4d9ae9d30d87338ea3713632e442f8e99a46e6e5af24879d636dc3ee8762368,v3.2,30720,1920.0,-3150.0,early
+p09_1200,complete_clause_pause,就选第二个吧。 | 另外帮我问问能不能送货。,clean,87520,46080,audio/p09_1200_clean.wav,b0a331115518aaa396e5833bac789a87e3c16538502a0fc7d13fe451f469bb8c,v2,30720,1920.0,-3550.0,early
+p09_1200,complete_clause_pause,就选第二个吧。 | 另外帮我问问能不能送货。,clean,87520,46080,audio/p09_1200_clean.wav,b0a331115518aaa396e5833bac789a87e3c16538502a0fc7d13fe451f469bb8c,v3.2,30720,1920.0,-3550.0,early
+p09_1200,complete_clause_pause,就选第二个吧。 | 另外帮我问问能不能送货。,pink_5dB,87520,46080,audio/p09_1200_pink_5dB.wav,307827170402ae35caf7cb1c784207d771daad0e686b0e5ad74a835df3e2a930,v2,30720,1920.0,-3550.0,early
+p09_1200,complete_clause_pause,就选第二个吧。 | 另外帮我问问能不能送货。,pink_5dB,87520,46080,audio/p09_1200_pink_5dB.wav,307827170402ae35caf7cb1c784207d771daad0e686b0e5ad74a835df3e2a930,v3.2,30720,1920.0,-3550.0,early
+p10_480,complete_clause_pause,谢谢。 | 对了，发票也开一下。,clean,57440,22400,audio/p10_480_clean.wav,767c35b1f9b6e5a4716bd033c245144962d0a0499fbf613bf0d55fdecb0cef00,v2,61440,3840.0,250.0,on_time
+p10_480,complete_clause_pause,谢谢。 | 对了，发票也开一下。,clean,57440,22400,audio/p10_480_clean.wav,767c35b1f9b6e5a4716bd033c245144962d0a0499fbf613bf0d55fdecb0cef00,v3.2,61440,3840.0,250.0,on_time
+p10_480,complete_clause_pause,谢谢。 | 对了，发票也开一下。,pink_5dB,57440,22400,audio/p10_480_pink_5dB.wav,82ef4d6717174ef0a92cf2f77e439a0ff4650897427a74ee6b43fb74fd3b222f,v2,18944,1184.0,-2406.0,early
+p10_480,complete_clause_pause,谢谢。 | 对了，发票也开一下。,pink_5dB,57440,22400,audio/p10_480_pink_5dB.wav,82ef4d6717174ef0a92cf2f77e439a0ff4650897427a74ee6b43fb74fd3b222f,v3.2,20992,1312.0,-2278.0,early
+p10_800,complete_clause_pause,谢谢。 | 对了，发票也开一下。,clean,62560,27520,audio/p10_800_clean.wav,d4092dcbaac6bf33b16de2f894e2ae7bdfe73067278acf133578d61f75c68b86,v2,24576,1536.0,-2374.0,early
+p10_800,complete_clause_pause,谢谢。 | 对了，发票也开一下。,clean,62560,27520,audio/p10_800_clean.wav,d4092dcbaac6bf33b16de2f894e2ae7bdfe73067278acf133578d61f75c68b86,v3.2,66560,4160.0,250.0,on_time
+p10_800,complete_clause_pause,谢谢。 | 对了，发票也开一下。,pink_5dB,62560,27520,audio/p10_800_pink_5dB.wav,adf3f8ea9f8839e98ade1f040bab02b8c6b9ebfd6dd3c1af863783afe07799d5,v2,18944,1184.0,-2726.0,early
+p10_800,complete_clause_pause,谢谢。 | 对了，发票也开一下。,pink_5dB,62560,27520,audio/p10_800_pink_5dB.wav,adf3f8ea9f8839e98ade1f040bab02b8c6b9ebfd6dd3c1af863783afe07799d5,v3.2,18944,1184.0,-2726.0,early
+p10_1200,complete_clause_pause,谢谢。 | 对了，发票也开一下。,clean,68960,33920,audio/p10_1200_clean.wav,317f54eb6a26e5a82a7249fe88a72439ac14e4e7b5e32eb5002b6f38fb6f4a75,v2,24576,1536.0,-2774.0,early
+p10_1200,complete_clause_pause,谢谢。 | 对了，发票也开一下。,clean,68960,33920,audio/p10_1200_clean.wav,317f54eb6a26e5a82a7249fe88a72439ac14e4e7b5e32eb5002b6f38fb6f4a75,v3.2,30720,1920.0,-2390.0,early
+p10_1200,complete_clause_pause,谢谢。 | 对了，发票也开一下。,pink_5dB,68960,33920,audio/p10_1200_pink_5dB.wav,3fd92f1ed4a8038b6d99a308588d6970d8e65cae61fd510caadb542e4f2b8147,v2,18944,1184.0,-3126.0,early
+p10_1200,complete_clause_pause,谢谢。 | 对了，发票也开一下。,pink_5dB,68960,33920,audio/p10_1200_pink_5dB.wav,3fd92f1ed4a8038b6d99a308588d6970d8e65cae61fd510caadb542e4f2b8147,v3.2,18944,1184.0,-3126.0,early
+p11_480,complete_clause_pause,好的。 | 我再补充一句。,clean,40800,21120,audio/p11_480_clean.wav,5d1c063334a6bb5748f56ee43a17baf7740cfbd8792570226087c4df4c2d9d8e,v2,17408,1088.0,-1462.0,early
+p11_480,complete_clause_pause,好的。 | 我再补充一句。,clean,40800,21120,audio/p11_480_clean.wav,5d1c063334a6bb5748f56ee43a17baf7740cfbd8792570226087c4df4c2d9d8e,v3.2,17408,1088.0,-1462.0,early
+p11_480,complete_clause_pause,好的。 | 我再补充一句。,pink_5dB,40800,21120,audio/p11_480_pink_5dB.wav,f2636325b292a43974c541c7bbdd73c068cd211b837e3f2a5ad15129dbc5e46a,v2,17408,1088.0,-1462.0,early
+p11_480,complete_clause_pause,好的。 | 我再补充一句。,pink_5dB,40800,21120,audio/p11_480_pink_5dB.wav,f2636325b292a43974c541c7bbdd73c068cd211b837e3f2a5ad15129dbc5e46a,v3.2,17408,1088.0,-1462.0,early
+p11_800,complete_clause_pause,好的。 | 我再补充一句。,clean,45920,26240,audio/p11_800_clean.wav,0ffe8f06d9f94d6b6a1bfd7f70ec258f4b5ef308eeedfa1b68562aeac963feb6,v2,17408,1088.0,-1782.0,early
+p11_800,complete_clause_pause,好的。 | 我再补充一句。,clean,45920,26240,audio/p11_800_clean.wav,0ffe8f06d9f94d6b6a1bfd7f70ec258f4b5ef308eeedfa1b68562aeac963feb6,v3.2,17408,1088.0,-1782.0,early
+p11_800,complete_clause_pause,好的。 | 我再补充一句。,pink_5dB,45920,26240,audio/p11_800_pink_5dB.wav,9b60be5bb814160735309b4d49a54339db6e3ac81cc81014cbf6776a0f195605,v2,17408,1088.0,-1782.0,early
+p11_800,complete_clause_pause,好的。 | 我再补充一句。,pink_5dB,45920,26240,audio/p11_800_pink_5dB.wav,9b60be5bb814160735309b4d49a54339db6e3ac81cc81014cbf6776a0f195605,v3.2,17408,1088.0,-1782.0,early
+p11_1200,complete_clause_pause,好的。 | 我再补充一句。,clean,52320,32640,audio/p11_1200_clean.wav,dae5c3c7b0ea8454a3c06c01cf5586ea4a9bf25b9d05210e387a21a89646a3fd,v2,17408,1088.0,-2182.0,early
+p11_1200,complete_clause_pause,好的。 | 我再补充一句。,clean,52320,32640,audio/p11_1200_clean.wav,dae5c3c7b0ea8454a3c06c01cf5586ea4a9bf25b9d05210e387a21a89646a3fd,v3.2,17408,1088.0,-2182.0,early
+p11_1200,complete_clause_pause,好的。 | 我再补充一句。,pink_5dB,52320,32640,audio/p11_1200_pink_5dB.wav,5370c202a1cb9aff22cbeecc5872faf3e338510c1bb4e3f87555110931715736,v2,17408,1088.0,-2182.0,early
+p11_1200,complete_clause_pause,好的。 | 我再补充一句。,pink_5dB,52320,32640,audio/p11_1200_pink_5dB.wav,5370c202a1cb9aff22cbeecc5872faf3e338510c1bb4e3f87555110931715736,v3.2,17408,1088.0,-2182.0,early
+e00,short_end,好的。,clean,13760,,audio/e00_clean.wav,e11d67fd6eebb8743212974934da0f17d69c64881ebaf525adbdcad5c7393d64,v2,22016,1376.0,516.0,on_time
+e00,short_end,好的。,clean,13760,,audio/e00_clean.wav,e11d67fd6eebb8743212974934da0f17d69c64881ebaf525adbdcad5c7393d64,v3.2,17920,1120.0,260.0,on_time
+e00,short_end,好的。,pink_5dB,13760,,audio/e00_pink_5dB.wav,f3a81ed3201f9e995cb9a13b9c0914c51cb87b4cbf68903c3462cc15f1a645f3,v2,17920,1120.0,260.0,on_time
+e00,short_end,好的。,pink_5dB,13760,,audio/e00_pink_5dB.wav,f3a81ed3201f9e995cb9a13b9c0914c51cb87b4cbf68903c3462cc15f1a645f3,v3.2,19968,1248.0,388.0,on_time
+e01,short_end,不用了。,clean,17280,,audio/e01_clean.wav,10fcd3ebfb38003eaf7e4c3ecd406f6e62818e20c5a5147776ddbcc701ea2728,v2,,,,miss
+e01,short_end,不用了。,clean,17280,,audio/e01_clean.wav,10fcd3ebfb38003eaf7e4c3ecd406f6e62818e20c5a5147776ddbcc701ea2728,v3.2,33280,2080.0,1000.0,on_time
+e01,short_end,不用了。,pink_5dB,17280,,audio/e01_pink_5dB.wav,8b1fdd248a70467d4a0d9a2a21477d3b607cfdfbc85e7208648ef579620efc90,v2,20992,1312.0,232.0,on_time
+e01,short_end,不用了。,pink_5dB,17280,,audio/e01_pink_5dB.wav,8b1fdd248a70467d4a0d9a2a21477d3b607cfdfbc85e7208648ef579620efc90,v3.2,20992,1312.0,232.0,on_time
+e02,short_end,可以。,clean,13120,,audio/e02_clean.wav,31854c7f09e88ddbd81f84beb042fbaa44c0e741b6b8ce8d80eeef9815ac2d0d,v2,31232,1952.0,1132.0,on_time
+e02,short_end,可以。,clean,13120,,audio/e02_clean.wav,31854c7f09e88ddbd81f84beb042fbaa44c0e741b6b8ce8d80eeef9815ac2d0d,v3.2,35328,2208.0,1388.0,on_time
+e02,short_end,可以。,pink_5dB,13120,,audio/e02_pink_5dB.wav,1267f58711c26de43ab605823bdddaba4e5720946eb9ceacb3ff1eac4b8ec69f,v2,17408,1088.0,268.0,on_time
+e02,short_end,可以。,pink_5dB,13120,,audio/e02_pink_5dB.wav,1267f58711c26de43ab605823bdddaba4e5720946eb9ceacb3ff1eac4b8ec69f,v3.2,17408,1088.0,268.0,on_time
+e03,short_end,是的。,clean,15040,,audio/e03_clean.wav,6cfa45a50e690b0aaedfce4d8bd8d2b631c84db94a0b1b5d5c7656b288fd748f,v2,,,,miss
+e03,short_end,是的。,clean,15040,,audio/e03_clean.wav,6cfa45a50e690b0aaedfce4d8bd8d2b631c84db94a0b1b5d5c7656b288fd748f,v3.2,18944,1184.0,244.0,on_time
+e03,short_end,是的。,pink_5dB,15040,,audio/e03_pink_5dB.wav,59a0b3702e694b5b0bf9b4f21b5bc3e0b35c3f871898e70435076018f294622c,v2,18944,1184.0,244.0,on_time
+e03,short_end,是的。,pink_5dB,15040,,audio/e03_pink_5dB.wav,59a0b3702e694b5b0bf9b4f21b5bc3e0b35c3f871898e70435076018f294622c,v3.2,18944,1184.0,244.0,on_time
+e04,short_end,再见。,clean,15200,,audio/e04_clean.wav,36d9bebedc5fe0663404b120c3f8897c39a789c50d2b8451cdf8bc2b51f692d1,v2,25088,1568.0,618.0,on_time
+e04,short_end,再见。,clean,15200,,audio/e04_clean.wav,36d9bebedc5fe0663404b120c3f8897c39a789c50d2b8451cdf8bc2b51f692d1,v3.2,20992,1312.0,362.0,on_time
+e04,short_end,再见。,pink_5dB,15200,,audio/e04_pink_5dB.wav,43b554c69f04dee8ee4af926b73578a3691e28d482c7d7fe0d17a9c3843ea051,v2,18432,1152.0,202.0,on_time
+e04,short_end,再见。,pink_5dB,15200,,audio/e04_pink_5dB.wav,43b554c69f04dee8ee4af926b73578a3691e28d482c7d7fe0d17a9c3843ea051,v3.2,18432,1152.0,202.0,on_time
+e05,short_end,谢谢。,clean,15200,,audio/e05_clean.wav,0e435f1fa37abc3f55a5a3a38587e3f5265818064c3cc73684626c8180598884,v2,27136,1696.0,746.0,on_time
+e05,short_end,谢谢。,clean,15200,,audio/e05_clean.wav,0e435f1fa37abc3f55a5a3a38587e3f5265818064c3cc73684626c8180598884,v3.2,25088,1568.0,618.0,on_time
+e05,short_end,谢谢。,pink_5dB,15200,,audio/e05_pink_5dB.wav,ff26018a0c02da701be60fe4e63730c8a877a2c038cb248030b7b0b8ece9123c,v2,19456,1216.0,266.0,on_time
+e05,short_end,谢谢。,pink_5dB,15200,,audio/e05_pink_5dB.wav,ff26018a0c02da701be60fe4e63730c8a877a2c038cb248030b7b0b8ece9123c,v3.2,19456,1216.0,266.0,on_time
+e06,long_end,我想订一张明天去上海的高铁票。,clean,51680,,audio/e06_clean.wav,bce83d762b21c4a19c49b3143766a43023b2f55524c9d91f5de57964131086f7,v2,55296,3456.0,226.0,on_time
+e06,long_end,我想订一张明天去上海的高铁票。,clean,51680,,audio/e06_clean.wav,bce83d762b21c4a19c49b3143766a43023b2f55524c9d91f5de57964131086f7,v3.2,55296,3456.0,226.0,on_time
+e06,long_end,我想订一张明天去上海的高铁票。,pink_5dB,51680,,audio/e06_pink_5dB.wav,fdf9903516d871da6648705206f4585af85bf0cbd9567c1ca61eab634951cb47,v2,55808,3488.0,258.0,on_time
+e06,long_end,我想订一张明天去上海的高铁票。,pink_5dB,51680,,audio/e06_pink_5dB.wav,fdf9903516d871da6648705206f4585af85bf0cbd9567c1ca61eab634951cb47,v3.2,55808,3488.0,258.0,on_time
+e07,long_end,麻烦帮我查一下明天下午的天气。,clean,58880,,audio/e07_clean.wav,8c5dd72e069b6687c6277c55c2800025138b24fe3aa3f601f03dcdc6763c3c4c,v2,62976,3936.0,256.0,on_time
+e07,long_end,麻烦帮我查一下明天下午的天气。,clean,58880,,audio/e07_clean.wav,8c5dd72e069b6687c6277c55c2800025138b24fe3aa3f601f03dcdc6763c3c4c,v3.2,62976,3936.0,256.0,on_time
+e07,long_end,麻烦帮我查一下明天下午的天气。,pink_5dB,58880,,audio/e07_pink_5dB.wav,294ffb5c4001bd1abd77d85d21f3b5ef24ed0f1a232ea4918b777119883aef79,v2,63488,3968.0,288.0,on_time
+e07,long_end,麻烦帮我查一下明天下午的天气。,pink_5dB,58880,,audio/e07_pink_5dB.wav,294ffb5c4001bd1abd77d85d21f3b5ef24ed0f1a232ea4918b777119883aef79,v3.2,63488,3968.0,288.0,on_time
+e08,long_end,如果明天还下雨那我们就改到周六。,clean,52960,,audio/e08_clean.wav,71d025a3b4827677e50d4b7974660da8352f60b18d0b825ca4f3ea3c1b064aa3,v2,56832,3552.0,242.0,on_time
+e08,long_end,如果明天还下雨那我们就改到周六。,clean,52960,,audio/e08_clean.wav,71d025a3b4827677e50d4b7974660da8352f60b18d0b825ca4f3ea3c1b064aa3,v3.2,75264,4704.0,1394.0,on_time
+e08,long_end,如果明天还下雨那我们就改到周六。,pink_5dB,52960,,audio/e08_pink_5dB.wav,87055da5786cc47332dfdfc40a02bcfe7229fe9708bb5e723916356ae3951af7,v2,57344,3584.0,274.0,on_time
+e08,long_end,如果明天还下雨那我们就改到周六。,pink_5dB,52960,,audio/e08_pink_5dB.wav,87055da5786cc47332dfdfc40a02bcfe7229fe9708bb5e723916356ae3951af7,v3.2,57344,3584.0,274.0,on_time
+e09,long_end,我刚才的意思是不用取消原来的预约。,clean,58240,,audio/e09_clean.wav,4173470ef6edbdabad9f8a379ffa1c172c9f8e54053cdf2781e82d20e5069db2,v2,61952,3872.0,232.0,on_time
+e09,long_end,我刚才的意思是不用取消原来的预约。,clean,58240,,audio/e09_clean.wav,4173470ef6edbdabad9f8a379ffa1c172c9f8e54053cdf2781e82d20e5069db2,v3.2,61952,3872.0,232.0,on_time
+e09,long_end,我刚才的意思是不用取消原来的预约。,pink_5dB,58240,,audio/e09_pink_5dB.wav,d2751396ce350d29e70becba5a21b952f266a367726c6eef8fc5a57185eff671,v2,74752,4672.0,1032.0,on_time
+e09,long_end,我刚才的意思是不用取消原来的预约。,pink_5dB,58240,,audio/e09_pink_5dB.wav,d2751396ce350d29e70becba5a21b952f266a367726c6eef8fc5a57185eff671,v3.2,62464,3904.0,264.0,on_time
+e10,long_end,把那份报告发给负责项目的小王。,clean,56480,,audio/e10_clean.wav,00c6d9a1412b37665952a756a87371cfca0e2b1bceba05e7a61bfbf31f13a445,v2,60416,3776.0,246.0,on_time
+e10,long_end,把那份报告发给负责项目的小王。,clean,56480,,audio/e10_clean.wav,00c6d9a1412b37665952a756a87371cfca0e2b1bceba05e7a61bfbf31f13a445,v3.2,60416,3776.0,246.0,on_time
+e10,long_end,把那份报告发给负责项目的小王。,pink_5dB,56480,,audio/e10_pink_5dB.wav,2eaf45c4126435985ed2e335ab5b11b59a980aa65abaf584f2edbca1d18b26c2,v2,59904,3744.0,214.0,on_time
+e10,long_end,把那份报告发给负责项目的小王。,pink_5dB,56480,,audio/e10_pink_5dB.wav,2eaf45c4126435985ed2e335ab5b11b59a980aa65abaf584f2edbca1d18b26c2,v3.2,59904,3744.0,214.0,on_time
+e11,long_end,请把闹钟设成明天早上七点半。,clean,53600,,audio/e11_clean.wav,71b25c4d432c5163107c9109b519415d1b35005fdc6128d63c71dc1e3f057b14,v2,57344,3584.0,234.0,on_time
+e11,long_end,请把闹钟设成明天早上七点半。,clean,53600,,audio/e11_clean.wav,71b25c4d432c5163107c9109b519415d1b35005fdc6128d63c71dc1e3f057b14,v3.2,57344,3584.0,234.0,on_time
+e11,long_end,请把闹钟设成明天早上七点半。,pink_5dB,53600,,audio/e11_pink_5dB.wav,628c915f42dee3c278238e74dad3cb21a006375d6f167ad05d907d2d1663f01e,v2,57856,3616.0,266.0,on_time
+e11,long_end,请把闹钟设成明天早上七点半。,pink_5dB,53600,,audio/e11_pink_5dB.wav,628c915f42dee3c278238e74dad3cb21a006375d6f167ad05d907d2d1663f01e,v3.2,57856,3616.0,266.0,on_time
+e12,long_end,我的订单号是三二八九零一。,clean,45760,,audio/e12_clean.wav,13040e58f968f21860282f543ea477fdb8e742c04a252be76b61a8f918f92271,v2,49664,3104.0,244.0,on_time
+e12,long_end,我的订单号是三二八九零一。,clean,45760,,audio/e12_clean.wav,13040e58f968f21860282f543ea477fdb8e742c04a252be76b61a8f918f92271,v3.2,49664,3104.0,244.0,on_time
+e12,long_end,我的订单号是三二八九零一。,pink_5dB,45760,,audio/e12_pink_5dB.wav,41c6cbf98a642b34fdd35f14c22b1524030037b531c28ce055742ddc39c5ada6,v2,49664,3104.0,244.0,on_time
+e12,long_end,我的订单号是三二八九零一。,pink_5dB,45760,,audio/e12_pink_5dB.wav,41c6cbf98a642b34fdd35f14c22b1524030037b531c28ce055742ddc39c5ada6,v3.2,49664,3104.0,244.0,on_time
+e13,long_end,我想确认的问题是现在还能不能退票。,clean,57120,,audio/e13_clean.wav,58d0b96159ca3143039b23939d3db394670ab7e43a38c38c4a1883adefd9b937,v2,60928,3808.0,238.0,on_time
+e13,long_end,我想确认的问题是现在还能不能退票。,clean,57120,,audio/e13_clean.wav,58d0b96159ca3143039b23939d3db394670ab7e43a38c38c4a1883adefd9b937,v3.2,60928,3808.0,238.0,on_time
+e13,long_end,我想确认的问题是现在还能不能退票。,pink_5dB,57120,,audio/e13_pink_5dB.wav,22dcfa9d23c125ca340b5e331ac769552e0adba45b45819c7daf70d5df768159,v2,61440,3840.0,270.0,on_time
+e13,long_end,我想确认的问题是现在还能不能退票。,pink_5dB,57120,,audio/e13_pink_5dB.wav,22dcfa9d23c125ca340b5e331ac769552e0adba45b45819c7daf70d5df768159,v3.2,61440,3840.0,270.0,on_time
+e14,long_end,明天下午三点我想改到四点半。,clean,58880,,audio/e14_clean.wav,4c49962146409cee199b1d9450491bf8b825c36f13b9a4ed20130c767138d8f3,v2,62976,3936.0,256.0,on_time
+e14,long_end,明天下午三点我想改到四点半。,clean,58880,,audio/e14_clean.wav,4c49962146409cee199b1d9450491bf8b825c36f13b9a4ed20130c767138d8f3,v3.2,62976,3936.0,256.0,on_time
+e14,long_end,明天下午三点我想改到四点半。,pink_5dB,58880,,audio/e14_pink_5dB.wav,9c632415ee9bb7388b6afb324bab203372ccd3899dfcda2adb4eb886629edc97,v2,62976,3936.0,256.0,on_time
+e14,long_end,明天下午三点我想改到四点半。,pink_5dB,58880,,audio/e14_pink_5dB.wav,9c632415ee9bb7388b6afb324bab203372ccd3899dfcda2adb4eb886629edc97,v3.2,62976,3936.0,256.0,on_time

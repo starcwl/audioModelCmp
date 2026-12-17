@@ -1,0 +1,44 @@
+{
+  "status": "OK",
+  "start_utc": "2026-12-17T12:10:19.958531+00:00",
+  "platform": "macOS-14.7.8-arm64-arm-64bit",
+  "cpu": "Apple M3 Pro",
+  "v2_revision": "3267e96b50db03fe030b9869eb35f849a5eea1fa",
+  "upstream_code_revision": "c1ae9edb12ac48f4bf1cb9220f36302f5e0e1be9",
+  "v2_parameters": 94782722,
+  "loading_info": {
+    "missing_keys": [],
+    "unexpected_keys": [],
+    "mismatched_keys": [],
+    "error_msgs": []
+  },
+  "threads": 1,
+  "batch": 1,
+  "threshold": 0.5,
+  "warmup_calls": 1,
+  "sha256": {
+    "manifest.json": "85dac0c34a6bbc18a2bc878fda41b7663557cd22252a2b929ee1c1a81449bfa0",
+    "models/silero.onnx": "f6f4407b41e05e277e7f5cfd9b9ae957b1dfe763c6076a934734c0b448e09b31",
+    "models/smart.onnx": "2bb026316b14a660486a75b1733cd3fbab8c2fd0314dc9af7be49f8cca967e4f",
+    "bench.py": "3df40a8c2c2d692d35dbb17a1bf7b508342ae9f9999a3726d86941679e7cc521",
+    "models/whisper_features.py": "139b047d10dee42ad5b4894489012e515a882d8f5e2bffe8ad27b30728fc9968",
+    "extensions/smart_v2/stream.py": "7fd1fea3b0aafdd58058b3246c75a2916d27ba6b2a223038e86377bebd90c437",
+    "extensions/smart_v2/evaluate.py": "2770068632c5ba197d626f10b3d38bc1619712cb02c4793eaca6987ae15b6a54",
+    "extensions/smart_v2/model.py": "8f9941de73275fbc823fac09eb9eaf6da671e3e5e2dabf1406e0ef00e62ba677",
+    "models/smart-v2/model.safetensors": "0c4429a3f55d42d055e08903eb961f6ec4021c9e35d489007f3dc4981b6b028b",
+    "models/smart-v2/config.json": "31aa20aebdee3f961077a9482f909efce4d46199aabd848def1c4d9456e2c716",
+    "models/smart-v2/preprocessor_config.json": "617bd0950f8cc9ac4062e8c73a7be60305ca5790a243df55fa6f44fb671b55b1"
+  },
+  "packages": {
+    "torch": "2.15.0",
+    "transformers": "4.57.6",
+    "onnxruntime": "1.32.0",
+    "numpy": "1.26.4",
+    "scipy": "1.17.1"
+  },
+  "result_rows": 204,
+  "scored_rows": 572,
+  "max_input_seconds": 6.656,
+  "paired_candidates_over_8s": 0,
+  "end_utc": "2026-12-17T12:14:23.069440+00:00"
+}

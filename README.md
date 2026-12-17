@@ -43,6 +43,8 @@ bash test.sh --only smart_public_noise --only easy_public_noise
 
 若要在同一批 96 条真人普通话上比较 Smart Turn V2 与 V3.2，见 [V2 对照测试](extensions/smart_v2/README.md)。该独立测试同时运行干净和 5 dB 加噪条件，单独保存 V2 权重，不改变默认测试。
 
+同一 VAD 候选时点的流式误切对照：`.venv/bin/python extensions/smart_v2/stream.py`。它使用已有 102 段合成音频，向两个版本输入相同的因果音频前缀，并单独报告误切、漏判和音频时轴等待。
+
 ## 怎么读产物
 
 | 路径 | 内容 |
