@@ -9,8 +9,10 @@ CORE = {
     "silero_smart": ("bench.py", {"results.csv":408, "smart_scores.csv":None}),
     "fsmn": ("fsmn.py", {"fsmn_results.csv":204}),
     "smart_public": ("real.py", {"public_scores.csv":96}),
+    "smart_public_noise": ("real.py", {"public_noise_scores.csv":96}),
     "easy_prefix": ("easy_eval.py", {"easy_prefix_results.csv":80}),
     "easy_public": ("easy_eval.py", {"easy_public_results.csv":96}),
+    "easy_public_noise": ("easy_eval.py", {"easy_public_noise_results.csv":96}),
 }
 EXTRA = {
     "speaker": ("extensions/speaker/eval_speaker.py", "speaker", ["--root", str(ROOT)]),
@@ -38,13 +40,13 @@ def report(dir,m):
       "只统计本次推理实际产出的结果。漏判和失败不算正确；跳过不是零分。","",
       *table(["阶段","状态","推理阶段总耗时（秒，含加载）","独立日志"],[
        [k,v["status"],v.get("seconds","–"),f"[日志]({k}.log)" if (dir/f"{k}.log").exists() else v.get("reason","–")] for k,v in status.items()]),"",
-      "## 流式回放：句中误切与真正句末的等待","",
-      "每个噪声条件 51 段。未完句 27 段（480/800/1200 ms 各 9），完整短句再续说 9 段，真句末 15 段。"
-      "比最终标注终点早超过 64 ms 为误切；超过 2 s 或未触发为漏判。延迟按音频时钟，不含 CPU 推理、网络、TTS 播放。",""]
+      "## 流式回放：句中误切与真正句末的等待",""]
     replay=[]
     for stage,name in [("silero_smart","results.csv"),("fsmn","fsmn_results.csv")]:
         if status.get(stage,{}).get("status")=="OK":replay.extend(csv_rows(dir,name))
     if replay:
+      lines += ["每个噪声条件 51 段。未完句 27 段（480/800/1200 ms 各 9），完整短句再续说 9 段，真句末 15 段。"
+        "比最终标注终点早超过 64 ms 为误切；超过 2 s 或未触发为漏判。延迟按音频时钟，不含 CPU 推理、网络、TTS 播放。", ""]
       summary=[]
       for k,c in sorted(set((r["model"],r["noise"]) for r in replay)):
         a=[r for r in replay if (r["model"],r["noise"])==(k,c)]
@@ -57,9 +59,9 @@ def report(dir,m):
                         f"{ctn(cc,'early')}/{len(cc)}",f"{ctn(e,'early')}/{len(e)}",f"{ctn(e,'miss')}/{len(e)}", quant(q,50),quant(q,95)])
       lines+=table(["方案","条件","未完误切","按 480/800/1200 ms","续说误切","真句末提前","真句末漏判","P50 ms","P95 ms"],summary)
       lines+=["","详见 [逐条 Silero/Smart 日志](results.csv)、[FSMN 日志](fsmn_results.csv)、[Smart 候选分数](smart_scores.csv)。"]
-    else:lines+=["没有成功的流式阶段。"]
+    else:lines+=["本次未运行成功的流式回放阶段。"]
     lines+=["","## 固定音频片段：判对数量与计算耗时","",
-      "固定片段分类和流式判停是两个实验。Easy Turn 的 matched 公共子集来自同一 96 条抽样；公开数据可能与训练集有重叠，不是盲测。",""]
+      "固定片段分类和流式判停是两个实验。公开数据可能与训练集有重叠，不是盲测。",""]
     rows=[]; examples=[]
     def add(data, model, cond, pred, field, id_col="id"):
         for exp in ("complete","incomplete"):
@@ -72,6 +74,8 @@ def report(dir,m):
                 examples.append([model,cond,item[id_col],exp,item[pred],item.get("score",item.get("smart_probability","–")) if "Smart" in model else item.get("easy_output","–")])
     if status.get("smart_public",{}).get("status")=="OK":
         add(csv_rows(dir,"public_scores.csv"),"Smart Turn","普通话真人 96","prediction","compute_ms")
+    if status.get("smart_public_noise",{}).get("status")=="OK":
+        add(csv_rows(dir,"public_noise_scores.csv"),"Smart Turn","普通话真人 96 + 5 dB 有色噪声","prediction","compute_ms")
     if status.get("easy_prefix",{}).get("status")=="OK":
         a=csv_rows(dir,"easy_prefix_results.csv")
         for c in sorted(set(r["condition"] for r in a)):
@@ -83,13 +87,21 @@ def report(dir,m):
         add(a,"Easy Turn","普通话真人 96","easy","easy_ms")
         if status.get("smart_public",{}).get("status")!="OK":
             add(a,"Smart Turn","普通话真人 96","smart",None)
+    if status.get("easy_public_noise",{}).get("status")=="OK":
+        a=csv_rows(dir,"easy_public_noise_results.csv")
+        add(a,"Easy Turn","普通话真人 96 + 5 dB 有色噪声","easy","easy_ms")
+        if status.get("smart_public_noise",{}).get("status")!="OK":
+            add(a,"Smart Turn","普通话真人 96 + 5 dB 有色噪声","smart",None)
     lines+=table(["模型","条件","标注","判对","CPU P50 ms","CPU P95 ms"],rows) if rows else ["没有成功的分类阶段。"]
     if examples:
        lines+=["","### 误判样例（每模型／条件／标签最多 2 条）","",*table(["模型","条件","样本 ID","标注","预测","原始分数／转写"],examples)]
-    detail=[f"[{name}]({file})" for name,file in [("公开样本逐条结果","public_scores.csv"),("同片段比较","easy_prefix_results.csv"),("Easy Turn 普通话 96 条逐条结果","easy_public_results.csv"),("运行元数据／输入校验和","run.json")] if (dir/file).exists()]
+    detail=[f"[{name}]({file})" for name,file in [("公开样本逐条结果","public_scores.csv"),("加噪 Smart Turn 逐条结果","public_noise_scores.csv"),("同片段比较","easy_prefix_results.csv"),("Easy Turn 普通话 96 条逐条结果","easy_public_results.csv"),("加噪 Easy Turn 逐条结果","easy_public_noise_results.csv"),("运行元数据／输入校验和","run.json")] if (dir/file).exists()]
     lines+=[""," · ".join(detail),
       "样本编号可在音频 manifest 里找到。固定片段 CPU 耗时不能当实时开口延迟；这部分没有测试旁人、回声或打断。",
       "", "## 其他测试：不能和音频判停混排", ""]
+    if any(name in status for name in ("smart_public_noise","easy_public_noise")):
+        lines.insert(lines.index("## 其他测试：不能和音频判停混排"),
+            "公开集加噪条件：每条真人录音重采样至 16 kHz 后，按样本 ID 固定随机种子叠加一阶有色噪声；噪声相对原音频 RMS 为 5 dB SNR。峰值超过 0.99 时整体等比例缩放。历史名称 pink_5dB 并非严格粉噪；逐条 SHA-256 记录了实际输入浮点数组。")
     for name, title in [("speaker", "目标说话人：VoxLock / nomo-pvad"),
                         ("ke_semanticvad", "文本完句：KE-SemanticVAD"),
                         ("jev_tiny", "固定音频判停：Qwen-Audio-Jev-Tiny"),
@@ -142,7 +154,7 @@ def main():
     args=p.parse_args()
     profile=(ROOT/".cache/profile").read_text().strip()
     if args.lite: profile="--lite"
-    selected=list(dict.fromkeys(args.only or [*(n for n in CORE if n!="easy_public"), *EXTRA]))
+    selected=list(dict.fromkeys(args.only or [*(n for n in CORE if n not in {"easy_public","smart_public_noise","easy_public_noise"}), *EXTRA]))
     now_id=datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S%fZ")
     out=ROOT/"runs"/now_id
     out.mkdir(parents=True)
@@ -153,7 +165,7 @@ def main():
         if (any(name in selected for name in ("silero_smart","fsmn","easy_prefix","jev_tiny"))
                 or ("rightnow_duplex" in selected and os.environ.get("RIGHTNOW_WS_URL"))):
             verify("manifest.json",102)
-        if any(name in selected for name in ("smart_public","easy_prefix","easy_public","jev_tiny")):
+        if any(name in selected for name in ("smart_public","smart_public_noise","easy_prefix","easy_public","easy_public_noise","jev_tiny")):
             verify("public_manifest.json",96)
     except Exception as ex:
         (out/"preflight.log").write_text(str(ex)+"\n")
@@ -167,7 +179,8 @@ def main():
         try:pkgs[name]=importlib.metadata.version(name)
         except importlib.metadata.PackageNotFoundError:pass
     assets=["models/silero.onnx","models/smart.onnx","models/fsmn/model.onnx","models/fsmn/config.yaml","models/fsmn/am.mvn","manifest.json","public_manifest.json"]
-    if profile=="--full" and any(n in selected for n in ("easy_prefix","easy_public")): assets.append("models/easy.pt")
+    if profile=="--full" and any(n in selected for n in ("easy_prefix","easy_public","easy_public_noise")): assets.append("models/easy.pt")
+    if any(n in selected for n in ("smart_public_noise","easy_public_noise")): assets.append("public_noise.py")
     if "speaker" in selected: assets.append("extensions/speaker/prepare.sh")
     if "ke_semanticvad" in selected: assets.append("extensions/ke/SHA256SUMS")
     if "jev_tiny" in selected: assets.append("extensions/jev/SHA256SUMS")
@@ -182,7 +195,7 @@ def main():
         if (ROOT/f).is_file(): (out/f).write_bytes((ROOT/f).read_bytes())
     failures=0
     for stage in selected:
-        if (profile=="--lite" and stage in {"easy_prefix","easy_public",*EXTRA}
+        if (profile=="--lite" and stage in {"easy_prefix","easy_public","easy_public_noise",*EXTRA}
                 and not (stage=="rightnow_duplex" and args.only)):
             m["stages"][stage]={"status":"SKIPPED","reason":"轻量模式未初始化此阶段"}
             continue
@@ -190,6 +203,8 @@ def main():
             script,expect=CORE[stage]
             cmd=[str(ROOT/script)]
             if stage=="easy_public": cmd.append("--public-all")
+            if stage=="easy_public_noise": cmd.extend(("--public-all","--public-noise"))
+            if stage=="smart_public_noise": cmd.append("--noise")
             destination=None
         else:
             script,sub,arguments=EXTRA[stage]

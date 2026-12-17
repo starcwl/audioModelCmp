@@ -1,8 +1,9 @@
-import csv, json, random, time, hashlib
+import argparse, csv, json, random, time, hashlib
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 import requests
 from bench import *
+from public_noise import decode, add_colored_noise
 DATA='https://huggingface.co/datasets/ASLP-lab/Easy-Turn-Testset/resolve/'
 API='https://huggingface.co/api/datasets/ASLP-lab/Easy-Turn-Testset'
 p=Path('public')
@@ -29,10 +30,6 @@ def materialize(m):
         except Exception as e:
             if i==2:m['error']=str(e)
     return m
-def decode(m):
-    import subprocess
-    s=subprocess.check_output(['ffmpeg','-v','error','-i',m['file'],'-ar','16000','-ac','1','-f','s16le','-'])
-    return np.frombuffer(s,'<i2').astype(np.float32)/32768
 def prepare():
     p.mkdir(exist_ok=True)
     from input_manifest import verify
@@ -51,18 +48,22 @@ def prepare():
     temp.replace("public_manifest.json")
     verify("public_manifest.json",96)
 
-def evaluate():
+def evaluate(noisy=False):
     from input_manifest import verify
     meta=verify("public_manifest.json",96)
     sm=ort_session("models/smart.onnx")
     out=[]
     for m in meta:
-        x=decode(m)
+        x=decode(m['file'])
+        noise_sha256=None
+        if noisy: x,noise_sha256=add_colored_noise(x,m['id'])
         start=time.perf_counter()
         score=smart(sm,x)
         compute_ms=round((time.perf_counter()-start)*1000,2)
-        out.append(dict(**m,score=score,prediction="complete" if score>.5 else "incomplete",compute_ms=compute_ms))
-    with open("public_scores.csv","w") as f:
+        row=dict(**m,score=score,prediction="complete" if score>.5 else "incomplete",compute_ms=compute_ms)
+        if noisy: row.update(condition='pink_5dB',noise_sha256=noise_sha256)
+        out.append(row)
+    with open("public_noise_scores.csv" if noisy else "public_scores.csv","w") as f:
         w=csv.DictWriter(f,fieldnames=out[0]);w.writeheader();w.writerows(out)
     for exp in ("complete","incomplete"):
         rows=[a for a in out if a["expected"]==exp]
@@ -70,5 +71,7 @@ def evaluate():
 if __name__=="__main__":
     import argparse
     parser=argparse.ArgumentParser();parser.add_argument("--prepare",action="store_true")
-    if parser.parse_args().prepare: prepare()
-    else: evaluate()
+    parser.add_argument("--noise",action="store_true",help="Evaluate paired 5 dB colored-noise clips")
+    args=parser.parse_args()
+    if args.prepare: prepare()
+    else: evaluate(args.noise)
