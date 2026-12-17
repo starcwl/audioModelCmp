@@ -25,6 +25,14 @@ bash test.sh --only speaker --only ke_semanticvad
 
 其余阶段名：`silero_smart`、`fsmn`、`smart_public`、`easy_prefix`、`jev_tiny`、`rightnow_duplex`。
 
+若要让 Easy Turn 对全部 96 条已缓存的真人普通话音频做固定片段分类，并与 Smart Turn 在同批样本上对照：
+
+```bash
+bash test.sh --only smart_public --only easy_public
+```
+
+`easy_public` 不属于默认全量运行，结果写入 `easy_public_results.csv`；原有 `easy_prefix` 的 80 条测试保持不变。
+
 ## 怎么读产物
 
 | 路径 | 内容 |

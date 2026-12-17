@@ -1,5 +1,5 @@
 """Easy Turn author model architecture, CPU replay on fixed audio prefixes."""
-import os,re,time,json,csv,subprocess, sys
+import argparse,os,re,time,json,csv,subprocess, sys
 from pathlib import Path
 import torch, numpy as np, yaml, librosa
 from transformers import AutoModelForCausalLM, AutoConfig, GenerationConfig
@@ -47,7 +47,13 @@ def predict(x):
     ms=(time.perf_counter()-stime)*1000
     lab=re.findall(r'<(incomplete|complete|backchannel|wait)>',output.lower())
     return (lab[-1] if lab else 'unknown',output,ms)
-def each():
+def each(public_all=False):
+    if public_all:
+        from input_manifest import verify
+        for m in verify('public_manifest.json',96):
+            x=np.frombuffer(subprocess.check_output(['ffmpeg','-v','error','-i',m['file'],'-ar','16000','-ac','1','-f','s16le','-']),'<i2').astype(np.float32)/32768
+            yield m['id'],'public_zh_96',m['expected'],x
+        return
     for p in sorted((root.parent/'samples').glob('*.wav')):
         if not p.name.startswith(('complete_','incomplete_')):continue
         x=np.frombuffer(subprocess.check_output(['ffmpeg','-v','error','-i',str(p),'-ar','16000','-ac','1','-f','s16le','-']),'<i2').astype(np.float32)/32768
@@ -66,10 +72,16 @@ def each():
             t=m['end_sample']+int(.32*SR); label='complete'
         else: continue
         yield m['id'],m['noise'],label,x[:t]
-fields=['id','condition','expected','easy','easy_output','easy_ms','smart_probability','smart']
-with open('easy_prefix_results.csv','w') as fp:
-    w=csv.DictWriter(fp,fieldnames=fields);w.writeheader()
-    for id,c,label,x in each():
-        easy,msg,ms=predict(x);score=smart(sm,x)
-        row=dict(id=id,condition=c,expected=label,easy=easy,easy_output=msg,easy_ms=round(ms,2),smart_probability=score,smart='complete' if score>.5 else 'incomplete')
-        w.writerow(row);fp.flush();print(row,flush=True)
+def main():
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--public-all',action='store_true',help='Evaluate all 96 verified Mandarin clips only')
+    args=parser.parse_args()
+    filename='easy_public_results.csv' if args.public_all else 'easy_prefix_results.csv'
+    fields=['id','condition','expected','easy','easy_output','easy_ms','smart_probability','smart']
+    with open(filename,'w') as fp:
+        w=csv.DictWriter(fp,fieldnames=fields);w.writeheader()
+        for id,c,label,x in each(args.public_all):
+            easy,msg,ms=predict(x);score=smart(sm,x)
+            row=dict(id=id,condition=c,expected=label,easy=easy,easy_output=msg,easy_ms=round(ms,2),smart_probability=score,smart='complete' if score>.5 else 'incomplete')
+            w.writerow(row);fp.flush();print(row,flush=True)
+if __name__=='__main__':main()

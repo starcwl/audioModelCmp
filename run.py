@@ -10,6 +10,7 @@ CORE = {
     "fsmn": ("fsmn.py", {"fsmn_results.csv":204}),
     "smart_public": ("real.py", {"public_scores.csv":96}),
     "easy_prefix": ("easy_eval.py", {"easy_prefix_results.csv":80}),
+    "easy_public": ("easy_eval.py", {"easy_public_results.csv":96}),
 }
 EXTRA = {
     "speaker": ("extensions/speaker/eval_speaker.py", "speaker", ["--root", str(ROOT)]),
@@ -77,10 +78,15 @@ def report(dir,m):
             b=[r for r in a if r["condition"]==c]
             add(b,"Easy Turn",c,"easy","easy_ms")
             add(b,"Smart Turn",c,"smart",None)
+    if status.get("easy_public",{}).get("status")=="OK":
+        a=csv_rows(dir,"easy_public_results.csv")
+        add(a,"Easy Turn","普通话真人 96","easy","easy_ms")
+        if status.get("smart_public",{}).get("status")!="OK":
+            add(a,"Smart Turn","普通话真人 96","smart",None)
     lines+=table(["模型","条件","标注","判对","CPU P50 ms","CPU P95 ms"],rows) if rows else ["没有成功的分类阶段。"]
     if examples:
        lines+=["","### 误判样例（每模型／条件／标签最多 2 条）","",*table(["模型","条件","样本 ID","标注","预测","原始分数／转写"],examples)]
-    detail=[f"[{name}]({file})" for name,file in [("公开样本逐条结果","public_scores.csv"),("同片段比较","easy_prefix_results.csv"),("运行元数据／输入校验和","run.json")] if (dir/file).exists()]
+    detail=[f"[{name}]({file})" for name,file in [("公开样本逐条结果","public_scores.csv"),("同片段比较","easy_prefix_results.csv"),("Easy Turn 普通话 96 条逐条结果","easy_public_results.csv"),("运行元数据／输入校验和","run.json")] if (dir/file).exists()]
     lines+=[""," · ".join(detail),
       "样本编号可在音频 manifest 里找到。固定片段 CPU 耗时不能当实时开口延迟；这部分没有测试旁人、回声或打断。",
       "", "## 其他测试：不能和音频判停混排", ""]
@@ -136,7 +142,7 @@ def main():
     args=p.parse_args()
     profile=(ROOT/".cache/profile").read_text().strip()
     if args.lite: profile="--lite"
-    selected=list(dict.fromkeys(args.only or [*CORE, *EXTRA]))
+    selected=list(dict.fromkeys(args.only or [*(n for n in CORE if n!="easy_public"), *EXTRA]))
     now_id=datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S%fZ")
     out=ROOT/"runs"/now_id
     out.mkdir(parents=True)
@@ -147,7 +153,7 @@ def main():
         if (any(name in selected for name in ("silero_smart","fsmn","easy_prefix","jev_tiny"))
                 or ("rightnow_duplex" in selected and os.environ.get("RIGHTNOW_WS_URL"))):
             verify("manifest.json",102)
-        if any(name in selected for name in ("smart_public","easy_prefix","jev_tiny")):
+        if any(name in selected for name in ("smart_public","easy_prefix","easy_public","jev_tiny")):
             verify("public_manifest.json",96)
     except Exception as ex:
         (out/"preflight.log").write_text(str(ex)+"\n")
@@ -161,7 +167,7 @@ def main():
         try:pkgs[name]=importlib.metadata.version(name)
         except importlib.metadata.PackageNotFoundError:pass
     assets=["models/silero.onnx","models/smart.onnx","models/fsmn/model.onnx","models/fsmn/config.yaml","models/fsmn/am.mvn","manifest.json","public_manifest.json"]
-    if profile=="--full" and "easy_prefix" in selected: assets.append("models/easy.pt")
+    if profile=="--full" and any(n in selected for n in ("easy_prefix","easy_public")): assets.append("models/easy.pt")
     if "speaker" in selected: assets.append("extensions/speaker/prepare.sh")
     if "ke_semanticvad" in selected: assets.append("extensions/ke/SHA256SUMS")
     if "jev_tiny" in selected: assets.append("extensions/jev/SHA256SUMS")
@@ -176,13 +182,14 @@ def main():
         if (ROOT/f).is_file(): (out/f).write_bytes((ROOT/f).read_bytes())
     failures=0
     for stage in selected:
-        if (profile=="--lite" and stage in {"easy_prefix",*EXTRA}
+        if (profile=="--lite" and stage in {"easy_prefix","easy_public",*EXTRA}
                 and not (stage=="rightnow_duplex" and args.only)):
             m["stages"][stage]={"status":"SKIPPED","reason":"轻量模式未初始化此阶段"}
             continue
         if stage in CORE:
             script,expect=CORE[stage]
             cmd=[str(ROOT/script)]
+            if stage=="easy_public": cmd.append("--public-all")
             destination=None
         else:
             script,sub,arguments=EXTRA[stage]
