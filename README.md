@@ -41,6 +41,8 @@ bash test.sh --only smart_public_noise --only easy_public_noise
 
 先将每条音频转成 16 kHz 单声道，再按样本 ID 的固定种子加入一阶有色噪声，噪声相对原始语音的 RMS 为 5 dB SNR。沿用历史标签 `pink_5dB`，但它不是真正的 1/f 粉噪。结果分别写入 `public_noise_scores.csv` 和 `easy_public_noise_results.csv`，逐条保存加噪输入的 SHA-256；原始 WAV 不修改。两个阶段是可选的，不影响默认测试。
 
+若要在同一批 96 条真人普通话上比较 Smart Turn V2 与 V3.2，见 [V2 对照测试](extensions/smart_v2/README.md)。该独立测试同时运行干净和 5 dB 加噪条件，单独保存 V2 权重，不改变默认测试。
+
 ## 怎么读产物
 
 | 路径 | 内容 |
