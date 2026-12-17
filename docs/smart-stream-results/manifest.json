@@ -1,0 +1,1022 @@
+[
+  {
+    "id": "p00_480",
+    "group": "incomplete_pause",
+    "text": "我想订一张 | 明天去上海的高铁票。",
+    "noise": "clean",
+    "end_sample": 61600,
+    "pause_end": 31520,
+    "file": "audio/p00_480_clean.wav",
+    "sha256": "45529ef1ea88f4dd8f3da928cb0ecd4fded675ebfb6815d7f7e4386a9e45f6be"
+  },
+  {
+    "id": "p00_480",
+    "group": "incomplete_pause",
+    "text": "我想订一张 | 明天去上海的高铁票。",
+    "noise": "pink_5dB",
+    "end_sample": 61600,
+    "pause_end": 31520,
+    "file": "audio/p00_480_pink_5dB.wav",
+    "sha256": "44f5b7e49a0a0177f25d1c2cde042668c2ac9f2b6f11b4307f2c97cf98904a5b"
+  },
+  {
+    "id": "p00_800",
+    "group": "incomplete_pause",
+    "text": "我想订一张 | 明天去上海的高铁票。",
+    "noise": "clean",
+    "end_sample": 66720,
+    "pause_end": 36640,
+    "file": "audio/p00_800_clean.wav",
+    "sha256": "a0ff3068c29cf25441f3a54e6b49df8db43f21d7b54d1d21bb1de0c0791a6525"
+  },
+  {
+    "id": "p00_800",
+    "group": "incomplete_pause",
+    "text": "我想订一张 | 明天去上海的高铁票。",
+    "noise": "pink_5dB",
+    "end_sample": 66720,
+    "pause_end": 36640,
+    "file": "audio/p00_800_pink_5dB.wav",
+    "sha256": "8c1e776955db28dc43c216f15c023935fc8bc48d12e24e51c2a7c7c4784aab9c"
+  },
+  {
+    "id": "p00_1200",
+    "group": "incomplete_pause",
+    "text": "我想订一张 | 明天去上海的高铁票。",
+    "noise": "clean",
+    "end_sample": 73120,
+    "pause_end": 43040,
+    "file": "audio/p00_1200_clean.wav",
+    "sha256": "5c8329845a786a69ff72bf05121e896441ac2dda2a07831be6bc2291b7aa5001"
+  },
+  {
+    "id": "p00_1200",
+    "group": "incomplete_pause",
+    "text": "我想订一张 | 明天去上海的高铁票。",
+    "noise": "pink_5dB",
+    "end_sample": 73120,
+    "pause_end": 43040,
+    "file": "audio/p00_1200_pink_5dB.wav",
+    "sha256": "f42983d11281580d526684bef6939f2922aa884d42a5424a20677cb792875007"
+  },
+  {
+    "id": "p01_480",
+    "group": "incomplete_pause",
+    "text": "麻烦帮我查一下 | 明天下午的天气。",
+    "noise": "clean",
+    "end_sample": 64800,
+    "pause_end": 39200,
+    "file": "audio/p01_480_clean.wav",
+    "sha256": "24cbc570c89ab9ad91e770dbdaddd27cc41c807131d25992c90cb9a92345ca94"
+  },
+  {
+    "id": "p01_480",
+    "group": "incomplete_pause",
+    "text": "麻烦帮我查一下 | 明天下午的天气。",
+    "noise": "pink_5dB",
+    "end_sample": 64800,
+    "pause_end": 39200,
+    "file": "audio/p01_480_pink_5dB.wav",
+    "sha256": "d4f34debc86421cbe038510be306a13a3f24c590df846804de09b47076990585"
+  },
+  {
+    "id": "p01_800",
+    "group": "incomplete_pause",
+    "text": "麻烦帮我查一下 | 明天下午的天气。",
+    "noise": "clean",
+    "end_sample": 69920,
+    "pause_end": 44320,
+    "file": "audio/p01_800_clean.wav",
+    "sha256": "edfd2fd2e45c2279d42587990ef70eac4730a95423888c51435c068cda91f96e"
+  },
+  {
+    "id": "p01_800",
+    "group": "incomplete_pause",
+    "text": "麻烦帮我查一下 | 明天下午的天气。",
+    "noise": "pink_5dB",
+    "end_sample": 69920,
+    "pause_end": 44320,
+    "file": "audio/p01_800_pink_5dB.wav",
+    "sha256": "919da11ae8d725ffa7470c4dbd20bd6f38b0bc6773e2a6bd2ee8df23118a9545"
+  },
+  {
+    "id": "p01_1200",
+    "group": "incomplete_pause",
+    "text": "麻烦帮我查一下 | 明天下午的天气。",
+    "noise": "clean",
+    "end_sample": 76320,
+    "pause_end": 50720,
+    "file": "audio/p01_1200_clean.wav",
+    "sha256": "5c452e219a1f51f6b5f4e914f692a62b02d7c603c36fa21aff34c8c48cf0e35d"
+  },
+  {
+    "id": "p01_1200",
+    "group": "incomplete_pause",
+    "text": "麻烦帮我查一下 | 明天下午的天气。",
+    "noise": "pink_5dB",
+    "end_sample": 76320,
+    "pause_end": 50720,
+    "file": "audio/p01_1200_pink_5dB.wav",
+    "sha256": "edc24d39edf72420151fda8405e1884b36f47f286ec6846a939950a6d05eef7d"
+  },
+  {
+    "id": "p02_480",
+    "group": "incomplete_pause",
+    "text": "如果明天还下雨 | 那我们就改到周六。",
+    "noise": "clean",
+    "end_sample": 66720,
+    "pause_end": 40480,
+    "file": "audio/p02_480_clean.wav",
+    "sha256": "150778aa32d8f7ccef71c65145489d4cc868e19686dd52f7b986fe32def3a78c"
+  },
+  {
+    "id": "p02_480",
+    "group": "incomplete_pause",
+    "text": "如果明天还下雨 | 那我们就改到周六。",
+    "noise": "pink_5dB",
+    "end_sample": 66720,
+    "pause_end": 40480,
+    "file": "audio/p02_480_pink_5dB.wav",
+    "sha256": "7941a88c1a71a91d7e99fed1e46852f3db83b1aac40cb40d44aa7a683064ae61"
+  },
+  {
+    "id": "p02_800",
+    "group": "incomplete_pause",
+    "text": "如果明天还下雨 | 那我们就改到周六。",
+    "noise": "clean",
+    "end_sample": 71840,
+    "pause_end": 45600,
+    "file": "audio/p02_800_clean.wav",
+    "sha256": "910f9dd9421da641449851d07af19fd5091f8b5cce4eea066c36a23ddef5c7cf"
+  },
+  {
+    "id": "p02_800",
+    "group": "incomplete_pause",
+    "text": "如果明天还下雨 | 那我们就改到周六。",
+    "noise": "pink_5dB",
+    "end_sample": 71840,
+    "pause_end": 45600,
+    "file": "audio/p02_800_pink_5dB.wav",
+    "sha256": "f629ac8fa99385479d81e43beee6693479af1529473022c5c74c22d0bb087e98"
+  },
+  {
+    "id": "p02_1200",
+    "group": "incomplete_pause",
+    "text": "如果明天还下雨 | 那我们就改到周六。",
+    "noise": "clean",
+    "end_sample": 78240,
+    "pause_end": 52000,
+    "file": "audio/p02_1200_clean.wav",
+    "sha256": "b8601b523ab1299b2de692f6cd470c4cc57877854f5ae957397b7db26ee2def2"
+  },
+  {
+    "id": "p02_1200",
+    "group": "incomplete_pause",
+    "text": "如果明天还下雨 | 那我们就改到周六。",
+    "noise": "pink_5dB",
+    "end_sample": 78240,
+    "pause_end": 52000,
+    "file": "audio/p02_1200_pink_5dB.wav",
+    "sha256": "6b95a77ffd57947230f4e923d2dabedae8c1cf369e7e823831600d926353e6f6"
+  },
+  {
+    "id": "p03_480",
+    "group": "incomplete_pause",
+    "text": "我刚才的意思是 | 不用取消原来的预约。",
+    "noise": "clean",
+    "end_sample": 65760,
+    "pause_end": 34720,
+    "file": "audio/p03_480_clean.wav",
+    "sha256": "bf5e1714a895050b29fe6bbb5f922314a846e66a668037e1e31c5202faf6fe00"
+  },
+  {
+    "id": "p03_480",
+    "group": "incomplete_pause",
+    "text": "我刚才的意思是 | 不用取消原来的预约。",
+    "noise": "pink_5dB",
+    "end_sample": 65760,
+    "pause_end": 34720,
+    "file": "audio/p03_480_pink_5dB.wav",
+    "sha256": "e848d22d0069a3724e8d4dd1ccfc1a26b1a016d3aa8d147e1edf192b2c803901"
+  },
+  {
+    "id": "p03_800",
+    "group": "incomplete_pause",
+    "text": "我刚才的意思是 | 不用取消原来的预约。",
+    "noise": "clean",
+    "end_sample": 70880,
+    "pause_end": 39840,
+    "file": "audio/p03_800_clean.wav",
+    "sha256": "bde534a6a948e3b269fc6adc08bc89179187ff023065e309688b7229f7acf880"
+  },
+  {
+    "id": "p03_800",
+    "group": "incomplete_pause",
+    "text": "我刚才的意思是 | 不用取消原来的预约。",
+    "noise": "pink_5dB",
+    "end_sample": 70880,
+    "pause_end": 39840,
+    "file": "audio/p03_800_pink_5dB.wav",
+    "sha256": "29c8dddfd10b3fb9fc629bfa9e832939c19f491766f96dedf8703b54d8b457e1"
+  },
+  {
+    "id": "p03_1200",
+    "group": "incomplete_pause",
+    "text": "我刚才的意思是 | 不用取消原来的预约。",
+    "noise": "clean",
+    "end_sample": 77280,
+    "pause_end": 46240,
+    "file": "audio/p03_1200_clean.wav",
+    "sha256": "f624abae07186b9e62f86c440efd7a1ceefe01e42659d5e3ec8ad3291e2e65dd"
+  },
+  {
+    "id": "p03_1200",
+    "group": "incomplete_pause",
+    "text": "我刚才的意思是 | 不用取消原来的预约。",
+    "noise": "pink_5dB",
+    "end_sample": 77280,
+    "pause_end": 46240,
+    "file": "audio/p03_1200_pink_5dB.wav",
+    "sha256": "25c65e97b1c0315bb164752ea55316b600b338963cac8f4f8cef72b5bad24b19"
+  },
+  {
+    "id": "p04_480",
+    "group": "incomplete_pause",
+    "text": "把那份报告发给 | 负责项目的小王。",
+    "noise": "clean",
+    "end_sample": 65600,
+    "pause_end": 41280,
+    "file": "audio/p04_480_clean.wav",
+    "sha256": "160835910b157550258e1b6d77afbc14f11ed5d1cbff95756bc6da0f998cdaf6"
+  },
+  {
+    "id": "p04_480",
+    "group": "incomplete_pause",
+    "text": "把那份报告发给 | 负责项目的小王。",
+    "noise": "pink_5dB",
+    "end_sample": 65600,
+    "pause_end": 41280,
+    "file": "audio/p04_480_pink_5dB.wav",
+    "sha256": "4bc7cb0664d74c78592e73e8d2311433cd7c7aa31b7411fd4c18423f68f3dd83"
+  },
+  {
+    "id": "p04_800",
+    "group": "incomplete_pause",
+    "text": "把那份报告发给 | 负责项目的小王。",
+    "noise": "clean",
+    "end_sample": 70720,
+    "pause_end": 46400,
+    "file": "audio/p04_800_clean.wav",
+    "sha256": "0654245a566db7f078f7efb3edf0b342a41f02625ff8ef840d153417c35548ba"
+  },
+  {
+    "id": "p04_800",
+    "group": "incomplete_pause",
+    "text": "把那份报告发给 | 负责项目的小王。",
+    "noise": "pink_5dB",
+    "end_sample": 70720,
+    "pause_end": 46400,
+    "file": "audio/p04_800_pink_5dB.wav",
+    "sha256": "c8d0b8ca60550ae753cd23ec74cf33f164c71c30bdba0067410cd3fd8cacafc8"
+  },
+  {
+    "id": "p04_1200",
+    "group": "incomplete_pause",
+    "text": "把那份报告发给 | 负责项目的小王。",
+    "noise": "clean",
+    "end_sample": 77120,
+    "pause_end": 52800,
+    "file": "audio/p04_1200_clean.wav",
+    "sha256": "2145a7ece626d293280c3b7ec36244bfc21eb55823cd9be1fcdec564a541616b"
+  },
+  {
+    "id": "p04_1200",
+    "group": "incomplete_pause",
+    "text": "把那份报告发给 | 负责项目的小王。",
+    "noise": "pink_5dB",
+    "end_sample": 77120,
+    "pause_end": 52800,
+    "file": "audio/p04_1200_pink_5dB.wav",
+    "sha256": "5b525d296949b090e7fb64fe112e45d81cce6e1a2839bf3b9ca4550840260d5d"
+  },
+  {
+    "id": "p05_480",
+    "group": "incomplete_pause",
+    "text": "请把闹钟设成 | 明天早上七点半。",
+    "noise": "clean",
+    "end_sample": 66080,
+    "pause_end": 39360,
+    "file": "audio/p05_480_clean.wav",
+    "sha256": "041acbc10fe56671a47779d9421520c8631efaeddde19f917275adda6aa3c9db"
+  },
+  {
+    "id": "p05_480",
+    "group": "incomplete_pause",
+    "text": "请把闹钟设成 | 明天早上七点半。",
+    "noise": "pink_5dB",
+    "end_sample": 66080,
+    "pause_end": 39360,
+    "file": "audio/p05_480_pink_5dB.wav",
+    "sha256": "b4cf50be353fa901335ae53505248f590355c86eb713eb17db5e44e6af57cdaa"
+  },
+  {
+    "id": "p05_800",
+    "group": "incomplete_pause",
+    "text": "请把闹钟设成 | 明天早上七点半。",
+    "noise": "clean",
+    "end_sample": 71200,
+    "pause_end": 44480,
+    "file": "audio/p05_800_clean.wav",
+    "sha256": "e958bcc7edba2de809d0c513daa5763dc7af21960b680c58023f2b41fc054cfc"
+  },
+  {
+    "id": "p05_800",
+    "group": "incomplete_pause",
+    "text": "请把闹钟设成 | 明天早上七点半。",
+    "noise": "pink_5dB",
+    "end_sample": 71200,
+    "pause_end": 44480,
+    "file": "audio/p05_800_pink_5dB.wav",
+    "sha256": "633705107b6c8e7bb99cd3089c0325f3cad58ae7fb568ab39e9e2c5bdcdb37ea"
+  },
+  {
+    "id": "p05_1200",
+    "group": "incomplete_pause",
+    "text": "请把闹钟设成 | 明天早上七点半。",
+    "noise": "clean",
+    "end_sample": 77600,
+    "pause_end": 50880,
+    "file": "audio/p05_1200_clean.wav",
+    "sha256": "d5ea707fcecfbb7839c5b41f87b0f8930bc9f4f71147667bd604cc798c9fce7f"
+  },
+  {
+    "id": "p05_1200",
+    "group": "incomplete_pause",
+    "text": "请把闹钟设成 | 明天早上七点半。",
+    "noise": "pink_5dB",
+    "end_sample": 77600,
+    "pause_end": 50880,
+    "file": "audio/p05_1200_pink_5dB.wav",
+    "sha256": "a628e0358376ea874d51675952bdc0b0dcf640b2cdf8ee2c9bd39c71848dd5e0"
+  },
+  {
+    "id": "p06_480",
+    "group": "incomplete_pause",
+    "text": "我的订单号是 | 三二八九零一。",
+    "noise": "clean",
+    "end_sample": 55840,
+    "pause_end": 32800,
+    "file": "audio/p06_480_clean.wav",
+    "sha256": "13d48fc4888b113f2ccb2e19b2c1c896c2407ac14f1812e74b4f1ab06d2b97a4"
+  },
+  {
+    "id": "p06_480",
+    "group": "incomplete_pause",
+    "text": "我的订单号是 | 三二八九零一。",
+    "noise": "pink_5dB",
+    "end_sample": 55840,
+    "pause_end": 32800,
+    "file": "audio/p06_480_pink_5dB.wav",
+    "sha256": "8f480907117faf7ea60c4863f4a682d2828934e903dfd3d5559554c4e5ff0b26"
+  },
+  {
+    "id": "p06_800",
+    "group": "incomplete_pause",
+    "text": "我的订单号是 | 三二八九零一。",
+    "noise": "clean",
+    "end_sample": 60960,
+    "pause_end": 37920,
+    "file": "audio/p06_800_clean.wav",
+    "sha256": "5b35e9bf399ee55b748a786f1015eda71f9266123968a3a61c453c21725a3418"
+  },
+  {
+    "id": "p06_800",
+    "group": "incomplete_pause",
+    "text": "我的订单号是 | 三二八九零一。",
+    "noise": "pink_5dB",
+    "end_sample": 60960,
+    "pause_end": 37920,
+    "file": "audio/p06_800_pink_5dB.wav",
+    "sha256": "0de41faf38d9267fcdb2e172c6aa518b3d4b88bdf261aa321148c38bb9f85834"
+  },
+  {
+    "id": "p06_1200",
+    "group": "incomplete_pause",
+    "text": "我的订单号是 | 三二八九零一。",
+    "noise": "clean",
+    "end_sample": 67360,
+    "pause_end": 44320,
+    "file": "audio/p06_1200_clean.wav",
+    "sha256": "eebca695724259fd27b1f2baede414e9adff9070c5cf49e3c0d96c688e32414c"
+  },
+  {
+    "id": "p06_1200",
+    "group": "incomplete_pause",
+    "text": "我的订单号是 | 三二八九零一。",
+    "noise": "pink_5dB",
+    "end_sample": 67360,
+    "pause_end": 44320,
+    "file": "audio/p06_1200_pink_5dB.wav",
+    "sha256": "16da1f049f1b83bcf285db01388a5d6867f0c95a1ab2f5d1000af2007b3a14f0"
+  },
+  {
+    "id": "p07_480",
+    "group": "incomplete_pause",
+    "text": "我想确认的问题是 | 现在还能不能退票。",
+    "noise": "clean",
+    "end_sample": 67840,
+    "pause_end": 37760,
+    "file": "audio/p07_480_clean.wav",
+    "sha256": "17fe1cf6457724dda9b7c344a48365016d6a78f00ce24b63ceb3c1d1b08aad97"
+  },
+  {
+    "id": "p07_480",
+    "group": "incomplete_pause",
+    "text": "我想确认的问题是 | 现在还能不能退票。",
+    "noise": "pink_5dB",
+    "end_sample": 67840,
+    "pause_end": 37760,
+    "file": "audio/p07_480_pink_5dB.wav",
+    "sha256": "c7383c75d0e8ec58d21f732c8896221466157bb84ef7942a4d028899640ea510"
+  },
+  {
+    "id": "p07_800",
+    "group": "incomplete_pause",
+    "text": "我想确认的问题是 | 现在还能不能退票。",
+    "noise": "clean",
+    "end_sample": 72960,
+    "pause_end": 42880,
+    "file": "audio/p07_800_clean.wav",
+    "sha256": "28af4930e75d467a299839c01359699afe0fad4e4feefa51849be4c2bc1ce8eb"
+  },
+  {
+    "id": "p07_800",
+    "group": "incomplete_pause",
+    "text": "我想确认的问题是 | 现在还能不能退票。",
+    "noise": "pink_5dB",
+    "end_sample": 72960,
+    "pause_end": 42880,
+    "file": "audio/p07_800_pink_5dB.wav",
+    "sha256": "2d419883905aee503b58b2eb5246bbe4b59c24490f3df01033800798a25976a2"
+  },
+  {
+    "id": "p07_1200",
+    "group": "incomplete_pause",
+    "text": "我想确认的问题是 | 现在还能不能退票。",
+    "noise": "clean",
+    "end_sample": 79360,
+    "pause_end": 49280,
+    "file": "audio/p07_1200_clean.wav",
+    "sha256": "9d347452594466a55db1ef016eddfd1be2f325ed22a9936cf6fd3f598ec33760"
+  },
+  {
+    "id": "p07_1200",
+    "group": "incomplete_pause",
+    "text": "我想确认的问题是 | 现在还能不能退票。",
+    "noise": "pink_5dB",
+    "end_sample": 79360,
+    "pause_end": 49280,
+    "file": "audio/p07_1200_pink_5dB.wav",
+    "sha256": "4f33c40e7982ba21a1e3a952d45e7b162c745193e655bc96da86e170a2d2e587"
+  },
+  {
+    "id": "p08_480",
+    "group": "incomplete_pause",
+    "text": "明天下午三点 | 我想改到四点半。",
+    "noise": "clean",
+    "end_sample": 66080,
+    "pause_end": 39200,
+    "file": "audio/p08_480_clean.wav",
+    "sha256": "022a8870876ccf571f4b85f4888d89ce293ea212d27d12d554f97ef43107edb2"
+  },
+  {
+    "id": "p08_480",
+    "group": "incomplete_pause",
+    "text": "明天下午三点 | 我想改到四点半。",
+    "noise": "pink_5dB",
+    "end_sample": 66080,
+    "pause_end": 39200,
+    "file": "audio/p08_480_pink_5dB.wav",
+    "sha256": "8382d09da59d3e5d0070882151866564317b5e55b563bcb52f03d9b8c522676f"
+  },
+  {
+    "id": "p08_800",
+    "group": "incomplete_pause",
+    "text": "明天下午三点 | 我想改到四点半。",
+    "noise": "clean",
+    "end_sample": 71200,
+    "pause_end": 44320,
+    "file": "audio/p08_800_clean.wav",
+    "sha256": "4b9ccdcb067426d5a7fa6714efc70e1c3de1fa388e28d9a39ed7da744fb5c00e"
+  },
+  {
+    "id": "p08_800",
+    "group": "incomplete_pause",
+    "text": "明天下午三点 | 我想改到四点半。",
+    "noise": "pink_5dB",
+    "end_sample": 71200,
+    "pause_end": 44320,
+    "file": "audio/p08_800_pink_5dB.wav",
+    "sha256": "71adf1f331c54473c00dfcf46f3a2a45bcf17e923e7a0aee0132b8a9ccf06c9e"
+  },
+  {
+    "id": "p08_1200",
+    "group": "incomplete_pause",
+    "text": "明天下午三点 | 我想改到四点半。",
+    "noise": "clean",
+    "end_sample": 77600,
+    "pause_end": 50720,
+    "file": "audio/p08_1200_clean.wav",
+    "sha256": "d74221ee2b0064eff831038cb408b0722f0b53cc2ed30e6da6b9bf5d9de011c3"
+  },
+  {
+    "id": "p08_1200",
+    "group": "incomplete_pause",
+    "text": "明天下午三点 | 我想改到四点半。",
+    "noise": "pink_5dB",
+    "end_sample": 77600,
+    "pause_end": 50720,
+    "file": "audio/p08_1200_pink_5dB.wav",
+    "sha256": "b38bea05934d55b98b49e7e7674c7b5d5eb666d1d6edbc214b8994b6e61ff5ba"
+  },
+  {
+    "id": "p09_480",
+    "group": "complete_clause_pause",
+    "text": "就选第二个吧。 | 另外帮我问问能不能送货。",
+    "noise": "clean",
+    "end_sample": 76000,
+    "pause_end": 34560,
+    "file": "audio/p09_480_clean.wav",
+    "sha256": "67d5bf8b58e1c3426f9c71164fe8e4e052d7095042ad51757e9d1f39af8f7941"
+  },
+  {
+    "id": "p09_480",
+    "group": "complete_clause_pause",
+    "text": "就选第二个吧。 | 另外帮我问问能不能送货。",
+    "noise": "pink_5dB",
+    "end_sample": 76000,
+    "pause_end": 34560,
+    "file": "audio/p09_480_pink_5dB.wav",
+    "sha256": "ddbbb87cb1b64a119ce42d80901e316149bea4ec52be77a9468e3361959cfa3a"
+  },
+  {
+    "id": "p09_800",
+    "group": "complete_clause_pause",
+    "text": "就选第二个吧。 | 另外帮我问问能不能送货。",
+    "noise": "clean",
+    "end_sample": 81120,
+    "pause_end": 39680,
+    "file": "audio/p09_800_clean.wav",
+    "sha256": "faa06df1408d03269f617a8fb049e89d1bad1c03ab268e6d88ec302da3c33753"
+  },
+  {
+    "id": "p09_800",
+    "group": "complete_clause_pause",
+    "text": "就选第二个吧。 | 另外帮我问问能不能送货。",
+    "noise": "pink_5dB",
+    "end_sample": 81120,
+    "pause_end": 39680,
+    "file": "audio/p09_800_pink_5dB.wav",
+    "sha256": "b4d9ae9d30d87338ea3713632e442f8e99a46e6e5af24879d636dc3ee8762368"
+  },
+  {
+    "id": "p09_1200",
+    "group": "complete_clause_pause",
+    "text": "就选第二个吧。 | 另外帮我问问能不能送货。",
+    "noise": "clean",
+    "end_sample": 87520,
+    "pause_end": 46080,
+    "file": "audio/p09_1200_clean.wav",
+    "sha256": "b0a331115518aaa396e5833bac789a87e3c16538502a0fc7d13fe451f469bb8c"
+  },
+  {
+    "id": "p09_1200",
+    "group": "complete_clause_pause",
+    "text": "就选第二个吧。 | 另外帮我问问能不能送货。",
+    "noise": "pink_5dB",
+    "end_sample": 87520,
+    "pause_end": 46080,
+    "file": "audio/p09_1200_pink_5dB.wav",
+    "sha256": "307827170402ae35caf7cb1c784207d771daad0e686b0e5ad74a835df3e2a930"
+  },
+  {
+    "id": "p10_480",
+    "group": "complete_clause_pause",
+    "text": "谢谢。 | 对了，发票也开一下。",
+    "noise": "clean",
+    "end_sample": 57440,
+    "pause_end": 22400,
+    "file": "audio/p10_480_clean.wav",
+    "sha256": "767c35b1f9b6e5a4716bd033c245144962d0a0499fbf613bf0d55fdecb0cef00"
+  },
+  {
+    "id": "p10_480",
+    "group": "complete_clause_pause",
+    "text": "谢谢。 | 对了，发票也开一下。",
+    "noise": "pink_5dB",
+    "end_sample": 57440,
+    "pause_end": 22400,
+    "file": "audio/p10_480_pink_5dB.wav",
+    "sha256": "82ef4d6717174ef0a92cf2f77e439a0ff4650897427a74ee6b43fb74fd3b222f"
+  },
+  {
+    "id": "p10_800",
+    "group": "complete_clause_pause",
+    "text": "谢谢。 | 对了，发票也开一下。",
+    "noise": "clean",
+    "end_sample": 62560,
+    "pause_end": 27520,
+    "file": "audio/p10_800_clean.wav",
+    "sha256": "d4092dcbaac6bf33b16de2f894e2ae7bdfe73067278acf133578d61f75c68b86"
+  },
+  {
+    "id": "p10_800",
+    "group": "complete_clause_pause",
+    "text": "谢谢。 | 对了，发票也开一下。",
+    "noise": "pink_5dB",
+    "end_sample": 62560,
+    "pause_end": 27520,
+    "file": "audio/p10_800_pink_5dB.wav",
+    "sha256": "adf3f8ea9f8839e98ade1f040bab02b8c6b9ebfd6dd3c1af863783afe07799d5"
+  },
+  {
+    "id": "p10_1200",
+    "group": "complete_clause_pause",
+    "text": "谢谢。 | 对了，发票也开一下。",
+    "noise": "clean",
+    "end_sample": 68960,
+    "pause_end": 33920,
+    "file": "audio/p10_1200_clean.wav",
+    "sha256": "317f54eb6a26e5a82a7249fe88a72439ac14e4e7b5e32eb5002b6f38fb6f4a75"
+  },
+  {
+    "id": "p10_1200",
+    "group": "complete_clause_pause",
+    "text": "谢谢。 | 对了，发票也开一下。",
+    "noise": "pink_5dB",
+    "end_sample": 68960,
+    "pause_end": 33920,
+    "file": "audio/p10_1200_pink_5dB.wav",
+    "sha256": "3fd92f1ed4a8038b6d99a308588d6970d8e65cae61fd510caadb542e4f2b8147"
+  },
+  {
+    "id": "p11_480",
+    "group": "complete_clause_pause",
+    "text": "好的。 | 我再补充一句。",
+    "noise": "clean",
+    "end_sample": 40800,
+    "pause_end": 21120,
+    "file": "audio/p11_480_clean.wav",
+    "sha256": "5d1c063334a6bb5748f56ee43a17baf7740cfbd8792570226087c4df4c2d9d8e"
+  },
+  {
+    "id": "p11_480",
+    "group": "complete_clause_pause",
+    "text": "好的。 | 我再补充一句。",
+    "noise": "pink_5dB",
+    "end_sample": 40800,
+    "pause_end": 21120,
+    "file": "audio/p11_480_pink_5dB.wav",
+    "sha256": "f2636325b292a43974c541c7bbdd73c068cd211b837e3f2a5ad15129dbc5e46a"
+  },
+  {
+    "id": "p11_800",
+    "group": "complete_clause_pause",
+    "text": "好的。 | 我再补充一句。",
+    "noise": "clean",
+    "end_sample": 45920,
+    "pause_end": 26240,
+    "file": "audio/p11_800_clean.wav",
+    "sha256": "0ffe8f06d9f94d6b6a1bfd7f70ec258f4b5ef308eeedfa1b68562aeac963feb6"
+  },
+  {
+    "id": "p11_800",
+    "group": "complete_clause_pause",
+    "text": "好的。 | 我再补充一句。",
+    "noise": "pink_5dB",
+    "end_sample": 45920,
+    "pause_end": 26240,
+    "file": "audio/p11_800_pink_5dB.wav",
+    "sha256": "9b60be5bb814160735309b4d49a54339db6e3ac81cc81014cbf6776a0f195605"
+  },
+  {
+    "id": "p11_1200",
+    "group": "complete_clause_pause",
+    "text": "好的。 | 我再补充一句。",
+    "noise": "clean",
+    "end_sample": 52320,
+    "pause_end": 32640,
+    "file": "audio/p11_1200_clean.wav",
+    "sha256": "dae5c3c7b0ea8454a3c06c01cf5586ea4a9bf25b9d05210e387a21a89646a3fd"
+  },
+  {
+    "id": "p11_1200",
+    "group": "complete_clause_pause",
+    "text": "好的。 | 我再补充一句。",
+    "noise": "pink_5dB",
+    "end_sample": 52320,
+    "pause_end": 32640,
+    "file": "audio/p11_1200_pink_5dB.wav",
+    "sha256": "5370c202a1cb9aff22cbeecc5872faf3e338510c1bb4e3f87555110931715736"
+  },
+  {
+    "id": "e00",
+    "group": "short_end",
+    "text": "好的。",
+    "noise": "clean",
+    "end_sample": 13760,
+    "pause_end": null,
+    "file": "audio/e00_clean.wav",
+    "sha256": "e11d67fd6eebb8743212974934da0f17d69c64881ebaf525adbdcad5c7393d64"
+  },
+  {
+    "id": "e00",
+    "group": "short_end",
+    "text": "好的。",
+    "noise": "pink_5dB",
+    "end_sample": 13760,
+    "pause_end": null,
+    "file": "audio/e00_pink_5dB.wav",
+    "sha256": "f3a81ed3201f9e995cb9a13b9c0914c51cb87b4cbf68903c3462cc15f1a645f3"
+  },
+  {
+    "id": "e01",
+    "group": "short_end",
+    "text": "不用了。",
+    "noise": "clean",
+    "end_sample": 17280,
+    "pause_end": null,
+    "file": "audio/e01_clean.wav",
+    "sha256": "10fcd3ebfb38003eaf7e4c3ecd406f6e62818e20c5a5147776ddbcc701ea2728"
+  },
+  {
+    "id": "e01",
+    "group": "short_end",
+    "text": "不用了。",
+    "noise": "pink_5dB",
+    "end_sample": 17280,
+    "pause_end": null,
+    "file": "audio/e01_pink_5dB.wav",
+    "sha256": "8b1fdd248a70467d4a0d9a2a21477d3b607cfdfbc85e7208648ef579620efc90"
+  },
+  {
+    "id": "e02",
+    "group": "short_end",
+    "text": "可以。",
+    "noise": "clean",
+    "end_sample": 13120,
+    "pause_end": null,
+    "file": "audio/e02_clean.wav",
+    "sha256": "31854c7f09e88ddbd81f84beb042fbaa44c0e741b6b8ce8d80eeef9815ac2d0d"
+  },
+  {
+    "id": "e02",
+    "group": "short_end",
+    "text": "可以。",
+    "noise": "pink_5dB",
+    "end_sample": 13120,
+    "pause_end": null,
+    "file": "audio/e02_pink_5dB.wav",
+    "sha256": "1267f58711c26de43ab605823bdddaba4e5720946eb9ceacb3ff1eac4b8ec69f"
+  },
+  {
+    "id": "e03",
+    "group": "short_end",
+    "text": "是的。",
+    "noise": "clean",
+    "end_sample": 15040,
+    "pause_end": null,
+    "file": "audio/e03_clean.wav",
+    "sha256": "6cfa45a50e690b0aaedfce4d8bd8d2b631c84db94a0b1b5d5c7656b288fd748f"
+  },
+  {
+    "id": "e03",
+    "group": "short_end",
+    "text": "是的。",
+    "noise": "pink_5dB",
+    "end_sample": 15040,
+    "pause_end": null,
+    "file": "audio/e03_pink_5dB.wav",
+    "sha256": "59a0b3702e694b5b0bf9b4f21b5bc3e0b35c3f871898e70435076018f294622c"
+  },
+  {
+    "id": "e04",
+    "group": "short_end",
+    "text": "再见。",
+    "noise": "clean",
+    "end_sample": 15200,
+    "pause_end": null,
+    "file": "audio/e04_clean.wav",
+    "sha256": "36d9bebedc5fe0663404b120c3f8897c39a789c50d2b8451cdf8bc2b51f692d1"
+  },
+  {
+    "id": "e04",
+    "group": "short_end",
+    "text": "再见。",
+    "noise": "pink_5dB",
+    "end_sample": 15200,
+    "pause_end": null,
+    "file": "audio/e04_pink_5dB.wav",
+    "sha256": "43b554c69f04dee8ee4af926b73578a3691e28d482c7d7fe0d17a9c3843ea051"
+  },
+  {
+    "id": "e05",
+    "group": "short_end",
+    "text": "谢谢。",
+    "noise": "clean",
+    "end_sample": 15200,
+    "pause_end": null,
+    "file": "audio/e05_clean.wav",
+    "sha256": "0e435f1fa37abc3f55a5a3a38587e3f5265818064c3cc73684626c8180598884"
+  },
+  {
+    "id": "e05",
+    "group": "short_end",
+    "text": "谢谢。",
+    "noise": "pink_5dB",
+    "end_sample": 15200,
+    "pause_end": null,
+    "file": "audio/e05_pink_5dB.wav",
+    "sha256": "ff26018a0c02da701be60fe4e63730c8a877a2c038cb248030b7b0b8ece9123c"
+  },
+  {
+    "id": "e06",
+    "group": "long_end",
+    "text": "我想订一张明天去上海的高铁票。",
+    "noise": "clean",
+    "end_sample": 51680,
+    "pause_end": null,
+    "file": "audio/e06_clean.wav",
+    "sha256": "bce83d762b21c4a19c49b3143766a43023b2f55524c9d91f5de57964131086f7"
+  },
+  {
+    "id": "e06",
+    "group": "long_end",
+    "text": "我想订一张明天去上海的高铁票。",
+    "noise": "pink_5dB",
+    "end_sample": 51680,
+    "pause_end": null,
+    "file": "audio/e06_pink_5dB.wav",
+    "sha256": "fdf9903516d871da6648705206f4585af85bf0cbd9567c1ca61eab634951cb47"
+  },
+  {
+    "id": "e07",
+    "group": "long_end",
+    "text": "麻烦帮我查一下明天下午的天气。",
+    "noise": "clean",
+    "end_sample": 58880,
+    "pause_end": null,
+    "file": "audio/e07_clean.wav",
+    "sha256": "8c5dd72e069b6687c6277c55c2800025138b24fe3aa3f601f03dcdc6763c3c4c"
+  },
+  {
+    "id": "e07",
+    "group": "long_end",
+    "text": "麻烦帮我查一下明天下午的天气。",
+    "noise": "pink_5dB",
+    "end_sample": 58880,
+    "pause_end": null,
+    "file": "audio/e07_pink_5dB.wav",
+    "sha256": "294ffb5c4001bd1abd77d85d21f3b5ef24ed0f1a232ea4918b777119883aef79"
+  },
+  {
+    "id": "e08",
+    "group": "long_end",
+    "text": "如果明天还下雨那我们就改到周六。",
+    "noise": "clean",
+    "end_sample": 52960,
+    "pause_end": null,
+    "file": "audio/e08_clean.wav",
+    "sha256": "71d025a3b4827677e50d4b7974660da8352f60b18d0b825ca4f3ea3c1b064aa3"
+  },
+  {
+    "id": "e08",
+    "group": "long_end",
+    "text": "如果明天还下雨那我们就改到周六。",
+    "noise": "pink_5dB",
+    "end_sample": 52960,
+    "pause_end": null,
+    "file": "audio/e08_pink_5dB.wav",
+    "sha256": "87055da5786cc47332dfdfc40a02bcfe7229fe9708bb5e723916356ae3951af7"
+  },
+  {
+    "id": "e09",
+    "group": "long_end",
+    "text": "我刚才的意思是不用取消原来的预约。",
+    "noise": "clean",
+    "end_sample": 58240,
+    "pause_end": null,
+    "file": "audio/e09_clean.wav",
+    "sha256": "4173470ef6edbdabad9f8a379ffa1c172c9f8e54053cdf2781e82d20e5069db2"
+  },
+  {
+    "id": "e09",
+    "group": "long_end",
+    "text": "我刚才的意思是不用取消原来的预约。",
+    "noise": "pink_5dB",
+    "end_sample": 58240,
+    "pause_end": null,
+    "file": "audio/e09_pink_5dB.wav",
+    "sha256": "d2751396ce350d29e70becba5a21b952f266a367726c6eef8fc5a57185eff671"
+  },
+  {
+    "id": "e10",
+    "group": "long_end",
+    "text": "把那份报告发给负责项目的小王。",
+    "noise": "clean",
+    "end_sample": 56480,
+    "pause_end": null,
+    "file": "audio/e10_clean.wav",
+    "sha256": "00c6d9a1412b37665952a756a87371cfca0e2b1bceba05e7a61bfbf31f13a445"
+  },
+  {
+    "id": "e10",
+    "group": "long_end",
+    "text": "把那份报告发给负责项目的小王。",
+    "noise": "pink_5dB",
+    "end_sample": 56480,
+    "pause_end": null,
+    "file": "audio/e10_pink_5dB.wav",
+    "sha256": "2eaf45c4126435985ed2e335ab5b11b59a980aa65abaf584f2edbca1d18b26c2"
+  },
+  {
+    "id": "e11",
+    "group": "long_end",
+    "text": "请把闹钟设成明天早上七点半。",
+    "noise": "clean",
+    "end_sample": 53600,
+    "pause_end": null,
+    "file": "audio/e11_clean.wav",
+    "sha256": "71b25c4d432c5163107c9109b519415d1b35005fdc6128d63c71dc1e3f057b14"
+  },
+  {
+    "id": "e11",
+    "group": "long_end",
+    "text": "请把闹钟设成明天早上七点半。",
+    "noise": "pink_5dB",
+    "end_sample": 53600,
+    "pause_end": null,
+    "file": "audio/e11_pink_5dB.wav",
+    "sha256": "628c915f42dee3c278238e74dad3cb21a006375d6f167ad05d907d2d1663f01e"
+  },
+  {
+    "id": "e12",
+    "group": "long_end",
+    "text": "我的订单号是三二八九零一。",
+    "noise": "clean",
+    "end_sample": 45760,
+    "pause_end": null,
+    "file": "audio/e12_clean.wav",
+    "sha256": "13040e58f968f21860282f543ea477fdb8e742c04a252be76b61a8f918f92271"
+  },
+  {
+    "id": "e12",
+    "group": "long_end",
+    "text": "我的订单号是三二八九零一。",
+    "noise": "pink_5dB",
+    "end_sample": 45760,
+    "pause_end": null,
+    "file": "audio/e12_pink_5dB.wav",
+    "sha256": "41c6cbf98a642b34fdd35f14c22b1524030037b531c28ce055742ddc39c5ada6"
+  },
+  {
+    "id": "e13",
+    "group": "long_end",
+    "text": "我想确认的问题是现在还能不能退票。",
+    "noise": "clean",
+    "end_sample": 57120,
+    "pause_end": null,
+    "file": "audio/e13_clean.wav",
+    "sha256": "58d0b96159ca3143039b23939d3db394670ab7e43a38c38c4a1883adefd9b937"
+  },
+  {
+    "id": "e13",
+    "group": "long_end",
+    "text": "我想确认的问题是现在还能不能退票。",
+    "noise": "pink_5dB",
+    "end_sample": 57120,
+    "pause_end": null,
+    "file": "audio/e13_pink_5dB.wav",
+    "sha256": "22dcfa9d23c125ca340b5e331ac769552e0adba45b45819c7daf70d5df768159"
+  },
+  {
+    "id": "e14",
+    "group": "long_end",
+    "text": "明天下午三点我想改到四点半。",
+    "noise": "clean",
+    "end_sample": 58880,
+    "pause_end": null,
+    "file": "audio/e14_clean.wav",
+    "sha256": "4c49962146409cee199b1d9450491bf8b825c36f13b9a4ed20130c767138d8f3"
+  },
+  {
+    "id": "e14",
+    "group": "long_end",
+    "text": "明天下午三点我想改到四点半。",
+    "noise": "pink_5dB",
+    "end_sample": 58880,
+    "pause_end": null,
+    "file": "audio/e14_pink_5dB.wav",
+    "sha256": "9c632415ee9bb7388b6afb324bab203372ccd3899dfcda2adb4eb886629edc97"
+  }
+]
