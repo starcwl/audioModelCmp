@@ -12,7 +12,14 @@ if ! test -x .venv/bin/python || ! .venv/bin/python -m pip --version >/dev/null 
     "$AUDIOCMP_BOOTSTRAP_PYTHON" -m venv .venv
 fi
 py=.venv/bin/python
-"$py" -m pip install -r requirements.txt
+if "$py" -m pip install --only-binary=onnxruntime -r requirements.txt; then
+    "$py" -c 'from importlib.metadata import version; print("ONNX Runtime:", version("onnxruntime"))'
+else
+    pip_rc=$?
+    "$py" -c 'import platform, sys; libc = platform.libc_ver()[1] or "unknown"; print(f"Dependency setup failed: Python {sys.version.split()[0]}, {platform.system()} {platform.machine()}, libc {libc}", file=sys.stderr)' || true
+    echo "Check the error above for the missing package, your pip index and supported wheel tags." >&2
+    exit "$pip_rc"
+fi
 download() {
     local url=$1 dest=$2
     test -s "$dest" && return
@@ -45,7 +52,7 @@ if [ "$mode" = --full ]; then
     else
         "$py" -m pip install 'torch==2.15.0' 'torchaudio==2.11.1'
     fi
-    "$py" -m pip install 'transformers==4.57.6' peft accelerate tiktoken more-itertools loguru psutil ruamel.yaml jsonlines rich colorama pandas tabulate matplotlib pillow gdown conformer tensorboardX einops librosa
+    "$py" -m pip install -c requirements.txt 'transformers==4.57.6' peft accelerate tiktoken more-itertools loguru psutil ruamel.yaml jsonlines rich colorama pandas tabulate matplotlib pillow gdown conformer tensorboardX einops librosa
     "$py" -m pip install --no-deps 'gxl_ai_utils==1.6.1' 'openai-whisper==20250625'
     mkdir -p models/qwen
     base=https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct/resolve/7ae557604adf67be50417f59c2c2f167def9a775
