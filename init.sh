@@ -3,11 +3,14 @@ set -euo pipefail
 cd "$(dirname "$0")"
 mode=${1:---full}
 case "$mode" in --full|--lite) ;; *) echo "usage: bash init.sh [--lite]" >&2; exit 2;; esac
-for bin in python3 ffmpeg curl tar; do command -v "$bin" >/dev/null || { echo "missing executable: $bin" >&2; exit 2; }; done
+source ./system_deps.sh
+audio_system_deps
 export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
 export PIP_DISABLE_PIP_VERSION_CHECK=1
 mkdir -p models/fsmn .cache
-test -x .venv/bin/python || python3 -m venv .venv
+if ! test -x .venv/bin/python || ! .venv/bin/python -m pip --version >/dev/null 2>&1; then
+    "$AUDIOCMP_BOOTSTRAP_PYTHON" -m venv .venv
+fi
 py=.venv/bin/python
 "$py" -m pip install -r requirements.txt
 download() {

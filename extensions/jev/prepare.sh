@@ -5,6 +5,7 @@ here=$(cd "$(dirname "$0")" && pwd)
 model="$repo/models/jev-tiny"
 cache="$repo/.cache"
 venv="$cache/jev-venv"
+bootstrap_python=${AUDIOCMP_BOOTSTRAP_PYTHON:-${AUDIOCMP_PYTHON:-python3}}
 src=6eb215ad5501176fd09f134930cae2c1ba7bf938
 rev=63057b786f90c0faf5a98ffaa285e05c9bb76a5d
 mkdir -p "$model" "$cache"
@@ -13,7 +14,7 @@ if [ "$(uname -s)" != Linux ] || [ "$(uname -m)" != x86_64 ]; then
     exit 2
 fi
 hash_of() {
-    python3 -c 'import hashlib,sys; f=open(sys.argv[1],"rb"); print(hashlib.file_digest(f,"sha256").hexdigest())' "$1"
+    "$bootstrap_python" -c 'import hashlib,sys; f=open(sys.argv[1],"rb"); print(hashlib.file_digest(f,"sha256").hexdigest())' "$1"
 }
 fetch() {
     local url=$1 dest=$2 expected=$3
@@ -45,7 +46,7 @@ if [ ! -x "$venv/bin/python" ] || [ ! -f "$venv/jev-revision" ] ||
     pkg=$(mktemp -d "$cache/jev-src.XXXXXXXX")
     trap 'rm -rf "$pkg"' EXIT
     tar -xzf "$archive" -C "$pkg" --strip-components=1
-    test -x "$venv/bin/python" || python3 -m venv "$venv"
+    test -x "$venv/bin/python" || "$bootstrap_python" -m venv "$venv"
     "$venv/bin/python" -m pip --no-cache-dir install torch==2.10.0+cpu torchaudio==2.10.0+cpu \
         --extra-index-url https://download.pytorch.org/whl/cpu
     "$venv/bin/python" -m pip --no-cache-dir install "${pkg}[hf]"

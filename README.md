@@ -4,7 +4,7 @@
 
 ## 两条命令
 
-准备 Python 3.12、Bash、curl、tar、FFmpeg 和网络。完整配置在 Linux x86_64 CPU 上验证，Easy Turn 的公开权重约 3.45 GB，还需要下载文本完句、目标说话人和 Jev-Tiny 资源，建议预留至少 15 GB 磁盘和 10 GB RAM。Mac（特别是 Intel）要先确认 PyTorch 和 ONNX Runtime 对应 wheel；没有在本项目中验证。
+准备 Bash 和网络，推荐 Python 3.12。Debian/Ubuntu 上，`init.sh` 默认用 apt 仅安装缺失的系统依赖（如 FFmpeg、curl、bzip2、系统 Python 的 venv），root 直接安装，其他用户需要 sudo。依赖齐全时不调用 apt。完整配置在 Linux x86_64 CPU 上验证，Easy Turn 的公开权重约 3.45 GB，还需要下载文本完句、目标说话人和 Jev-Tiny 资源，建议预留至少 15 GB 磁盘和 10 GB RAM。Mac（特别是 Intel）要先确认 PyTorch 和 ONNX Runtime 对应 wheel；没有在本项目中验证。
 
 ```bash
 bash init.sh
@@ -24,6 +24,8 @@ bash test.sh --only speaker --only ke_semanticvad
 ```
 
 其余阶段名：`silero_smart`、`fsmn`、`smart_public`、`easy_prefix`、`jev_tiny`、`rightnow_duplex`。
+
+如需禁止修改系统环境，运行 `AUDIOCMP_NO_SYSTEM_INSTALL=1 bash init.sh`，缺失项会列出。其他系统请预装 Python 3.11+（需 venv/ensurepip）、FFmpeg、curl、tar、bzip2 和 SHA-256 工具；指定解释器可用 `AUDIOCMP_PYTHON=python3.12 bash init.sh`。旧发行版的系统 Python 若低于 3.11，apt 装 venv 不会使它升级，请先准备合适的解释器。RightNow 的 CUDA/Docker、模型和服务仍需另行准备，不会自动安装。
 
 ## 怎么读产物
 
