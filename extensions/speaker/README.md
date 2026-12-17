@@ -10,9 +10,9 @@
 
 | 模型 | 任务 | 日志及指标 |
 | --- | --- | --- |
-| [VoxLock](https://github.com/arbazsiddiqui/voxlock) | 目标说话人提取（输出声音），显式注册、int8 | 流式输入 20 ms；逐 160 ms 写入输入、目标、干扰及输出的 RMS。汇总其它人衰减、目标音量变化与形变、重叠 SI-SDR 改善和实际 CPU 计算时间。 |
+| [VoxLock](https://github.com/arbazsiddiqui/voxlock) | 目标说话人提取（输出声音），显式注册、int8 | 流式输入 20 ms；每种条件保存 16 kHz 单声道 PCM WAV 输入混音与提取输出到 `voxlock_audio/`，逐 160 ms 写入输入、目标、干扰及输出的 RMS。汇总其它人衰减、目标音量变化与形变、重叠 SI-SDR 改善和实际 CPU 计算时间。 |
 | [nomo-pvad](https://github.com/tuya/nomo-pvad) | 给 160 ms 音频块打目标说话人存在分数 | 写入模型概率、已知目标/干扰能量代理标签和 CPU 计算时间。阈值 0.5/0.7/0.8 下分别汇总目标召回、误报率及原始计数，不把框内能量阈值当人工标注。 |
 
-两者任务不同，不比较跨指标的“总准确率”；也不把抑制其他人等同于语义判停。日志在运行目录的 speaker 子目录：`report.md`、`summary.json`、`voxlock_frames.csv`、`nomo_pvad_frames.csv`。任一模型失败，另一条仍独立执行并留存结果，runner 非零退出。
+两者任务不同，不比较跨指标的“总准确率”；也不把抑制其他人等同于语义判停。日志在运行目录的 speaker 子目录：`report.md`、`summary.json`、`voxlock_frames.csv`、`nomo_pvad_frames.csv`、`voxlock_audio/*_input.wav`、`voxlock_audio/*_output.wav`。输出 WAV 拼接流式 `push` 和末尾 `flush`，按输入时间轴对齐。汇总表中的首次输出时间和缓存滞后按输入/已返回样本数计算；每块 CPU 计算时间不含音频采集、播放或注册。任一模型失败，另一条仍独立执行并留存结果，runner 非零退出。
 
 代码、权重、公开示例版本固定在 `prepare.sh`，所下载的文件有 SHA-256 校验。模型和原始示例留在 `models/speaker/`；测试只读取本地模型。

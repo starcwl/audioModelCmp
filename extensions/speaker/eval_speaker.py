@@ -78,7 +78,7 @@ def base_row(case, i, t, o):
                 target_rms=round(np.sqrt(pt), 7), other_rms=round(np.sqrt(po), 7))
 
 
-def voxlock(root, en, timeline):
+def voxlock(root, en, timeline, out):
     from voxlock import VoxLock
     from importlib.metadata import version
 
@@ -88,28 +88,41 @@ def voxlock(root, en, timeline):
             raise FileNotFoundError(modeldir / p)
     model = VoxLock(model_dir=modeldir, precision="int8", threads=1)
     rows, aggregate = [], []
+    audio_dir = out / "voxlock_audio"
+    audio_dir.mkdir(exist_ok=True)
     for condition, (target, other) in timeline.items():
         x = target + other
         stream = model.stream(en)
-        parts, elapsed = [], []
+        parts, elapsed, lags = [], [], []
+        first_output_ms = None
+        produced = 0
         for n in range(0, len(x), VOX_CHUNK):
             start = time.perf_counter()
             y = stream.push(x[n:n+VOX_CHUNK])
             dt = time.perf_counter() - start
             parts.append(y)
             elapsed.append(dt)
+            produced += len(y)
+            if len(y) and first_output_ms is None:
+                first_output_ms = (n + VOX_CHUNK) * 1000 / SR
+            lags.append((n + VOX_CHUNK - produced) * 1000 / SR)
         start = time.perf_counter()
         parts.append(stream.flush())
         flush_time = time.perf_counter() - start
         y = np.concatenate(parts)
         if len(y) != len(x) or not np.all(np.isfinite(y)):
             raise ValueError(f"VoxLock misaligned/nonfinite output in {condition}: {len(y)} vs {len(x)}")
+        sf.write(audio_dir / f"{condition}_input.wav", x, SR, subtype="PCM_16")
+        sf.write(audio_dir / f"{condition}_output.wav", y, SR, subtype="PCM_16")
         for i in range(N):
             s = slice(i * FRAME, (i + 1) * FRAME)
             row = base_row(condition, i, target[s], other[s])
             row.update(input_rms=round(np.sqrt(power(x[s])), 7), output_rms=round(np.sqrt(power(y[s])), 7))
             rows.append(row)
-        agg = dict(case=condition, rtf=round((sum(elapsed) + flush_time) / (len(x) / SR), 4),
+        agg = dict(case=condition, first_output_ms=first_output_ms,
+                   buffered_lag_p50_ms=round(statistics.median(lags), 1),
+                   buffered_lag_max_ms=round(max(lags), 1),
+                   rtf=round((sum(elapsed) + flush_time) / (len(x) / SR), 4),
                    compute_push_p50_ms=round(1e3 * statistics.median(elapsed), 3),
                    compute_push_p95_ms=round(1e3 * float(np.quantile(elapsed, .95)), 3),
                    output_level_dbfs=round(db_ratio(power(y), 1), 2))
@@ -197,7 +210,8 @@ def main():
               "The overlap variants reuse the same pair at different gains. They are not independent samples. These results diagnose failure modes, not population performance. Nomo scoring uses the known target waveform's 160 ms energy as a proxy for frame truth, not human frame labels. No semantic end-of-turn or auto-enrollment conclusions.", ""]
     for key, fn in (("voxlock", voxlock), ("nomo_pvad", nomo)):
         try:
-            rows, summary, version = fn(assets, en, timeline)
+            rows, summary, version = (fn(assets, en, timeline, args.out) if key == "voxlock"
+                                      else fn(assets, en, timeline))
             csv_dump(args.out / f"{key}_frames.csv", rows)
             if key == "voxlock":
                 shown = [dict(x) for x in summary]
@@ -205,7 +219,16 @@ def main():
                 shown = [dict(x) for x in summary if x["threshold"] == .7]
             columns = list(dict.fromkeys(k for row in shown for k in row))
             result["models"][key] = dict(status="ok", version=version, metrics=summary)
-            report += [f"## {version}", "", f"[逐块日志 / raw frame CSV]({key}_frames.csv)", "",
+            report += [f"## {version}", "", f"[逐块日志 / raw frame CSV]({key}_frames.csv)", ""]
+            if key == "voxlock":
+                report += ["16 kHz mono PCM WAV (four seconds each); input is the mixture, output is isolated audio.", "",
+                           *[f"- {case}: [input](voxlock_audio/{case}_input.wav) / "
+                             f"[output](voxlock_audio/{case}_output.wav)" for case in CASES], "",
+                           "The output WAV concatenates push() and flush() and aligns to the input timeline. "
+                           "Live push() holds about 24 ms of samples; the final flush() releases the tail. "
+                           "First output is the first 20 ms call boundary with any samples returned. "
+                           "Buffered lag is input samples minus returned samples after each push, not CPU time or end-to-end latency.", ""]
+            report += [
                        "| " + " | ".join(columns) + " |",
                        "| " + " | ".join("---" for _ in columns) + " |"]
             report += ["| " + " | ".join(str(row.get(k)) if row.get(k) is not None else "-" for k in columns) + " |"
