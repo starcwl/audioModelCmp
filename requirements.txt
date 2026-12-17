@@ -1,8 +1,9 @@
+# Keep NumPy pinned to the intersection required by FunASR and SciPy.
 numpy==1.26.4
-scipy==1.17.1
-# 1.26.0 also has Linux glibc 2.27 wheels; keep both tested runtimes eligible.
+scipy>=1.17.1,<1.18
+# Keep known working wheels eligible on hosts/mirrors with a smaller catalog.
 onnxruntime>=1.26.0,<1.33
-sherpa-onnx==2.0.4
-funasr-onnx==0.4.12
-requests==2.34.2
-aiohttp==3.14.5
+sherpa-onnx>=2.0.3,<2.1
+funasr-onnx>=0.4.11,<0.5
+requests>=2.34.2,<3
+aiohttp>=3.14.5,<3.15

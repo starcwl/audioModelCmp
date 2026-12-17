@@ -5,7 +5,7 @@ cd "$repo"
 py=.venv/bin/python
 assets="$repo/models/speaker"
 mkdir -p "$assets"/{vox,eres,fixtures} "$repo/.cache"
-"$py" -m pip install -c "$repo/requirements.txt" 'voxlock==1.3.1' 'modelscope==1.34.0' 'addict==2.4.0'
+"$py" -m pip install -c "$repo/requirements.txt" 'voxlock>=1.3.0,<1.4' 'modelscope==1.34.0' 'addict==2.4.0'
 hash_of() {
     "$py" -c 'import hashlib,sys; f=open(sys.argv[1],"rb"); print(hashlib.file_digest(f,"sha256").hexdigest())' "$1"
 }

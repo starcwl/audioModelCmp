@@ -12,7 +12,7 @@ bash test.sh
 ```
 
 - `init.sh` 创建仓库内的 `.venv`，下载、校验并缓存 CPU 实现的权重与运行资源，生成 102 段中文合成 WAV，下载 96 段带标签的公开普通话样本。首次下载可能需要几分钟。缓存权重校验失败时，删除报错的单个模型文件再运行初始化，不要跳过校验。
-- ONNX Runtime 支持 `>=1.26.0,<1.33`，由 pip 在当前平台和索引可用的 wheel 中选择；不再要求必须能拿到 1.32.0。初始化会打印实际安装版本，每次测试也记录在 `run.json`。如果仍报没有可用包，先看 pip 指的是哪个包，再检查 Python、CPU 架构、glibc 和索引，不建议盲目升级 Python。
+- ONNX Runtime（`>=1.26.0,<1.33`）、sherpa-onnx（`>=2.0.3,<2.1`）和 FunASR ONNX（`>=0.4.11,<0.5`）允许用兼容版本，不要求镜像同步到同一个精确补丁。初始化会打印实际版本，每次测试保存在 `run.json`。权重和数据修订不变。若仍无可用 wheel，检查当前 Python、CPU 架构、glibc 和 pip 索引；怀疑镜像未同步且允许直连 PyPI 时，可试 `PIP_INDEX_URL=https://pypi.org/simple bash init.sh`（PyTorch CPU 下载仍使用脚本原有的官方索引）。
 - `test.sh` 不下载模型或样本，每次都运行真实推理，将结果写到新的 `runs/<UTC 时间戳>/`。阶段失败写进报告，整体退出非零，不把失败、缺数据或跳过算作模型输出。
 - 低资源配置用 `bash init.sh --lite`，仍用 `bash test.sh` 运行；它会明确标记 Easy Turn、VoxLock/nomo-pvad、KE-SemanticVAD、Jev-Tiny、RightNow Duplex 为跳过。已经初始化完整配置但想只跑轻量部分，可以 `bash test.sh --lite`。
 

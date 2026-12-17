@@ -157,7 +157,7 @@ def main():
     if Path("/proc/cpuinfo").exists():
         cpu=next((l.split(":",1)[1].strip() for l in Path("/proc/cpuinfo").read_text().splitlines() if l.startswith("model name")),cpu)
     pkgs={}
-    for name in ["onnxruntime","numpy","scipy","funasr-onnx","torch","transformers","voxlock","modelscope","torchaudio","soundfile","aiohttp"]:
+    for name in ["onnxruntime","numpy","scipy","sherpa-onnx","sherpa-onnx-core","funasr-onnx","torch","transformers","voxlock","modelscope","torchaudio","soundfile","aiohttp"]:
         try:pkgs[name]=importlib.metadata.version(name)
         except importlib.metadata.PackageNotFoundError:pass
     assets=["models/silero.onnx","models/smart.onnx","models/fsmn/model.onnx","models/fsmn/config.yaml","models/fsmn/am.mvn","manifest.json","public_manifest.json"]

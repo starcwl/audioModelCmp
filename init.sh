@@ -12,8 +12,8 @@ if ! test -x .venv/bin/python || ! .venv/bin/python -m pip --version >/dev/null 
     "$AUDIOCMP_BOOTSTRAP_PYTHON" -m venv .venv
 fi
 py=.venv/bin/python
-if "$py" -m pip install --only-binary=onnxruntime -r requirements.txt; then
-    "$py" -c 'from importlib.metadata import version; print("ONNX Runtime:", version("onnxruntime"))'
+if "$py" -m pip install --only-binary=onnxruntime,sherpa-onnx,sherpa-onnx-core -r requirements.txt; then
+    "$py" -c 'from importlib.metadata import version; print("ONNX Runtime:", version("onnxruntime")); print("sherpa-onnx:", version("sherpa-onnx")); print("FunASR ONNX:", version("funasr-onnx"))'
 else
     pip_rc=$?
     "$py" -c 'import platform, sys; libc = platform.libc_ver()[1] or "unknown"; print(f"Dependency setup failed: Python {sys.version.split()[0]}, {platform.system()} {platform.machine()}, libc {libc}", file=sys.stderr)' || true
