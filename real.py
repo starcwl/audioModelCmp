@@ -4,8 +4,15 @@ from pathlib import Path
 import requests
 from bench import *
 DATA='https://huggingface.co/datasets/ASLP-lab/Easy-Turn-Testset/resolve/'
-API='https://huggingface.co/api/datasets/ASLP-lab/Easy-Turn-Testset'
 p=Path('public')
+def pinned_hashes():
+    return {name: sha for sha, name in (
+        line.split() for line in Path(__file__).with_name("PUBLIC_SHA256.txt").read_text().splitlines()
+    )}
+def verify_pinned(manifest, expected):
+    if {m["file"]: m["sha256"] for m in manifest} != expected:
+        raise ValueError("Public audio does not match the pinned benchmark corpus")
+
 rev='5812651dbab429b9a4fab293de7127bfb9a56650'
 def select():
     rng=random.Random(21752)
@@ -23,8 +30,10 @@ def materialize(m):
         try:
             r=requests.get(m['url'],timeout=25);r.raise_for_status()
             if not r.content.startswith(b'RIFF'):raise ValueError('Expected RIFF audio')
+            digest=hashlib.sha256(r.content).hexdigest()
+            if digest != m['sha256']:
+                raise ValueError(f"Public sample checksum mismatch: {m['id']}")
             Path(m['file']).write_bytes(r.content)
-            m['sha256']=hashlib.sha256(r.content).hexdigest()
             break
         except Exception as e:
             if i==2:m['error']=str(e)
@@ -36,14 +45,20 @@ def decode(m):
 def prepare():
     p.mkdir(exist_ok=True)
     from input_manifest import verify
+    expected=pinned_hashes()
     try:
-        verify("public_manifest.json",96)
+        verify_pinned(verify("public_manifest.json",96),expected)
         print("Reusing 96 verified public clips")
         return
     except (FileNotFoundError, ValueError, AssertionError, KeyError):
         pass
+    selected = select()
+    if {m["file"] for m in selected} != set(expected):
+        raise ValueError("Public sample selection changed")
+    for m in selected:
+        m["sha256"] = expected[m["file"]]
     with ThreadPoolExecutor(10) as pool:
-        meta=list(pool.map(materialize,select()))
+        meta=list(pool.map(materialize,selected))
     failures=[x for x in meta if "error" in x]
     if failures: raise RuntimeError(f"Download incomplete: {failures[:3]}")
     temp=Path("public_manifest.tmp")
@@ -54,6 +69,7 @@ def prepare():
 def evaluate():
     from input_manifest import verify
     meta=verify("public_manifest.json",96)
+    verify_pinned(meta,pinned_hashes())
     sm=ort_session("models/smart.onnx")
     out=[]
     for m in meta:

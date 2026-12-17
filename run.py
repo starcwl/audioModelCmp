@@ -33,7 +33,7 @@ def digest(path):
 def now():return datetime.now(timezone.utc).isoformat()
 def report(dir,m):
     status=m["stages"]
-    lines=["# 中文语音判停：实测报告","",f"UTC：{m['start_utc']} · 配置：{m['profile']} · 设备：{m['platform']} · CPU：{m['cpu']}","",
+    lines=["# 中文语音判停：实测报告","",f"UTC：{m['start_utc']} · 配置：{m['profile']} / {m['environment']} · 设备：{m['platform']} · CPU：{m['cpu']}","",
       "只统计本次推理实际产出的结果。漏判和失败不算正确；跳过不是零分。","",
       *table(["阶段","状态","推理阶段总耗时（秒，含加载）","独立日志"],[
        [k,v["status"],v.get("seconds","–"),f"[日志]({k}.log)" if (dir/f"{k}.log").exists() else v.get("reason","–")] for k,v in status.items()]),"",
@@ -148,7 +148,8 @@ def main():
                 or ("rightnow_duplex" in selected and os.environ.get("RIGHTNOW_WS_URL"))):
             verify("manifest.json",102)
         if any(name in selected for name in ("smart_public","easy_prefix","jev_tiny")):
-            verify("public_manifest.json",96)
+            from real import pinned_hashes, verify_pinned
+            verify_pinned(verify("public_manifest.json",96),pinned_hashes())
     except Exception as ex:
         (out/"preflight.log").write_text(str(ex)+"\n")
         (out/"report.md").write_text("# 本次未执行推理\n\n输入缺失或校验失败。请重跑 init.sh。见 [预检日志](preflight.log)。\n")
@@ -160,7 +161,7 @@ def main():
     for name in ["onnxruntime","numpy","scipy","sherpa-onnx","sherpa-onnx-core","funasr-onnx","torch","transformers","voxlock","modelscope","torchaudio","soundfile","aiohttp"]:
         try:pkgs[name]=importlib.metadata.version(name)
         except importlib.metadata.PackageNotFoundError:pass
-    assets=["models/silero.onnx","models/smart.onnx","models/fsmn/model.onnx","models/fsmn/config.yaml","models/fsmn/am.mvn","manifest.json","public_manifest.json"]
+    assets=["uv.lock","lock/jev/uv.lock","MODEL_SHA256.txt","TTS_SHA256.txt","PUBLIC_SHA256.txt","EASY_TOKENIZER_SHA256.txt","models/silero.onnx","models/smart.onnx","models/fsmn/model.onnx","models/fsmn/config.yaml","models/fsmn/am.mvn","manifest.json","public_manifest.json"]
     if profile=="--full" and "easy_prefix" in selected: assets.append("models/easy.pt")
     if "speaker" in selected: assets.append("extensions/speaker/prepare.sh")
     if "ke_semanticvad" in selected: assets.append("extensions/ke/SHA256SUMS")
@@ -169,9 +170,12 @@ def main():
         if stage in EXTRA: assets.append(EXTRA[stage][0])
     asset_hash={n:digest(ROOT/n) for n in assets if (ROOT/n).is_file()}
     m={"start_utc":now(),"platform":platform.platform(),"cpu":cpu,"python":platform.python_version(),"profile":profile,
+       "environment":(ROOT/".cache/environment").read_text().strip(),
+       "container_image":os.environ.get("AUDIOCMP_CONTAINER_IMAGE"),
+       "ffmpeg":subprocess.check_output(["ffmpeg","-version"], text=True).splitlines()[0],
        "package_versions":pkgs,"asset_sha256":asset_hash,"stages":{}}
     for f in ("models","audio","public"):
-        (out/f).symlink_to(ROOT/f,target_is_directory=True)
+        (out/f).symlink_to(os.path.relpath(ROOT/f, out),target_is_directory=True)
     for f in ("manifest.json","public_manifest.json"):
         if (ROOT/f).is_file(): (out/f).write_bytes((ROOT/f).read_bytes())
     failures=0

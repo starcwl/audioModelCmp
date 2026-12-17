@@ -18,11 +18,12 @@ class BootstrapTest(unittest.TestCase):
     def run_init(self, *, missing=True, skip=False, apt_fail=False, needs_venv=False):
         with TemporaryDirectory() as temp:
             root = Path(temp)
-            for script in ("init.sh", "system_deps.sh"):
+            for script in ("init.sh", "system_deps.sh", "locked_env.sh"):
                 shutil.copy(ROOT / script, root / script)
+            (root / "uv.lock").write_text("test fixture\n")
             bindir = root / "bin"
             bindir.mkdir()
-            for name in ("dirname", "uname", "mkdir", "curl", "tar", "bzip2", "sha256sum", "chmod"):
+            for name in ("dirname", "uname", "mkdir", "curl", "tar", "bzip2", "sha256sum", "chmod", "rm", "cut"):
                 (bindir / name).symlink_to(shutil.which(name))
             if not missing:
                 (bindir / "ffmpeg").symlink_to("/bin/true")
@@ -37,6 +38,15 @@ class BootstrapTest(unittest.TestCase):
                         exit 42 ;;
                 esac
                 exit 1
+            """)
+            self.write(bindir / "uv", """
+                if [ "$1" = --version ]; then printf 'uv 0.13.15\n'; exit 0; fi
+                case " $* " in
+                    *" sync "*" --locked "*) ;;
+                    *) exit 43 ;;
+                esac
+                printf 'reached Python dependency install\n'
+                exit 42
             """)
             self.write(bindir / "sudo", 'exec "$@"')
             self.write(bindir / "apt-get", """
@@ -73,18 +83,21 @@ class BootstrapTest(unittest.TestCase):
     def test_missing_ffmpeg_installs_only_ffmpeg_and_continues(self):
         result, apt = self.run_init()
         self.assertEqual(apt, ["update", "install -y --no-install-recommends ffmpeg"])
-        self.assertEqual(result.returncode, 42, result.stderr)
+        self.assertEqual(result.returncode, 2, result.stderr)
+        self.assertIn("Locked setup failed", result.stderr)
         self.assertIn("reached Python dependency install", result.stdout)
 
     def test_existing_dependencies_do_not_touch_apt(self):
         result, apt = self.run_init(missing=False)
         self.assertEqual(apt, [])
-        self.assertEqual(result.returncode, 42, result.stderr)
+        self.assertEqual(result.returncode, 2, result.stderr)
+        self.assertIn("Locked setup failed", result.stderr)
 
     def test_missing_venv_is_installed_and_rechecked(self):
         result, apt = self.run_init(missing=False, needs_venv=True)
         self.assertEqual(apt, ["update", "install -y --no-install-recommends python3-venv"])
-        self.assertEqual(result.returncode, 42, result.stderr)
+        self.assertEqual(result.returncode, 2, result.stderr)
+        self.assertIn("Locked setup failed", result.stderr)
 
     def test_opt_out_names_dependency_without_calling_apt(self):
         result, apt = self.run_init(skip=True)

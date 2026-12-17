@@ -4,17 +4,26 @@
 
 ## 两条命令
 
-准备 Bash 和网络，推荐 Python 3.12。Debian/Ubuntu 上，`init.sh` 默认用 apt 仅安装缺失的系统依赖（如 FFmpeg、curl、bzip2、系统 Python 的 venv），root 直接安装，其他用户需要 sudo。依赖齐全时不调用 apt。完整配置在 Linux x86_64 CPU 上验证，Easy Turn 的公开权重约 3.45 GB，还需要下载文本完句、目标说话人和 Jev-Tiny 资源，建议预留至少 15 GB 磁盘和 10 GB RAM。Mac（特别是 Intel）要先确认 PyTorch 和 ONNX Runtime 对应 wheel；没有在本项目中验证。
+在 **Linux x86-64（glibc 2.28+）、CPU** 上：
 
 ```bash
 bash init.sh
 bash test.sh
 ```
 
-- `init.sh` 创建仓库内的 `.venv`，下载、校验并缓存 CPU 实现的权重与运行资源，生成 102 段中文合成 WAV，下载 96 段带标签的公开普通话样本。首次下载可能需要几分钟。缓存权重校验失败时，删除报错的单个模型文件再运行初始化，不要跳过校验。
-- ONNX Runtime（`>=1.26.0,<1.33`）、sherpa-onnx（`>=2.0.3,<2.1`）和 FunASR ONNX（`>=0.4.11,<0.5`）允许用兼容版本，不要求镜像同步到同一个精确补丁。初始化会打印实际版本，每次测试保存在 `run.json`。权重和数据修订不变。若仍无可用 wheel，检查当前 Python、CPU 架构、glibc 和 pip 索引；怀疑镜像未同步且允许直连 PyPI 时，可试 `PIP_INDEX_URL=https://pypi.org/simple bash init.sh`（PyTorch CPU 下载仍使用脚本原有的官方索引）。
-- `test.sh` 不下载模型或样本，每次都运行真实推理，将结果写到新的 `runs/<UTC 时间戳>/`。阶段失败写进报告，整体退出非零，不把失败、缺数据或跳过算作模型输出。
-- 低资源配置用 `bash init.sh --lite`，仍用 `bash test.sh` 运行；它会明确标记 Easy Turn、VoxLock/nomo-pvad、KE-SemanticVAD、Jev-Tiny、RightNow Duplex 为跳过。已经初始化完整配置但想只跑轻量部分，可以 `bash test.sh --lite`。
+- `init.sh` 用 uv 锁定 Python **3.12.16**、ONNX Runtime **1.26.0**、sherpa-onnx **2.0.3** 和传递依赖。Jev-Tiny 用独立锁文件，避免和 Easy Turn 的 Transformers 版本冲突。两个锁都固定 CPU wheels 的来源与哈希，不会因机器的 pip 镜像不同而换版本。缺包会停止并报错；不要在目标机重新生成锁来绕过错误。
+- 本机路径仍使用系统的 FFmpeg 等工具。Debian/Ubuntu 上缺依赖时会用 apt 补齐（非 root 需 sudo）；可用 `AUDIOCMP_NO_SYSTEM_INSTALL=1` 禁用。初次初始化需要联网；Easy Turn 单个权重约 3.45 GB。建议至少 15 GB 磁盘和 10 GB RAM。
+- `test.sh` 离线检查锁对应的环境，不安装包、不下载资源。输出到 `runs/<UTC 时间戳>/`，失败退出非零，跳过不计分。输入 WAV、模型和环境信息可在 `run.json` 核对；重新合成的 WAV 不保证跨 CPU 位级相同。
+- 仅跑核心模型：`bash init.sh --lite` 后仍执行 `bash test.sh`。在已初始化的完整环境上，可用 `bash test.sh --lite` 只跑核心，不更改依赖。Mac 等平台的本机 `--lite` 保留为非锁定兼容模式，不算 Linux 基准。
+
+如需固定 **Python 以外**的系统包（包括 FFmpeg），在有 Docker 的机器上使用同样两条入口：
+
+```bash
+bash init.sh --container
+bash test.sh --container
+```
+
+此路径使用固定摘要的 Debian Linux/amd64 基础镜像和签名 apt 快照；本机和容器不共用虚拟环境，模型与报告仍在当前仓库目录。维护方法见 [依赖锁说明](docs/dependency-locks.md)。容器阶段可附加 `--lite` 或 `--only`；arm64 上的模拟运行不应用于延迟对比。镜像不能固定宿主 CPU、内核或调度，跨机器对比延迟时仍需记录硬件。容器运行阶段默认断网；如需访问 RightNow 服务，容器内请用可达地址（Docker 宿主可用 `host.docker.internal`，服务需监听可访问的地址）。
 
 默认不会下载或启动 RightNow 的 GPU 服务；未配置时输出 `SKIPPED`，不计分。若已有本地兼容服务，见 [RightNow 测法](extensions/duplex/README.md)。
 
@@ -26,7 +35,7 @@ bash test.sh --only speaker --only ke_semanticvad
 
 其余阶段名：`silero_smart`、`fsmn`、`smart_public`、`easy_prefix`、`jev_tiny`、`rightnow_duplex`。
 
-如需禁止修改系统环境，运行 `AUDIOCMP_NO_SYSTEM_INSTALL=1 bash init.sh`，缺失项会列出。其他系统请预装 Python 3.11+（需 venv/ensurepip）、FFmpeg、curl、tar、bzip2 和 SHA-256 工具；指定解释器可用 `AUDIOCMP_PYTHON=python3.12 bash init.sh`。旧发行版的系统 Python 若低于 3.11，apt 装 venv 不会使它升级，请先准备合适的解释器。RightNow 的 CUDA/Docker、模型和服务仍需另行准备，不会自动安装。
+RightNow 的 CUDA、权重和服务仍需另行准备。非 Debian/Ubuntu 的本机路径请预装 Python 3.11+（仅用于启动 uv 或兼容模式，需 venv/ensurepip）、FFmpeg、curl、tar、bzip2 和 SHA-256 工具。可用 `AUDIOCMP_PYTHON=python3.12` 指定启动解释器；Linux 基准仍由 uv 使用 3.12.16。
 
 ## 怎么读产物
 

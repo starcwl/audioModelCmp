@@ -1,3 +1,4 @@
+# Compatibility-only (not the locked Linux baseline).
 # Keep NumPy pinned to the intersection required by FunASR and SciPy.
 numpy==1.26.4
 scipy>=1.17.1,<1.18

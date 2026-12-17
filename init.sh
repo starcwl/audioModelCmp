@@ -1,6 +1,10 @@
 #!/usr/bin/env bash
 set -euo pipefail
 cd "$(dirname "$0")"
+if [[ "${1:-}" = --container ]]; then
+    shift
+    exec bash container_run.sh init "$@"
+fi
 mode=${1:---full}
 case "$mode" in --full|--lite) ;; *) echo "usage: bash init.sh [--lite]" >&2; exit 2;; esac
 source ./system_deps.sh
@@ -8,18 +12,32 @@ audio_system_deps
 export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
 export PIP_DISABLE_PIP_VERSION_CHECK=1
 mkdir -p models/fsmn .cache
-if ! test -x .venv/bin/python || ! .venv/bin/python -m pip --version >/dev/null 2>&1; then
-    "$AUDIOCMP_BOOTSTRAP_PYTHON" -m venv .venv
-fi
+rm -f .cache/profile .cache/environment
+source ./locked_env.sh
 py=.venv/bin/python
-if "$py" -m pip install --only-binary=onnxruntime,sherpa-onnx,sherpa-onnx-core -r requirements.txt; then
-    "$py" -c 'from importlib.metadata import version; print("ONNX Runtime:", version("onnxruntime")); print("sherpa-onnx:", version("sherpa-onnx")); print("FunASR ONNX:", version("funasr-onnx"))'
+if audio_lock_supported; then
+    audio_uv install
+    groups=()
+    if [[ "$mode" = --full ]]; then groups+=(--group full); fi
+    if ! audio_sync "$PWD" "$PWD/.venv" install "${groups[@]}"; then
+        echo "Locked setup failed. Check the download error or Linux x86-64/glibc wheel compatibility; no unlocked fallback was used." >&2
+        exit 2
+    fi
+    kind=locked-native
+    if [[ -n "${AUDIOCMP_CONTAINER_IMAGE:-}" ]]; then kind=locked-container; fi
 else
-    pip_rc=$?
-    "$py" -c 'import platform, sys; libc = platform.libc_ver()[1] or "unknown"; print(f"Dependency setup failed: Python {sys.version.split()[0]}, {platform.system()} {platform.machine()}, libc {libc}", file=sys.stderr)' || true
-    echo "Check the error above for the missing package, your pip index and supported wheel tags." >&2
-    exit "$pip_rc"
+    if [[ "$mode" != --lite ]]; then
+        echo "Full CPU benchmark targets Linux x86-64. Try bash init.sh --container with Docker, or --lite (unlocked compatibility mode)." >&2
+        exit 2
+    fi
+    echo "Using unlocked compatibility mode; do not compare as a locked baseline." >&2
+    kind=portable-unlocked
+    if ! test -x "$py" || ! "$py" -m pip --version >/dev/null 2>&1; then
+        "$AUDIOCMP_BOOTSTRAP_PYTHON" -m venv .venv
+    fi
+    "$py" -m pip install --only-binary=onnxruntime,sherpa-onnx,sherpa-onnx-core -r requirements.txt
 fi
+"$py" -c 'from importlib.metadata import version; print("ONNX Runtime:", version("onnxruntime")); print("sherpa-onnx:", version("sherpa-onnx")); print("FunASR ONNX:", version("funasr-onnx"))'
 download() {
     local url=$1 dest=$2
     test -s "$dest" && return
@@ -41,25 +59,22 @@ test -d models/vits-piper-zh_CN-xiao_ya-medium-int8 || {
     download https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/vits-piper-zh_CN-xiao_ya-medium-int8.tar.bz2 .cache/zh.tar.bz2
     tar -xjf .cache/zh.tar.bz2 -C models
 }
+check TTS_SHA256.txt
 # One generated corpus per checkout; verify every file before reusing.
 if ! "$py" -c 'from input_manifest import verify; verify("manifest.json",102)' 2>/dev/null; then
     "$py" -c 'from bench import make_audio; make_audio(); from input_manifest import seal; seal("manifest.json")'
 fi
 "$py" real.py --prepare
 if [ "$mode" = --full ]; then
-    if [ "$(uname -s)" = Linux ]; then
-        "$py" -m pip install --index-url https://download.pytorch.org/whl/cpu 'torch==2.15.0' 'torchaudio==2.11.1'
-    else
-        "$py" -m pip install 'torch==2.15.0' 'torchaudio==2.11.1'
-    fi
-    "$py" -m pip install -c requirements.txt 'transformers==4.57.6' peft accelerate tiktoken more-itertools loguru psutil ruamel.yaml jsonlines rich colorama pandas tabulate matplotlib pillow gdown conformer tensorboardX einops librosa
-    "$py" -m pip install --no-deps 'gxl_ai_utils==1.6.1' 'openai-whisper==20250625'
     mkdir -p models/qwen
     base=https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct/resolve/7ae557604adf67be50417f59c2c2f167def9a775
     for f in config.json tokenizer.json merges.txt tokenizer_config.json vocab.json generation_config.json; do download "$base/$f" models/qwen/"$f"; done
+    check EASY_TOKENIZER_SHA256.txt
     easy_src=fe175eaa8442c9a0834acf29f8640ee74c2aceca
     if [ ! -d models/Easy-Turn-main ]; then
         download "https://codeload.github.com/ASLP-lab/Easy-Turn/tar.gz/$easy_src" .cache/easy-src.tar.gz
+        printf '%s  %s\n' 7e75da10b5eec760608868b240c8ba4b2de933f6589113fd8d0e3658f2007c11 .cache/easy-src.tar.gz > .cache/easy-src.sha
+        check .cache/easy-src.sha
         tar -xzf .cache/easy-src.tar.gz -C models
         mv "models/Easy-Turn-$easy_src" models/Easy-Turn-main
     fi
@@ -83,6 +98,7 @@ if [ "$mode" = --full ]; then
     bash extensions/ke/prepare.sh "$PWD"
     bash extensions/jev/prepare.sh "$PWD"
 fi
+printf '%s\n' "$kind" > .cache/environment
 printf '%s\n' "$mode" > .cache/profile.tmp
 mv .cache/profile.tmp .cache/profile
 echo "Environment ready: $mode"
