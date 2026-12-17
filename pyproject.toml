@@ -1,0 +1,19 @@
+[project]
+name = "audio-model-cmp"
+version = "0.1.0"
+description = "Open-source audio model comparison: anti-interference / turn-taking / full-duplex benchmark"
+requires-python = ">=3.12,<3.14"
+# Direct dependencies pinned to the versions used for the measured results
+# in results/report.md. Full transitive closure + hashes are in uv.lock;
+# `uv sync --locked` installs exactly those builds on every machine.
+dependencies = [
+    "numpy==2.5.5",
+    "onnxruntime==1.32.0",
+    "sherpa-onnx==2.0.4",
+    "faster-whisper==1.2.1",
+    "webrtcvad-wheels==2.0.14.post1",
+]
+
+# This repo is scripts + benchmark, not an installable package.
+[tool.uv]
+package = false

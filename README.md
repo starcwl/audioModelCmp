@@ -13,8 +13,23 @@ make test   # 执行全部测试：VAD/判停、Smart Turn 语义判停、抗干
               # 生成 results/report.md + results/*.json + results/logs/*.log
 ```
 
-等价脚本：`./init.sh`、`./test.sh`。前置：Python 3.10+、ffmpeg、make（可选）。
-单项测试：`.venv/bin/python scripts/bench.py vad|asr|sense|pvad|jev|turn|voxlock|report`。
+等价脚本：`./init.sh`、`./test.sh`。前置：ffmpeg、make（可选）；Python 与依赖由
+[uv](https://docs.astral.sh/uv/) 管理（没装 uv 时 `make init` 会自动装到 `~/.local/bin`）。
+单项测试：`uv run --locked --no-sync python scripts/bench.py vad|asr|sense|pvad|jev|turn|voxlock|report`。
+
+### 依赖锁定（uv）
+
+`pyproject.toml` 钉直接依赖版本（与实测环境一致），`uv.lock` 钉全部传递依赖的
+版本与哈希。`make init` 用 `uv sync --locked` 严格模式建 `.venv`：不同机器下载
+的是同一批锁定构建；`pyproject.toml` 改了而没重锁时直接报错、绝不静默改锁
+（要升级依赖就手动 `uv lock` 并把两个文件一起提交）。`make test` 用
+`uv run --locked --no-sync`，测试时不重解析、不偷偷装/升任何东西。
+
+平台覆盖（由原生包 wheel 决定，瓶颈是 onnxruntime / ctranslate2）：
+**Linux glibc ≥ 2.28（Ubuntu 22.04+、Debian 12+、RHEL 9+）、x86_64 或 aarch64、
+Python 3.12–3.13**（`requires-python = ">=3.12,<3.14"`，numpy 2.5.5 要求 ≥3.12）。
+musl/Alpine、armv7l、glibc < 2.28 无对应 wheel，`uv sync --locked` 会明确报
+无解/无 wheel 并退出，不会装出一套半残环境；这类平台需换 glibc 发行版或容器。
 
 Jev 权重约 1.85GB 且**非商业协议**，默认不下载；需要时 `WITH_JEV=1 make init`
 后按上游 README 把 Tiny 权重放到 `models/jev-repo/checkpoints/jev-tiny`，再 `make test`。
@@ -47,7 +62,7 @@ Jev 权重约 1.85GB 且**非商业协议**，默认不下载；需要时 `WITH_
 
 ```
 Makefile / init.sh / test.sh   两条命令入口
-requirements.txt               锁定依赖版本
+pyproject.toml / uv.lock       uv 锁定依赖（直接依赖版本 + 全部传递依赖版本与哈希）
 scripts/init_env.py            下载权重+音频、生成测试样本（幂等、失败明确报错）
 scripts/bench.py               全部测试与报告生成（vad/asr/sense/pvad/jev/turn/voxlock/report）
 docs/                          调研与排名全文

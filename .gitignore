@@ -9,3 +9,4 @@ data/
 *.flac
 *.wav
 *.rnnn
+# uv.lock and pyproject.toml are committed on purpose (locked deps).
