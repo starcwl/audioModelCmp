@@ -16,3 +16,15 @@
 两者任务不同，不比较跨指标的“总准确率”；也不把抑制其他人等同于语义判停。日志在运行目录的 speaker 子目录：`report.md`、`summary.json`、`voxlock_frames.csv`、`nomo_pvad_frames.csv`、`voxlock_audio/*_input.wav`、`voxlock_audio/*_output.wav`。输出 WAV 拼接流式 `push` 和末尾 `flush`，按输入时间轴对齐。汇总表中的首次输出时间和缓存滞后按输入/已返回样本数计算；每块 CPU 计算时间不含音频采集、播放或注册。任一模型失败，另一条仍独立执行并留存结果，runner 非零退出。
 
 代码、权重、公开示例版本固定在 `prepare.sh`，所下载的文件有 SHA-256 校验。模型和原始示例留在 `models/speaker/`；测试只读取本地模型。
+
+## VoxLock 同性与异性重叠测试
+
+从仓库根目录运行，指定一个尚不存在的输出目录：
+
+```bash
+.venv/bin/python -m extensions.speaker.eval_voxlock_gender --out runs/voxlock-gender
+```
+
+从 `resources/men/` 和 `resources/women/` 按固定种子各抽 10 条，每条 WAV 代表不同的人。每位目标各配一名同性和一名异性干扰者，以等 RMS 重叠。每对回放原混音及 `pink_5dB` 混音，共 80 次；后者使用仓库的一阶有色噪声，相对两人混音 5 dB，不是严格粉噪。用 `--seed` 可改变抽样。
+
+注册使用目标 WAV 的前半段，不足 3 秒时尾部补静音。测试使用后半段，不与注册复用样本，但两者来自同一录音。同性和异性条件使用同一目标测试片段。输出包括分组 `report.md`、逐条 `cases.csv`、含样本清单的 `summary.json`，以及 `audio/` 下的注册、参考、输入和输出 WAV。
