@@ -8,10 +8,13 @@ venv="$cache/jev-venv"
 src=6eb215ad5501176fd09f134930cae2c1ba7bf938
 rev=63057b786f90c0faf5a98ffaa285e05c9bb76a5d
 mkdir -p "$model" "$cache"
-if [ "$(uname -s)" != Linux ] || [ "$(uname -m)" != x86_64 ]; then
-    echo "This Jev-Tiny setup is tested on Linux x86_64; use bash init.sh --lite to skip it." >&2
-    exit 2
-fi
+case "$(uname -s):$(uname -m)" in
+    Linux:x86_64) torch_version=2.10.0+cpu ;;
+    Darwin:arm64) torch_version=2.10.0 ;;
+    *)
+        echo "Jev-Tiny requires Linux x86_64 or macOS arm64; use bash init.sh --lite to skip it." >&2
+        exit 2 ;;
+esac
 hash_of() {
     python3 -c 'import hashlib,sys; f=open(sys.argv[1],"rb"); print(hashlib.file_digest(f,"sha256").hexdigest())' "$1"
 }
@@ -46,10 +49,17 @@ if [ ! -x "$venv/bin/python" ] || [ ! -f "$venv/jev-revision" ] ||
     trap 'rm -rf "$pkg"' EXIT
     tar -xzf "$archive" -C "$pkg" --strip-components=1
     test -x "$venv/bin/python" || python3 -m venv "$venv"
-    "$venv/bin/python" -m pip --no-cache-dir install torch==2.10.0+cpu torchaudio==2.10.0+cpu \
-        --extra-index-url https://download.pytorch.org/whl/cpu
+    if [ "$torch_version" = 2.10.0+cpu ]; then
+        "$venv/bin/python" -m pip --no-cache-dir install "torch==$torch_version" "torchaudio==$torch_version" \
+            --extra-index-url https://download.pytorch.org/whl/cpu
+    else
+        "$venv/bin/python" -m pip --no-cache-dir install "torch==$torch_version" "torchaudio==$torch_version"
+    fi
     "$venv/bin/python" -m pip --no-cache-dir install "${pkg}[hf]"
     printf '%s\n' "$src" > "$venv/jev-revision"
 fi
-"$venv/bin/python" -c 'from qwen_audio_jev.hf_runner import JevModel; import torch, transformers; assert torch.__version__ == "2.10.0+cpu" and transformers.__version__ == "5.3.0"'
+if ! "$venv/bin/python" -c 'import scipy; assert scipy.__version__ == "1.17.1"'; then
+    "$venv/bin/python" -m pip --no-cache-dir install scipy==1.17.1
+fi
+"$venv/bin/python" -c 'from qwen_audio_jev.hf_runner import JevModel; import sys, torch, transformers; assert torch.__version__ == sys.argv[1] and transformers.__version__ == "5.3.0"' "$torch_version"
 echo "Jev-Tiny benchmark assets ready"

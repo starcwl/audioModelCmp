@@ -1,0 +1,27 @@
+{
+  "platform": "macOS-14.7.8-arm64-arm-64bit",
+  "python": "3.12.14",
+  "cpu": "Apple M3 Pro",
+  "ffmpeg": "ffmpeg version 9.0.1 Copyright (c) 2000-2026 the FFmpeg developers",
+  "threads": 4,
+  "easy_checkpoint_revision": "7d1f8b06776b575ac22e2fd4aa7913da2f4b8b98",
+  "easy_source_revision": "fe175eaa8442c9a0834acf29f8640ee74c2aceca",
+  "easy_packages": {
+    "torch": "2.15.0",
+    "transformers": "4.57.6",
+    "librosa": "0.11.0",
+    "numpy": "1.26.4",
+    "scipy": "1.17.1"
+  },
+  "sha256": {
+    "easy_eval.py": "937f85c8138c51c2bb423309fd30e8a26c0309d49851f1abcff9a90ce3f29190",
+    "extensions/jev/evaluate.py": "1d95668ef6b1ebb1ec28b2cc4f4ca8e765f96fdcff8792f29d5bd2201ace0368",
+    "public_noise.py": "530cce82cdca169f1311f0889bc65c465cfd5e8b9da6a5a48cbd88592ffd2eaf",
+    "public/remaining/manifest.json": "ba9c1e6df9b2513477feb6f1520cdb15cc5da313fd50f2de402f5aa2670c9abf",
+    "public_manifest.json": "75a1609b0a6a0fa6e6332a3ada7b7bc92b7268553f2e77b7b135b2efdc3a5b6c",
+    "models/easy.pt": "1cb535bb0ffe3ffa0ac941bae4898aeb87adef7b88bb58f665af08eded6f6070",
+    ".cache/easy-src.tar.gz": "7e75da10b5eec760608868b240c8ba4b2de933f6589113fd8d0e3658f2007c11",
+    "extensions/jev/SHA256SUMS": "a44321ad51fed6962eedc50382410a06a921b734506afa8da03c62079bc02db8",
+    ".cache/jev-6eb215a.tar.gz": "4dd2d328a76033562500cf8c3b19478dbccd92a712b6213271977c025094aaa6"
+  }
+}

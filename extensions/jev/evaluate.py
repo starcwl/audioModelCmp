@@ -23,7 +23,14 @@ FIELDS = ("id", "condition", "expected", "prediction", "p_complete", "audio_ms",
           "cut_sample", "input_pcm_sha256", "source_sha256", "worker_ms", "cold")
 
 
-def cases(root):
+def cases(root, remaining=False):
+    if remaining:
+        from input_manifest import verify
+
+        for item in verify(root/"public/remaining/manifest.json", 204):
+            for condition in ("clean", "pink_5dB"):
+                yield item, condition, item["expected"], None
+        return
     public = json.loads((root/"public_manifest.json").read_text())
     synthetic = json.loads((root/"manifest.json").read_text())
     if len(public) != 96 or sum(x["expected"] == "complete" for x in public) != 48:
@@ -65,11 +72,12 @@ def sha(data):
     return hashlib.sha256(data).hexdigest()
 
 
-def report(out, rows, wall, threads):
+def report(out, rows, wall, threads, remaining=False):
     lines = ["# Qwen-Audio-3.1-Jev-Tiny：固定音频片段判停", "",
              f"官方 HF 权重：`{MODEL}@{REV}`。官方 SDK：`{SOURCE}`。",
              f"CPU FP32、{threads} 线程；Noul 原始 `P(说完)`，阈值 > {THRESHOLD}，未用测试集选阈值。",
-             "公集与 Smart Turn 使用同一 96 条普通话，合成组与 Easy Turn 保持同一截断点。"
+             ("只统计原基线之外的 204 条真人普通话，分别测试原音和 5 dB 有色噪声。"
+              if remaining else "公集与 Smart Turn 使用同一 96 条普通话，合成组与 Easy Turn 保持同一截断点。"),
              "公开样本可能与训练数据重合，不是生产数据。",
              "只听到切点为止。这里是固定片段分类，不是流式端点延迟、打断或语义生成。",
              f"推理批次总墙钟 {wall:.1f} 秒（含权重加载和 SDK 开销）。"
@@ -95,7 +103,18 @@ def report(out, rows, wall, threads):
     (out/"report.md").write_text("\n".join(lines)+"\n", encoding="utf-8")
 
 
-def run(root, out, threads, smoke):
+def remaining_wav(path, source, sample_id, condition):
+    import soundfile
+    from public_noise import add_colored_noise, decode as decode_float
+
+    audio = decode_float(source)
+    if condition == "pink_5dB":
+        audio, _ = add_colored_noise(audio, sample_id)
+    soundfile.write(path, audio, RATE, subtype="FLOAT")
+    return sha(audio.tobytes()), len(audio)/RATE*1000
+
+
+def run(root, out, threads, smoke, remaining=False):
     from qwen_audio_jev.hf_runner import JevModel
     from importlib.metadata import version
 
@@ -104,9 +123,10 @@ def run(root, out, threads, smoke):
     work = out/"sdk"
     inputs = out/"input"
     inputs.mkdir()
-    selection = list(cases(root))
-    if len(selection) != 144:
-        raise ValueError(f"expected 144 cases (96 public and 48 synthetic), got {len(selection)}")
+    selection = list(cases(root, remaining))
+    expected = 408 if remaining else 144
+    if len(selection) != expected:
+        raise ValueError(f"expected {expected} cases, got {len(selection)}")
     if smoke:
         first = {}
         for case in selection:
@@ -119,13 +139,17 @@ def run(root, out, threads, smoke):
         src = root/row["file"]
         if sha(src.read_bytes()) != row["sha256"]:
             raise ValueError(f"input checksum does not match manifest: {row['id']}")
-        pcm = decode(src, cut)
         wav = inputs/f"{qid}.wav"
-        write_wav(wav, pcm)
+        if remaining:
+            input_hash, audio_ms = remaining_wav(wav, src, row["id"], condition)
+        else:
+            pcm = decode(src, cut)
+            write_wav(wav, pcm)
+            input_hash, audio_ms = sha(pcm), len(pcm)/2/RATE*1000
         requests.append(dict(question_id=qid, question=QUESTION, criteria=CRITERIA, task="noul",
                              audio=[str(wav)]))
         metadata[qid] = dict(id=row["id"], condition=condition, expected=label,
-                             audio_ms=len(pcm)/2/RATE*1000, cut_sample=cut, input_pcm_sha256=sha(pcm),
+                             audio_ms=audio_ms, cut_sample=cut, input_pcm_sha256=input_hash,
                              source_sha256=row["sha256"], cold=(i==0))
     checkpoint = root/"models/jev-tiny"
     model = JevModel(checkpoint=checkpoint, work_dir=work, gpus=0)
@@ -159,8 +183,10 @@ def run(root, out, threads, smoke):
                 count=len(rows), smoke=smoke, threads=threads, threshold=THRESHOLD, prompt=QUESTION,
                 criteria=CRITERIA, batch_wall_s=wall,
                 packages={x:version(x) for x in ("torch","torchaudio","transformers","qwen-audio-jev")})
+    if remaining:
+        info.update(cohort="remaining", input_pcm_format="f32le")
     (out/"run_info.json").write_text(json.dumps(info, indent=2)+"\n")
-    report(out, rows, wall, threads)
+    report(out, rows, wall, threads, remaining)
     print(f"Jev-Tiny classified {len(rows)} fixed prefixes in {wall:.1f} seconds", flush=True)
 
 
@@ -169,10 +195,17 @@ if __name__ == "__main__":
     p.add_argument("--root", type=Path, required=True)
     p.add_argument("--out", type=Path, required=True)
     p.add_argument("--threads", type=int, default=2)
+    p.add_argument("--remaining", action="store_true", help="score original and noisy versions of the 204 additional clips")
     p.add_argument("--smoke", action="store_true", help="one clip per condition/label, not the reported benchmark")
     args = p.parse_args()
     if not 1 <= args.threads <= 8:
         p.error("--threads must be 1–8")
     os.environ.update(OMP_NUM_THREADS=str(args.threads), MKL_NUM_THREADS=str(args.threads),
                       HF_HUB_OFFLINE="1", TRANSFORMERS_OFFLINE="1", TOKENIZERS_PARALLELISM="false")
-    run(args.root, args.out, args.threads, args.smoke)
+    root, out = args.root.resolve(), args.out.resolve()
+    if args.remaining:
+        import sys
+
+        os.chdir(root)
+        sys.path.insert(0, str(root))
+    run(root, out, args.threads, args.smoke, args.remaining)

@@ -1,5 +1,5 @@
 """Easy Turn author model architecture, CPU replay on fixed audio prefixes."""
-import argparse,os,re,time,json,csv,subprocess, sys
+import argparse,os,re,time,json,csv,subprocess, sys,hashlib
 from pathlib import Path
 import torch, numpy as np, yaml, librosa
 from transformers import AutoModelForCausalLM, AutoConfig, GenerationConfig
@@ -48,11 +48,17 @@ def predict(x):
     ms=(time.perf_counter()-stime)*1000
     lab=re.findall(r'<(incomplete|complete|backchannel|wait)>',output.lower())
     return (lab[-1] if lab else 'unknown',output,ms)
-def each(public_all=False, public_noise=False):
+def each(public_all=False, public_noise=False, remaining=False):
     if public_all:
         from input_manifest import verify
-        for m in verify('public_manifest.json',96):
+        manifest, count = ('public/remaining/manifest.json', 204) if remaining else ('public_manifest.json', 96)
+        for m in verify(manifest,count):
             x=decode(m['file'])
+            if remaining:
+                yield m['id'],'clean',m['expected'],x,None
+                noisy,noise_sha256=add_colored_noise(x,m['id'])
+                yield m['id'],'pink_5dB',m['expected'],noisy,noise_sha256
+                continue
             noise_sha256=None
             if public_noise: x,noise_sha256=add_colored_noise(x,m['id'])
             yield m['id'],'public_zh_96_pink_5dB' if public_noise else 'public_zh_96',m['expected'],x,noise_sha256
@@ -79,17 +85,28 @@ def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--public-all',action='store_true',help='Evaluate all 96 verified Mandarin clips only')
     parser.add_argument('--public-noise',action='store_true',help='Apply paired 5 dB colored noise to public clips')
+    parser.add_argument('--remaining',type=Path,metavar='OUTPUT_CSV',help='Evaluate both conditions for the 204 additional clips')
     args=parser.parse_args()
     if args.public_noise and not args.public_all:
         parser.error('--public-noise requires --public-all')
+    if args.remaining and (args.public_all or args.public_noise):
+        parser.error('--remaining is independent of the original public modes')
     filename=('easy_public_noise_results.csv' if args.public_noise else 'easy_public_results.csv') if args.public_all else 'easy_prefix_results.csv'
     fields=['id','condition','expected','easy','easy_output','easy_ms','smart_probability','smart']
     if args.public_noise: fields.append('noise_sha256')
-    with open(filename,'w') as fp:
-        w=csv.DictWriter(fp,fieldnames=fields);w.writeheader()
-        for id,c,label,x,noise_sha256 in each(args.public_all,args.public_noise):
-            easy,msg,ms=predict(x);score=smart(sm,x)
-            row=dict(id=id,condition=c,expected=label,easy=easy,easy_output=msg,easy_ms=round(ms,2),smart_probability=score,smart='complete' if score>.5 else 'incomplete')
+    if args.remaining:
+        filename=args.remaining
+        fields=['id','condition','expected','easy','easy_output','easy_ms','input_sha256']
+    with open(filename,'x' if args.remaining else 'w') as fp:
+        w=csv.DictWriter(fp,fieldnames=fields,lineterminator='\n');w.writeheader()
+        for id,c,label,x,noise_sha256 in each(args.public_all or args.remaining,args.public_noise,args.remaining):
+            easy,msg,ms=predict(x)
+            row=dict(id=id,condition=c,expected=label,easy=easy,easy_output=msg,easy_ms=round(ms,2))
+            if args.remaining:
+                row['input_sha256']=hashlib.sha256(x.tobytes()).hexdigest()
+            else:
+                score=smart(sm,x)
+                row.update(smart_probability=score,smart='complete' if score>.5 else 'incomplete')
             if args.public_noise: row['noise_sha256']=noise_sha256
             w.writerow(row);fp.flush();print(row,flush=True)
 if __name__=='__main__':main()
