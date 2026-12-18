@@ -12,6 +12,19 @@
 
 已执行结果见 [2026-12-17 M3 Pro 实测](../../docs/smart-v2-results/report.md)。报告及逐条结果已保存到仓库，不依赖被忽略的 `runs/` 目录。
 
+## 独立补充组：204 条
+
+先用 `.venv/bin/python real.py --prepare` 准备原 96 条基线（如已缓存则跳过）。再运行：
+
+```bash
+.venv/bin/python extensions/smart_v2/evaluate.py --cohort remaining --prepare
+.venv/bin/python extensions/smart_v2/evaluate.py --cohort remaining
+```
+
+补充组从同一固定版本的上游清单中排除基线的 96 个样本 ID，保留 102 条说完和 102 条未说完。音频与校验清单写入 `public/remaining/`，结果写入独立的 `runs/smart-v2-remaining-<UTC>/`。仍使用干净和 5 dB 加噪两种条件，共 816 次计分推理。补充组不改写或合并基线成绩。
+
+见 [2026-12-18 补充组实测](../../docs/smart-v2-remaining-results/report.md)。两组音频的 SHA-256 不重叠，但部分说话人相同，因此不能把补充组当作说话人隔离的测试集。
+
 ## 固定来源
 
 - V2 模型：`pipecat-ai/smart-turn-v2`，revision `3267e96b50db03fe030b9869eb35f849a5eea1fa`。权重、配置和预处理配置均校验 SHA-256。

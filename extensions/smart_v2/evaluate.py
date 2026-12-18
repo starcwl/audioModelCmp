@@ -9,6 +9,8 @@ import platform
 import subprocess
 import sys
 import time
+from collections import Counter
+from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -24,6 +26,8 @@ from extensions.smart_v2.model import Wav2Vec2ForEndpointing
 
 REVISION = "3267e96b50db03fe030b9869eb35f849a5eea1fa"
 SOURCE_REVISION = "c1ae9edb12ac48f4bf1cb9220f36302f5e0e1be9"
+BASELINE = Path("public_manifest.json")
+REMAINING = Path("public/remaining/manifest.json")
 ASSETS = {
     "model.safetensors": "0c4429a3f55d42d055e08903eb961f6ec4021c9e35d489007f3dc4981b6b028b",
     "config.json": "31aa20aebdee3f961077a9482f909efce4d46199aabd848def1c4d9456e2c716",
@@ -46,6 +50,42 @@ def check_assets():
     expected_v3 = "2bb026316b14a660486a75b1733cd3fbab8c2fd0314dc9af7be49f8cca967e4f"
     if digest(ROOT / "models/smart.onnx") != expected_v3:
         raise ValueError("V3.2 asset checksum mismatch")
+
+
+def validate_remaining(samples, baseline):
+    ids = {row["id"] for row in samples}
+    if (len(samples) != 204 or len(ids) != 204 or ids.intersection(row["id"] for row in baseline)
+            or Counter(row["expected"] for row in samples) != {"complete": 102, "incomplete": 102}):
+        raise ValueError("Expected 204 distinct clips outside the baseline, 102 per label")
+
+
+def prepare_remaining():
+    from real import materialize, select
+
+    baseline = verify(BASELINE, 96)
+    if REMAINING.is_file():
+        validate_remaining(verify(REMAINING, 204), baseline)
+        print("Reusing 204 verified clips outside the baseline")
+        return
+    upstream = select(per_label=None)
+    baseline_ids = {row["id"] for row in baseline}
+    if not baseline_ids.issubset(row["id"] for row in upstream):
+        raise ValueError("Baseline contains clips outside the pinned source")
+    samples = [row for row in upstream if row["id"] not in baseline_ids]
+    validate_remaining(samples, baseline)
+    REMAINING.parent.mkdir(parents=True, exist_ok=True)
+    for row in samples:
+        row["file"] = str(REMAINING.parent / Path(row["file"]).name)
+    with ThreadPoolExecutor(max_workers=10) as pool:
+        samples = list(pool.map(materialize, samples))
+    failures = [row for row in samples if "error" in row]
+    if failures:
+        raise RuntimeError(f"Download incomplete: {failures[:3]}")
+    temp = REMAINING.with_suffix(".tmp")
+    temp.write_text(json.dumps(samples, ensure_ascii=False, indent=2) + "\n")
+    verify(temp, 204)
+    temp.replace(REMAINING)
+    print(f"Downloaded and verified 204 clips: {REMAINING}")
 
 
 def preprocess(processor, audio):
@@ -104,11 +144,13 @@ def write_report(out, rows, metadata):
                 counts.append(f"{label} {sum(r['correct'] for r in group)}/{len(group)}")
             correct = sum(r["correct"] for r in selected)
             times = np.percentile([r["compute_ms"] for r in selected], [50, 95])
-            lines.append(f"| ✓ | {model} / {condition}，96 条真人普通话 | 区分说完与未完 | "
-                         f"判对 {correct}/96 ({correct / 96:.2%})；{'；'.join(counts)}；"
+            total = len(selected)
+            lines.append(f"| ✓ | {model} / {condition}，{total} 条真人普通话 | 区分说完与未完 | "
+                         f"判对 {correct}/{total} ({correct / total:.2%})；{'；'.join(counts)}；"
                          f"计算 P50/P95 {times[0]:.1f}/{times[1]:.1f} ms |")
+    label_counts = metadata["label_counts"]
     lines += ["", "## 口径与边界", "",
-              "- 同一组 48 条 complete 和 48 条 incomplete；输入清单逐文件校验。",
+              f"- 同一组 {label_counts['complete']} 条 complete 和 {label_counts['incomplete']} 条 incomplete；输入清单逐文件校验。",
               "- 噪声为固定种子的一阶有色噪声，5 dB SNR；不是严格粉噪。",
               "- V2：官方模型类，FP32 PyTorch CPU，eager attention；官方 16 秒右补零和 attention mask。",
               "- V3.2：项目现有 CPU ONNX 权重和 8 秒左补零。两者均使用 > 0.5 阈值。",
@@ -117,13 +159,18 @@ def write_report(out, rows, metadata):
               "- 后端和精度不同，计算耗时仅代表这些部署配置，不用于推断架构固有速度。",
               "- 公开样本可能与训练数据重叠；不是生产盲测，也不是流式判停或端到端响应测试。",
               "", "逐条结果见 predictions.csv，配对分歧见 disagreements.csv，运行元数据见 run.json。"]
+    if metadata["cohort"] == "remaining":
+        lines.insert(8, "本报告只统计原 96 条基线之外的 204 条；不合并两组成绩。\n")
     (out / "report.md").write_text("\n".join(lines) + "\n")
 
 
-def evaluate(out):
+def evaluate(out, cohort="baseline"):
     os.chdir(ROOT)
     check_assets()
-    samples = verify("public_manifest.json", 96)
+    manifest = REMAINING if cohort == "remaining" else BASELINE
+    samples = verify(manifest, 204 if cohort == "remaining" else 96)
+    if cohort == "remaining":
+        validate_remaining(samples, verify(BASELINE, 96))
     torch.set_num_threads(1)
     torch.set_num_interop_threads(1)
     torch.manual_seed(21752)
@@ -136,10 +183,13 @@ def evaluate(out):
                     if sys.platform == "darwin" else platform.processor(),
                     v2_revision=REVISION, upstream_code_revision=SOURCE_REVISION,
                     v2_parameters=v2.parameters, loading_info=v2.loading_info,
-                    threads=1, threshold=0.5, warmup_calls=1, attention="eager",
+                    threads=1, threshold=0.5, warmup_calls=1, attention="eager", cohort=cohort,
+                    label_counts=Counter(row["expected"] for row in samples),
                     packages={p: importlib.metadata.version(p) for p in
                               ("torch", "transformers", "onnxruntime", "numpy", "scipy")})
     paths = [ROOT / "models/smart-v2" / name for name in ASSETS]
+    if cohort == "remaining":
+        paths.extend((ROOT / manifest, ROOT / "real.py"))
     paths += [ROOT / name for name in ("models/smart.onnx", "public_manifest.json",
                                       "public_noise.py", "bench.py", "models/whisper_features.py",
                                       "extensions/smart_v2/model.py", "extensions/smart_v2/evaluate.py")]
@@ -166,7 +216,7 @@ def evaluate(out):
                     writer.writerow(row)
                     stream.flush()
                     rows.append(row)
-            print(f"{index + 1}/96 {sample['id']}", flush=True)
+            print(f"{index + 1}/{len(samples)} {sample['id']}", flush=True)
     differences = []
     for index in range(0, len(rows), 2):
         a, b = sorted(rows[index:index + 2], key=lambda r: r["model"])
@@ -187,13 +237,19 @@ def evaluate(out):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--prepare", action="store_true")
+    parser.add_argument("--cohort", choices=("baseline", "remaining"), default="baseline")
     parser.add_argument("--out", type=Path)
     args = parser.parse_args()
     if args.prepare:
-        prepare()
+        os.chdir(ROOT)
+        if args.cohort == "remaining":
+            prepare_remaining()
+        else:
+            prepare()
     else:
-        out = args.out or ROOT / "runs" / ("smart-v2-" + datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S%fZ"))
-        evaluate(out.resolve())
+        prefix = "smart-v2-remaining-" if args.cohort == "remaining" else "smart-v2-"
+        out = args.out or ROOT / "runs" / (prefix + datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S%fZ"))
+        evaluate(out.resolve(), args.cohort)
 
 
 if __name__ == "__main__":

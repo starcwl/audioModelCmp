@@ -1,0 +1,1634 @@
+[
+  {
+    "id": "complete_real_001",
+    "speaker": "G00000007",
+    "expected": "complete",
+    "url": "https://huggingface.co/datasets/ASLP-lab/Easy-Turn-Testset/resolve/5812651dbab429b9a4fab293de7127bfb9a56650/testset/complete/real/complete_real_001.wav",
+    "file": "public/remaining/complete_real_001.wav",
+    "sha256": "2d44a9103574c4477057cf78158716233ba4af2ef3fdef06bd2297221f061d7e"
+  },
+  {
+    "id": "complete_real_003",
+    "speaker": "G00000007",
+    "expected": "complete",
+    "url": "https://huggingface.co/datasets/ASLP-lab/Easy-Turn-Testset/resolve/5812651dbab429b9a4fab293de7127bfb9a56650/testset/complete/real/complete_real_003.wav",
+    "file": "public/remaining/complete_real_003.wav",
+    "sha256": "ab4a7df6ed7d23a0f2ee4a07f8fd748a7a0f643f623690e1ef08a377fe409268"
+  },
+  {
+    "id": "complete_real_005",
+    "speaker": "G00000007",
+    "expected": "complete",
+    "url": "https://huggingface.co/datasets/ASLP-lab/Easy-Turn-Testset/resolve/5812651dbab429b9a4fab293de7127bfb9a56650/testset/complete/real/complete_real_005.wav",
+    "file": "public/remaining/complete_real_005.wav",
+    "sha256": "fd90208346d3fc3ae53d8fc2916ad32d70f33c414289eb8d391879be3facd458"
+  },
+  {
+    "id": "complete_real_006",
+    "speaker": "G00000008",
+    "expected": "complete",
+    "url": "https://huggingface.co/datasets/ASLP-lab/Easy-Turn-Testset/resolve/5812651dbab429b9a4fab293de7127bfb9a56650/testset/complete/real/complete_real_006.wav",
+    "file": "public/remaining/complete_real_006.wav",
+    "sha256": "bb345bccb0a8320dcf92ffd2f7cd2707aa500d959da2f83a7400efb5933841e0"
+  },
+  {
+    "id": "complete_real_007",
+    "speaker": "G00000007",
+    "expected": "complete",
+    "url": "https://huggingface.co/datasets/ASLP-lab/Easy-Turn-Testset/resolve/5812651dbab429b9a4fab293de7127bfb9a56650/testset/complete/real/complete_real_007.wav",
+    "file": "public/remaining/complete_real_007.wav",
+    "sha256": "b3beb82ec3633123f3b1c9f5d23d6cd9d7583e5d0cef6651cd8bd5d4fca349b8"
+  },
+  {
+    "id": "complete_real_008",
+    "speaker": "G00000007",
+    "expected": "complete",
+    "url": "https://huggingface.co/datasets/ASLP-lab/Easy-Turn-Testset/resolve/5812651dbab429b9a4fab293de7127bfb9a56650/testset/complete/real/complete_real_008.wav",
+    "file": "public/remaining/complete_real_008.wav",
+    "sha256": "223fa1b697109c3195d87958cf1465e2b6d762648f63d1a55e580b5a4ff800ce"
+  },
+  {
+    "id": "complete_real_010",
+    "speaker": "G00000007",
+    "expected": "complete",
+    "url": "https://huggingface.co/datasets/ASLP-lab/Easy-Turn-Testset/resolve/5812651dbab429b9a4fab293de7127bfb9a56650/testset/complete/real/complete_real_010.wav",
+    "file": "public/remaining/complete_real_010.wav",
+    "sha256": "b2254a892279513b5c64ff4f7b049109172f9358f0ebc4e933f129e9f2c1af65"
+  },
+  {
+    "id": "complete_real_011",
+    "speaker": "G00000008",
+    "expected": "complete",
+    "url": "https://huggingface.co/datasets/ASLP-lab/Easy-Turn-Testset/resolve/5812651dbab429b9a4fab293de7127bfb9a56650/testset/complete/real/complete_real_011.wav",
+    "file": "public/remaining/complete_real_011.wav",
+    "sha256": "7c3f10e741c3a4064e091dd8e50dde23f4c3236271e14fd498069277174aa3f1"
+  },
+  {
+    "id": "complete_real_012",
+    "speaker": "G00000007",
+    "expected": "complete",
+    "url": "https://huggingface.co/datasets/ASLP-lab/Easy-Turn-Testset/resolve/5812651dbab429b9a4fab293de7127bfb9a56650/testset/complete/real/complete_real_012.wav",
+    "file": "public/remaining/complete_real_012.wav",
+    "sha256": "e5f7bad45faa7439076dd68e82aa18f25eb6fbf3d4f995b524c8da8a90f8937e"
+  },
+  {
+    "id": "complete_real_013",
+    "speaker": "G00000007",
+    "expected": "complete",
+    "url": "https://huggingface.co/datasets/ASLP-lab/Easy-Turn-Testset/resolve/5812651dbab429b9a4fab293de7127bfb9a56650/testset/complete/real/complete_real_013.wav",
+    "file": "public/remaining/complete_real_013.wav",
+    "sha256": "0685434add3dc02a95b69ebea5d1a173c50c96d6fc58f5bbefa23651f4d53f51"
+  },
+  {
+    "id": "complete_real_014",
+    "speaker": "G00000007",
+    "expected": "complete",
+    "url": "https://huggingface.co/datasets/ASLP-lab/Easy-Turn-Testset/resolve/5812651dbab429b9a4fab293de7127bfb9a56650/testset/complete/real/complete_real_014.wav",
+    "file": "public/remaining/complete_real_014.wav",
+    "sha256": "105e0ff35b115acb1f675fceb24a24aa1f980ba301be485c0a6349be34f1fb2e"
+  },
+  {
+    "id": "complete_real_015",
+    "speaker": "G00000008",
+    "expected": "complete",
+    "url": "https://huggingface.co/datasets/ASLP-lab/Easy-Turn-Testset/resolve/5812651dbab429b9a4fab293de7127bfb9a56650/testset/complete/real/complete_real_015.wav",
+    "file": "public/remaining/complete_real_015.wav",
+    "sha256": "ed41554030e8b9937fc120bf5e3938f1f50056a0141de7a1e0aac3413dd58d89"
+  },
+  {
+    "id": "complete_real_016",
+    "speaker": "G00000007",
+    "expected": "complete",
+    "url": "https://huggingface.co/datasets/ASLP-lab/Easy-Turn-Testset/resolve/5812651dbab429b9a4fab293de7127bfb9a56650/testset/complete/real/complete_real_016.wav",
+    "file": "public/remaining/complete_real_016.wav",
+    "sha256": "9c2bc09b13f27d4e792590d00c66bdf36bd6b63ae5e2561437d04be98741c403"
+  },
+  {
+    "id": "complete_real_017",
+    "speaker": "G00000007",
+    "expected": "complete",
+    "url": "https://huggingface.co/datasets/ASLP-lab/Easy-Turn-Testset/resolve/5812651dbab429b9a4fab293de7127bfb9a56650/testset/complete/real/complete_real_017.wav",
+    "file": "public/remaining/complete_real_017.wav",
+    "sha256": "4c7ad2d3f2aad9762d398b018e89c2f97b2070c411999f84e555d98e971d3f4c"
+  },
+  {
+    "id": "complete_real_018",
+    "speaker": "G00000007",
+    "expected": "complete",
+    "url": "https://huggingface.co/datasets/ASLP-lab/Easy-Turn-Testset/resolve/5812651dbab429b9a4fab293de7127bfb9a56650/testset/complete/real/complete_real_018.wav",
+    "file": "public/remaining/complete_real_018.wav",
+    "sha256": "f78704a790cbd9758e8540a3c2f25bab502bab7104c2547d71f23db28a4d5e4c"
+  },
+  {
+    "id": "complete_real_020",
+    "speaker": "G00000007",
+    "expected": "complete",
+    "url": "https://huggingface.co/datasets/ASLP-lab/Easy-Turn-Testset/resolve/5812651dbab429b9a4fab293de7127bfb9a56650/testset/complete/real/complete_real_020.wav",
+    "file": "public/remaining/complete_real_020.wav",
+    "sha256": "e909a0f64c94712129229bdfbafbbf7d05884f0d2fff3d6be43a8e4bfca782ff"
+  },
+  {
+    "id": "complete_real_023",
+    "speaker": "G00000007",
+    "expected": "complete",
+    "url": "https://huggingface.co/datasets/ASLP-lab/Easy-Turn-Testset/resolve/5812651dbab429b9a4fab293de7127bfb9a56650/testset/complete/real/complete_real_023.wav",
+    "file": "public/remaining/complete_real_023.wav",
+    "sha256": "2113051351cc9df2fa8226317503f6fce73b3f39660beefa10222efc2c1abb8e"
+  },
+  {
+    "id": "complete_real_024",
+    "speaker": "G00000158",
+    "expected": "complete",
+    "url": "https://huggingface.co/datasets/ASLP-lab/Easy-Turn-Testset/resolve/5812651dbab429b9a4fab293de7127bfb9a56650/testset/complete/real/complete_real_024.wav",
+    "file": "public/remaining/complete_real_024.wav",
+    "sha256": "1b0072afb0131256ff3ca8fccb37975d0b7ff379c08135b78b8060f8cdc76784"
+  },
+  {
+    "id": "complete_real_026",
+    "speaker": "G00000158",
+    "expected": "complete",
+    "url": "https://huggingface.co/datasets/ASLP-lab/Easy-Turn-Testset/resolve/5812651dbab429b9a4fab293de7127bfb9a56650/testset/complete/real/complete_real_026.wav",
+    "file": "public/remaining/complete_real_026.wav",
+    "sha256": "21f280b2e3d342aaf5685dad7519c322eff42566e3534363f4cfc77ba0f92897"
+  },
+  {
+    "id": "complete_real_029",
+    "speaker": "G00000445",
+    "expected": "complete",
+    "url": "https://huggingface.co/datasets/ASLP-lab/Easy-Turn-Testset/resolve/5812651dbab429b9a4fab293de7127bfb9a56650/testset/complete/real/complete_real_029.wav",
+    "file": "public/remaining/complete_real_029.wav",
+    "sha256": "fd89a4523e1d9967a34af7a5679de4888bd809de09e4e4b04e354ffc9448be95"
+  },
+  {
+    "id": "complete_real_031",
+    "speaker": "G00000445",
+    "expected": "complete",
+    "url": "https://huggingface.co/datasets/ASLP-lab/Easy-Turn-Testset/resolve/5812651dbab429b9a4fab293de7127bfb9a56650/testset/complete/real/complete_real_031.wav",
+    "file": "public/remaining/complete_real_031.wav",
+    "sha256": "8b7c080670347e3c8e56c25170fdd539db2e960d03a9b68bb585492b7cb90bdb"
+  },
+  {
+    "id": "complete_real_032",
+    "speaker": "G00000445",
+    "expected": "complete",
+    "url": "https://huggingface.co/datasets/ASLP-lab/Easy-Turn-Testset/resolve/5812651dbab429b9a4fab293de7127bfb9a56650/testset/complete/real/complete_real_032.wav",
+    "file": "public/remaining/complete_real_032.wav",
+    "sha256": "1d95ad8752eda7af16a8c5906166cadb20c7a69f61f758b7ebae429df700aaca"
+  },
+  {
+    "id": "complete_real_033",
+    "speaker": "G00000445",
+    "expected": "complete",
+    "url": "https://huggingface.co/datasets/ASLP-lab/Easy-Turn-Testset/resolve/5812651dbab429b9a4fab293de7127bfb9a56650/testset/complete/real/complete_real_033.wav",
+    "file": "public/remaining/complete_real_033.wav",
+    "sha256": "d30a91c9a47a1e02184371b8c67c0bc447dc079d62cc9e0e53847c08bad513b4"
+  },
+  {
+    "id": "complete_real_034",
+    "speaker": "G00000449",
+    "expected": "complete",
+    "url": "https://huggingface.co/datasets/ASLP-lab/Easy-Turn-Testset/resolve/5812651dbab429b9a4fab293de7127bfb9a56650/testset/complete/real/complete_real_034.wav",
+    "file": "public/remaining/complete_real_034.wav",
+    "sha256": "32577e8b29fd90ea7ed6cb59620625cfa402e69fdebc1a3949038d1ec67db987"
+  },
+  {
+    "id": "complete_real_035",
+    "speaker": "G00000298",
+    "expected": "complete",
+    "url": "https://huggingface.co/datasets/ASLP-lab/Easy-Turn-Testset/resolve/5812651dbab429b9a4fab293de7127bfb9a56650/testset/complete/real/complete_real_035.wav",
+    "file": "public/remaining/complete_real_035.wav",
+    "sha256": "8f58ed6831bec765fcf0f4b3c1af2c9fd7464e79974e68d9f803533a84f3d4b0"
+  },
+  {
+    "id": "complete_real_036",
+    "speaker": "G00000299",
+    "expected": "complete",
+    "url": "https://huggingface.co/datasets/ASLP-lab/Easy-Turn-Testset/resolve/5812651dbab429b9a4fab293de7127bfb9a56650/testset/complete/real/complete_real_036.wav",
+    "file": "public/remaining/complete_real_036.wav",
+    "sha256": "5752d397e4a55862ac3aa9562774672916ff7229ff3aa9fde5afb1f6b91253ea"
+  },
+  {
+    "id": "complete_real_037",
+    "speaker": "G00000299",
+    "expected": "complete",
+    "url": "https://huggingface.co/datasets/ASLP-lab/Easy-Turn-Testset/resolve/5812651dbab429b9a4fab293de7127bfb9a56650/testset/complete/real/complete_real_037.wav",
+    "file": "public/remaining/complete_real_037.wav",
+    "sha256": "64690f6f8ab89df73d4fdb7faa9f37ef0fddf2c966ae53bf772e1d57c30f0ae6"
+  },
+  {
+    "id": "complete_real_039",
+    "speaker": "G00000298",
+    "expected": "complete",
+    "url": "https://huggingface.co/datasets/ASLP-lab/Easy-Turn-Testset/resolve/5812651dbab429b9a4fab293de7127bfb9a56650/testset/complete/real/complete_real_039.wav",
+    "file": "public/remaining/complete_real_039.wav",
+    "sha256": "ac61bbd26e246d8f29a6cc99d41e255d4075d23fb048030c0007c0bc4d506a5a"
+  },
+  {
+    "id": "complete_real_040",
+    "speaker": "G00000299",
+    "expected": "complete",
+    "url": "https://huggingface.co/datasets/ASLP-lab/Easy-Turn-Testset/resolve/5812651dbab429b9a4fab293de7127bfb9a56650/testset/complete/real/complete_real_040.wav",
+    "file": "public/remaining/complete_real_040.wav",
+    "sha256": "4957cce4cca3a8aa377f0d2dada9924f8ac1a701c92e49ff2cf5dc9c94639aec"
+  },
+  {
+    "id": "complete_real_041",
+    "speaker": "G00000299",
+    "expected": "complete",
+    "url": "https://huggingface.co/datasets/ASLP-lab/Easy-Turn-Testset/resolve/5812651dbab429b9a4fab293de7127bfb9a56650/testset/complete/real/complete_real_041.wav",
+    "file": "public/remaining/complete_real_041.wav",
+    "sha256": "84a30a3aa59f65db18fe7ce8a139790ed3414118a7ea126f3aac07d62e75e266"
+  },
+  {
+    "id": "complete_real_049",
+    "speaker": "G00000299",
+    "expected": "complete",
+    "url": "https://huggingface.co/datasets/ASLP-lab/Easy-Turn-Testset/resolve/5812651dbab429b9a4fab293de7127bfb9a56650/testset/complete/real/complete_real_049.wav",
+    "file": "public/remaining/complete_real_049.wav",
+    "sha256": "d76fcfe0e26cb35490ca4dec45fb2a7e6478b6f4f348983d442d835db2588f83"
+  },
+  {
+    "id": "complete_real_052",
+    "speaker": "G00000299",
+    "expected": "complete",
+    "url": "https://huggingface.co/datasets/ASLP-lab/Easy-Turn-Testset/resolve/5812651dbab429b9a4fab293de7127bfb9a56650/testset/complete/real/complete_real_052.wav",
+    "file": "public/remaining/complete_real_052.wav",
+    "sha256": "c822cd174ca6777654633967f7c3783f761f327ce942eb5afdf99a37322e8baa"
+  },
+  {
+    "id": "complete_real_054",
+    "speaker": "G00000299",
+    "expected": "complete",
+    "url": "https://huggingface.co/datasets/ASLP-lab/Easy-Turn-Testset/resolve/5812651dbab429b9a4fab293de7127bfb9a56650/testset/complete/real/complete_real_054.wav",
+    "file": "public/remaining/complete_real_054.wav",
+    "sha256": "f4ec4103669a1dfa330fc03c02c96153d977635807c3c1a1ead8c133c09b299a"
+  },
+  {
+    "id": "complete_real_055",
+    "speaker": "G00000033",
+    "expected": "complete",
+    "url": "https://huggingface.co/datasets/ASLP-lab/Easy-Turn-Testset/resolve/5812651dbab429b9a4fab293de7127bfb9a56650/testset/complete/real/complete_real_055.wav",
+    "file": "public/remaining/complete_real_055.wav",
+    "sha256": "e70ff0fa9afa01ca8a90c39355657ab1fe1dddca1d3118355cc69ddd2d2dd217"
+  },
+  {
+    "id": "complete_real_056",
+    "speaker": "G00000034",
+    "expected": "complete",
+    "url": "https://huggingface.co/datasets/ASLP-lab/Easy-Turn-Testset/resolve/5812651dbab429b9a4fab293de7127bfb9a56650/testset/complete/real/complete_real_056.wav",
+    "file": "public/remaining/complete_real_056.wav",
+    "sha256": "d2223b10d8465cea8a8006085abd4c0be14e0966efa3c958d57d3d181823906c"
+  },
+  {
+    "id": "complete_real_058",
+    "speaker": "G00000034",
+    "expected": "complete",
+    "url": "https://huggingface.co/datasets/ASLP-lab/Easy-Turn-Testset/resolve/5812651dbab429b9a4fab293de7127bfb9a56650/testset/complete/real/complete_real_058.wav",
+    "file": "public/remaining/complete_real_058.wav",
+    "sha256": "e829f4ded6ba2dc345a4a2fb85f54eafa5d41b18c4e9a0e4079ad2c63955bf54"
+  },
+  {
+    "id": "complete_real_059",
+    "speaker": "G00000034",
+    "expected": "complete",
+    "url": "https://huggingface.co/datasets/ASLP-lab/Easy-Turn-Testset/resolve/5812651dbab429b9a4fab293de7127bfb9a56650/testset/complete/real/complete_real_059.wav",
+    "file": "public/remaining/complete_real_059.wav",
+    "sha256": "36e6b035f7ba76b9cc762a5a991ef3eb96d6acc06b162a3c4609c9e23259144d"
+  },
+  {
+    "id": "complete_real_060",
+    "speaker": "G00000034",
+    "expected": "complete",
+    "url": "https://huggingface.co/datasets/ASLP-lab/Easy-Turn-Testset/resolve/5812651dbab429b9a4fab293de7127bfb9a56650/testset/complete/real/complete_real_060.wav",
+    "file": "public/remaining/complete_real_060.wav",
+    "sha256": "a27e9813c9b97488c332b57241ab3a45a57d8dcc1552193be53effb7fd619e2e"
+  },
+  {
+    "id": "complete_real_061",
+    "speaker": "G00000407",
+    "expected": "complete",
+    "url": "https://huggingface.co/datasets/ASLP-lab/Easy-Turn-Testset/resolve/5812651dbab429b9a4fab293de7127bfb9a56650/testset/complete/real/complete_real_061.wav",
+    "file": "public/remaining/complete_real_061.wav",
+    "sha256": "e48fd2ab90634f36c7f272d6bd06402a0f9e6ab5b9116c7ededbdc05e27e47fd"
+  },
+  {
+    "id": "complete_real_062",
+    "speaker": "G00000407",
+    "expected": "complete",
+    "url": "https://huggingface.co/datasets/ASLP-lab/Easy-Turn-Testset/resolve/5812651dbab429b9a4fab293de7127bfb9a56650/testset/complete/real/complete_real_062.wav",
+    "file": "public/remaining/complete_real_062.wav",
+    "sha256": "d83aa7e93b702a4f5dac9b99a28f41e32267c9691b42c067562223e0dfa07718"
+  },
+  {
+    "id": "complete_real_063",
+    "speaker": "G00000408",
+    "expected": "complete",
+    "url": "https://huggingface.co/datasets/ASLP-lab/Easy-Turn-Testset/resolve/5812651dbab429b9a4fab293de7127bfb9a56650/testset/complete/real/complete_real_063.wav",
+    "file": "public/remaining/complete_real_063.wav",
+    "sha256": "8ca84e3935a9633bf9dc2e5b1a8a085f40255f88d18c027a16b30edf54f761a9"
+  },
+  {
+    "id": "complete_real_065",
+    "speaker": "G00000285",
+    "expected": "complete",
+    "url": "https://huggingface.co/datasets/ASLP-lab/Easy-Turn-Testset/resolve/5812651dbab429b9a4fab293de7127bfb9a56650/testset/complete/real/complete_real_065.wav",
+    "file": "public/remaining/complete_real_065.wav",
+    "sha256": "b6302856ec39fb20cedabb36d6bf416a69fb7a719ed07251702618e2df6c5c96"
+  },
+  {
+    "id": "complete_real_066",
+    "speaker": "G00000285",
+    "expected": "complete",
+    "url": "https://huggingface.co/datasets/ASLP-lab/Easy-Turn-Testset/resolve/5812651dbab429b9a4fab293de7127bfb9a56650/testset/complete/real/complete_real_066.wav",
+    "file": "public/remaining/complete_real_066.wav",
+    "sha256": "5a321178c8c974ee436a509f19999d1e03b67aae40d68b95bf7ac1d4f9db7799"
+  },
+  {
+    "id": "complete_real_067",
+    "speaker": "G00000285",
+    "expected": "complete",
+    "url": "https://huggingface.co/datasets/ASLP-lab/Easy-Turn-Testset/resolve/5812651dbab429b9a4fab293de7127bfb9a56650/testset/complete/real/complete_real_067.wav",
+    "file": "public/remaining/complete_real_067.wav",
+    "sha256": "0864a176f89314e334eaabbe0f04a4e42462b6ebf92f193f9e7ac0a507b1cf52"
+  },
+  {
+    "id": "complete_real_068",
+    "speaker": "G00000285",
+    "expected": "complete",
+    "url": "https://huggingface.co/datasets/ASLP-lab/Easy-Turn-Testset/resolve/5812651dbab429b9a4fab293de7127bfb9a56650/testset/complete/real/complete_real_068.wav",
+    "file": "public/remaining/complete_real_068.wav",
+    "sha256": "78cb143520c63d35706bbdfde716bcaff50152ecc01acbaf913583c4f1fe1a68"
+  },
+  {
+    "id": "complete_real_069",
+    "speaker": "G00000284",
+    "expected": "complete",
+    "url": "https://huggingface.co/datasets/ASLP-lab/Easy-Turn-Testset/resolve/5812651dbab429b9a4fab293de7127bfb9a56650/testset/complete/real/complete_real_069.wav",
+    "file": "public/remaining/complete_real_069.wav",
+    "sha256": "211e657681ba06e94f7179e77ce6f4741b12017b3b8a303df359b58b3858a7a7"
+  },
+  {
+    "id": "complete_real_070",
+    "speaker": "G00000284",
+    "expected": "complete",
+    "url": "https://huggingface.co/datasets/ASLP-lab/Easy-Turn-Testset/resolve/5812651dbab429b9a4fab293de7127bfb9a56650/testset/complete/real/complete_real_070.wav",
+    "file": "public/remaining/complete_real_070.wav",
+    "sha256": "e37e71a7c31d7534fd64b695b8db985660ee9605486d46e21e90ed8f6bc7d251"
+  },
+  {
+    "id": "complete_real_071",
+    "speaker": "G00000285",
+    "expected": "complete",
+    "url": "https://huggingface.co/datasets/ASLP-lab/Easy-Turn-Testset/resolve/5812651dbab429b9a4fab293de7127bfb9a56650/testset/complete/real/complete_real_071.wav",
+    "file": "public/remaining/complete_real_071.wav",
+    "sha256": "3ad48c42a7622adc87d0328e24216db27cfe74f33fafb378c94d0c63e0617b34"
+  },
+  {
+    "id": "complete_real_072",
+    "speaker": "G00000285",
+    "expected": "complete",
+    "url": "https://huggingface.co/datasets/ASLP-lab/Easy-Turn-Testset/resolve/5812651dbab429b9a4fab293de7127bfb9a56650/testset/complete/real/complete_real_072.wav",
+    "file": "public/remaining/complete_real_072.wav",
+    "sha256": "29d664ead5d859d59d3248a82dfc398226f07448c49604df0aaf757bcebf4600"
+  },
+  {
+    "id": "complete_real_073",
+    "speaker": "G00000482",
+    "expected": "complete",
+    "url": "https://huggingface.co/datasets/ASLP-lab/Easy-Turn-Testset/resolve/5812651dbab429b9a4fab293de7127bfb9a56650/testset/complete/real/complete_real_073.wav",
+    "file": "public/remaining/complete_real_073.wav",
+    "sha256": "c8fd31de63d57003d2f8810a8f2738662a36bdfe3085f126acd48cc0ac66c517"
+  },
+  {
+    "id": "complete_real_074",
+    "speaker": "G00000482",
+    "expected": "complete",
+    "url": "https://huggingface.co/datasets/ASLP-lab/Easy-Turn-Testset/resolve/5812651dbab429b9a4fab293de7127bfb9a56650/testset/complete/real/complete_real_074.wav",
+    "file": "public/remaining/complete_real_074.wav",
+    "sha256": "c25c4bdcbc8a40fbbdec56ff1773e2f5c64f60cc7ebd8ff80b497603ebe58974"
+  },
+  {
+    "id": "complete_real_077",
+    "speaker": "G00000121",
+    "expected": "complete",
+    "url": "https://huggingface.co/datasets/ASLP-lab/Easy-Turn-Testset/resolve/5812651dbab429b9a4fab293de7127bfb9a56650/testset/complete/real/complete_real_077.wav",
+    "file": "public/remaining/complete_real_077.wav",
+    "sha256": "c479806123537f6ffaff93ac3b193b8ce43603b9a3ca7845c3f8c4655ab1a8ae"
+  },
+  {
+    "id": "complete_real_080",
+    "speaker": "G00000320",
+    "expected": "complete",
+    "url": "https://huggingface.co/datasets/ASLP-lab/Easy-Turn-Testset/resolve/5812651dbab429b9a4fab293de7127bfb9a56650/testset/complete/real/complete_real_080.wav",
+    "file": "public/remaining/complete_real_080.wav",
+    "sha256": "136f52bc263b488be22a6f9be7c2985c19663085374d3c2edcab0018acc20309"
+  },
+  {
+    "id": "complete_real_084",
+    "speaker": "G00000064",
+    "expected": "complete",
+    "url": "https://huggingface.co/datasets/ASLP-lab/Easy-Turn-Testset/resolve/5812651dbab429b9a4fab293de7127bfb9a56650/testset/complete/real/complete_real_084.wav",
+    "file": "public/remaining/complete_real_084.wav",
+    "sha256": "baea10e26d1b3bead91b30d147222be0f6681dac757521d514dddfc0c4ed16d4"
+  },
+  {
+    "id": "complete_real_085",
+    "speaker": "G00000278",
+    "expected": "complete",
+    "url": "https://huggingface.co/datasets/ASLP-lab/Easy-Turn-Testset/resolve/5812651dbab429b9a4fab293de7127bfb9a56650/testset/complete/real/complete_real_085.wav",
+    "file": "public/remaining/complete_real_085.wav",
+    "sha256": "ad6e29fe49dff2fa233d44819207b97d84debee7dc537fb9e62988d75379266b"
+  },
+  {
+    "id": "complete_real_086",
+    "speaker": "G00000007",
+    "expected": "complete",
+    "url": "https://huggingface.co/datasets/ASLP-lab/Easy-Turn-Testset/resolve/5812651dbab429b9a4fab293de7127bfb9a56650/testset/complete/real/complete_real_086.wav",
+    "file": "public/remaining/complete_real_086.wav",
+    "sha256": "d54b41564142c78ae0471932062166807ebc3868b1f95d377b36ef7b716fa0c4"
+  },
+  {
+    "id": "complete_real_088",
+    "speaker": "G00000007",
+    "expected": "complete",
+    "url": "https://huggingface.co/datasets/ASLP-lab/Easy-Turn-Testset/resolve/5812651dbab429b9a4fab293de7127bfb9a56650/testset/complete/real/complete_real_088.wav",
+    "file": "public/remaining/complete_real_088.wav",
+    "sha256": "22e51a2d0a731983d4a315ecd03e3888e29a8b035642e12ac130ed5781f9b564"
+  },
+  {
+    "id": "complete_real_089",
+    "speaker": "G00000007",
+    "expected": "complete",
+    "url": "https://huggingface.co/datasets/ASLP-lab/Easy-Turn-Testset/resolve/5812651dbab429b9a4fab293de7127bfb9a56650/testset/complete/real/complete_real_089.wav",
+    "file": "public/remaining/complete_real_089.wav",
+    "sha256": "6cf315696be4085d88e71136b8ecf667061c63bc90a5a71879aac4190303b3d1"
+  },
+  {
+    "id": "complete_real_090",
+    "speaker": "G00000007",
+    "expected": "complete",
+    "url": "https://huggingface.co/datasets/ASLP-lab/Easy-Turn-Testset/resolve/5812651dbab429b9a4fab293de7127bfb9a56650/testset/complete/real/complete_real_090.wav",
+    "file": "public/remaining/complete_real_090.wav",
+    "sha256": "414a63ea5c5e6e151b56f5fa762aea68c96649cf89e3f73f0846a4a979c662fb"
+  },
+  {
+    "id": "complete_real_091",
+    "speaker": "G00000363",
+    "expected": "complete",
+    "url": "https://huggingface.co/datasets/ASLP-lab/Easy-Turn-Testset/resolve/5812651dbab429b9a4fab293de7127bfb9a56650/testset/complete/real/complete_real_091.wav",
+    "file": "public/remaining/complete_real_091.wav",
+    "sha256": "40d82244c674664efba997342731f6c2c320427516d966d718183e42d65d1c8c"
+  },
+  {
+    "id": "complete_real_092",
+    "speaker": "G00000363",
+    "expected": "complete",
+    "url": "https://huggingface.co/datasets/ASLP-lab/Easy-Turn-Testset/resolve/5812651dbab429b9a4fab293de7127bfb9a56650/testset/complete/real/complete_real_092.wav",
+    "file": "public/remaining/complete_real_092.wav",
+    "sha256": "c4867ebbf353ae623b38020cfc80ea76458efe4d9c0b3f69c24d16fb542c449f"
+  },
+  {
+    "id": "complete_real_095",
+    "speaker": "G00000414",
+    "expected": "complete",
+    "url": "https://huggingface.co/datasets/ASLP-lab/Easy-Turn-Testset/resolve/5812651dbab429b9a4fab293de7127bfb9a56650/testset/complete/real/complete_real_095.wav",
+    "file": "public/remaining/complete_real_095.wav",
+    "sha256": "ed3b43a4aafe87541c2046eca7a9de7c2d1c1ca07f4a482cf27e762f3d2cc5a4"
+  },
+  {
+    "id": "complete_real_096",
+    "speaker": "G00000695",
+    "expected": "complete",
+    "url": "https://huggingface.co/datasets/ASLP-lab/Easy-Turn-Testset/resolve/5812651dbab429b9a4fab293de7127bfb9a56650/testset/complete/real/complete_real_096.wav",
+    "file": "public/remaining/complete_real_096.wav",
+    "sha256": "9bcc3d1d59630d66bdbcaca5b427f5341da5e6468fb431422b6107cef4c00a5e"
+  },
+  {
+    "id": "complete_real_097",
+    "speaker": "G00000695",
+    "expected": "complete",
+    "url": "https://huggingface.co/datasets/ASLP-lab/Easy-Turn-Testset/resolve/5812651dbab429b9a4fab293de7127bfb9a56650/testset/complete/real/complete_real_097.wav",
+    "file": "public/remaining/complete_real_097.wav",
+    "sha256": "194ede0fb17f1ab7f75098b2db8b6fe057cad485f80f3348de62c185747c72dd"
+  },
+  {
+    "id": "complete_real_098",
+    "speaker": "G00000695",
+    "expected": "complete",
+    "url": "https://huggingface.co/datasets/ASLP-lab/Easy-Turn-Testset/resolve/5812651dbab429b9a4fab293de7127bfb9a56650/testset/complete/real/complete_real_098.wav",
+    "file": "public/remaining/complete_real_098.wav",
+    "sha256": "3b72e95fa4c831122d650c9eab139daba4adf5715c316402280c7de1feebff53"
+  },
+  {
+    "id": "complete_real_099",
+    "speaker": "G00000695",
+    "expected": "complete",
+    "url": "https://huggingface.co/datasets/ASLP-lab/Easy-Turn-Testset/resolve/5812651dbab429b9a4fab293de7127bfb9a56650/testset/complete/real/complete_real_099.wav",
+    "file": "public/remaining/complete_real_099.wav",
+    "sha256": "97646a51b78d228832b3f698b97ba8fc027a881fa8687e15df1d230e983c6fe7"
+  },
+  {
+    "id": "complete_real_101",
+    "speaker": "<NONE>",
+    "expected": "complete",
+    "url": "https://huggingface.co/datasets/ASLP-lab/Easy-Turn-Testset/resolve/5812651dbab429b9a4fab293de7127bfb9a56650/testset/complete/real/complete_real_101.wav",
+    "file": "public/remaining/complete_real_101.wav",
+    "sha256": "f2a37991a0c469a011b8361f395f5142e0b3bd062e854a23f5b54af5b29211f5"
+  },
+  {
+    "id": "complete_real_102",
+    "speaker": "<NONE>",
+    "expected": "complete",
+    "url": "https://huggingface.co/datasets/ASLP-lab/Easy-Turn-Testset/resolve/5812651dbab429b9a4fab293de7127bfb9a56650/testset/complete/real/complete_real_102.wav",
+    "file": "public/remaining/complete_real_102.wav",
+    "sha256": "861851297532958b408a2f7bc3bd3513f9e72d122bd32bd5da2116ae6bdfd0b2"
+  },
+  {
+    "id": "complete_real_104",
+    "speaker": "<NONE>",
+    "expected": "complete",
+    "url": "https://huggingface.co/datasets/ASLP-lab/Easy-Turn-Testset/resolve/5812651dbab429b9a4fab293de7127bfb9a56650/testset/complete/real/complete_real_104.wav",
+    "file": "public/remaining/complete_real_104.wav",
+    "sha256": "b978915061151fc72a3de6b07ea70f27610a6f8c151b5ccd8143654740f7178a"
+  },
+  {
+    "id": "complete_real_105",
+    "speaker": "<NONE>",
+    "expected": "complete",
+    "url": "https://huggingface.co/datasets/ASLP-lab/Easy-Turn-Testset/resolve/5812651dbab429b9a4fab293de7127bfb9a56650/testset/complete/real/complete_real_105.wav",
+    "file": "public/remaining/complete_real_105.wav",
+    "sha256": "2212bcad279d2279c37b18ad20ada2365a7478efbdbfe3784fe2b86172a54c57"
+  },
+  {
+    "id": "complete_real_107",
+    "speaker": "<NONE>",
+    "expected": "complete",
+    "url": "https://huggingface.co/datasets/ASLP-lab/Easy-Turn-Testset/resolve/5812651dbab429b9a4fab293de7127bfb9a56650/testset/complete/real/complete_real_107.wav",
+    "file": "public/remaining/complete_real_107.wav",
+    "sha256": "de655866cbefd2a48778daed38f9b38d4b0c197241a7bc0b83cbdf13394958ff"
+  },
+  {
+    "id": "complete_real_109",
+    "speaker": "<NONE>",
+    "expected": "complete",
+    "url": "https://huggingface.co/datasets/ASLP-lab/Easy-Turn-Testset/resolve/5812651dbab429b9a4fab293de7127bfb9a56650/testset/complete/real/complete_real_109.wav",
+    "file": "public/remaining/complete_real_109.wav",
+    "sha256": "cfda534690aafe7625ee4a8f6412b8348d9792ffdde1912c3c3172cdc5bbcf1e"
+  },
+  {
+    "id": "complete_real_111",
+    "speaker": "<NONE>",
+    "expected": "complete",
+    "url": "https://huggingface.co/datasets/ASLP-lab/Easy-Turn-Testset/resolve/5812651dbab429b9a4fab293de7127bfb9a56650/testset/complete/real/complete_real_111.wav",
+    "file": "public/remaining/complete_real_111.wav",
+    "sha256": "d346951645cb11a7f0183329a47f84ff18b265ef767f3d6371983e3b0aa267ae"
+  },
+  {
+    "id": "complete_real_113",
+    "speaker": "<NONE>",
+    "expected": "complete",
+    "url": "https://huggingface.co/datasets/ASLP-lab/Easy-Turn-Testset/resolve/5812651dbab429b9a4fab293de7127bfb9a56650/testset/complete/real/complete_real_113.wav",
+    "file": "public/remaining/complete_real_113.wav",
+    "sha256": "97dc4d084688c78b77420aac0ad3ffc72d21f093287071f8f9feda0a5e64b02b"
+  },
+  {
+    "id": "complete_real_114",
+    "speaker": "<NONE>",
+    "expected": "complete",
+    "url": "https://huggingface.co/datasets/ASLP-lab/Easy-Turn-Testset/resolve/5812651dbab429b9a4fab293de7127bfb9a56650/testset/complete/real/complete_real_114.wav",
+    "file": "public/remaining/complete_real_114.wav",
+    "sha256": "3ce6793295607f025fe3096694eb49a97dbe684001d52838c250ffaf235d814a"
+  },
+  {
+    "id": "complete_real_115",
+    "speaker": "<NONE>",
+    "expected": "complete",
+    "url": "https://huggingface.co/datasets/ASLP-lab/Easy-Turn-Testset/resolve/5812651dbab429b9a4fab293de7127bfb9a56650/testset/complete/real/complete_real_115.wav",
+    "file": "public/remaining/complete_real_115.wav",
+    "sha256": "6a895b822f2f50c92a6cdf39ddf4b4bdce49061ab27f735c4cc512b2d6df39ee"
+  },
+  {
+    "id": "complete_real_116",
+    "speaker": "<NONE>",
+    "expected": "complete",
+    "url": "https://huggingface.co/datasets/ASLP-lab/Easy-Turn-Testset/resolve/5812651dbab429b9a4fab293de7127bfb9a56650/testset/complete/real/complete_real_116.wav",
+    "file": "public/remaining/complete_real_116.wav",
+    "sha256": "04848289667eb9dc1c8b6e924465909b6bddcbee85add5d414a0e396b6ab03d3"
+  },
+  {
+    "id": "complete_real_117",
+    "speaker": "<NONE>",
+    "expected": "complete",
+    "url": "https://huggingface.co/datasets/ASLP-lab/Easy-Turn-Testset/resolve/5812651dbab429b9a4fab293de7127bfb9a56650/testset/complete/real/complete_real_117.wav",
+    "file": "public/remaining/complete_real_117.wav",
+    "sha256": "2e018fab271e2f8073e9eeb27a4b905ad87e1053a2e0583bee7a3e3d2e2f07e5"
+  },
+  {
+    "id": "complete_real_119",
+    "speaker": "<NONE>",
+    "expected": "complete",
+    "url": "https://huggingface.co/datasets/ASLP-lab/Easy-Turn-Testset/resolve/5812651dbab429b9a4fab293de7127bfb9a56650/testset/complete/real/complete_real_119.wav",
+    "file": "public/remaining/complete_real_119.wav",
+    "sha256": "ac69586558f4fe496d1d77cef2ee0f8c62676ba8aca58e22a5a6c8fed453ce09"
+  },
+  {
+    "id": "complete_real_120",
+    "speaker": "<NONE>",
+    "expected": "complete",
+    "url": "https://huggingface.co/datasets/ASLP-lab/Easy-Turn-Testset/resolve/5812651dbab429b9a4fab293de7127bfb9a56650/testset/complete/real/complete_real_120.wav",
+    "file": "public/remaining/complete_real_120.wav",
+    "sha256": "afc018370ea7f1bafd4624b6192966690090492ce8d3eec23796c03af682091d"
+  },
+  {
+    "id": "complete_real_122",
+    "speaker": "<NONE>",
+    "expected": "complete",
+    "url": "https://huggingface.co/datasets/ASLP-lab/Easy-Turn-Testset/resolve/5812651dbab429b9a4fab293de7127bfb9a56650/testset/complete/real/complete_real_122.wav",
+    "file": "public/remaining/complete_real_122.wav",
+    "sha256": "c83e99277b37f7c9337488df381c1e20b5d7157d6752408b16e25a992b0878b6"
+  },
+  {
+    "id": "complete_real_123",
+    "speaker": "<NONE>",
+    "expected": "complete",
+    "url": "https://huggingface.co/datasets/ASLP-lab/Easy-Turn-Testset/resolve/5812651dbab429b9a4fab293de7127bfb9a56650/testset/complete/real/complete_real_123.wav",
+    "file": "public/remaining/complete_real_123.wav",
+    "sha256": "56549f90b846b153b0b867b1ce1b22aa0719a4fe10297cb87710c9973fbefb02"
+  },
+  {
+    "id": "complete_real_124",
+    "speaker": "<NONE>",
+    "expected": "complete",
+    "url": "https://huggingface.co/datasets/ASLP-lab/Easy-Turn-Testset/resolve/5812651dbab429b9a4fab293de7127bfb9a56650/testset/complete/real/complete_real_124.wav",
+    "file": "public/remaining/complete_real_124.wav",
+    "sha256": "9e345d13fb97e19e24e8ff49aa4732e45d343d72be5f110dd69649bdedd474cc"
+  },
+  {
+    "id": "complete_real_125",
+    "speaker": "<NONE>",
+    "expected": "complete",
+    "url": "https://huggingface.co/datasets/ASLP-lab/Easy-Turn-Testset/resolve/5812651dbab429b9a4fab293de7127bfb9a56650/testset/complete/real/complete_real_125.wav",
+    "file": "public/remaining/complete_real_125.wav",
+    "sha256": "cf1df9a926472dd3c92a5369b4c2c0e3a1aebf01703b10f4b500c099bba84d46"
+  },
+  {
+    "id": "complete_real_128",
+    "speaker": "<NONE>",
+    "expected": "complete",
+    "url": "https://huggingface.co/datasets/ASLP-lab/Easy-Turn-Testset/resolve/5812651dbab429b9a4fab293de7127bfb9a56650/testset/complete/real/complete_real_128.wav",
+    "file": "public/remaining/complete_real_128.wav",
+    "sha256": "82cea838d8bf89871e416a5db186ab57efde2361585428ea9efefc12d32a9822"
+  },
+  {
+    "id": "complete_real_129",
+    "speaker": "<NONE>",
+    "expected": "complete",
+    "url": "https://huggingface.co/datasets/ASLP-lab/Easy-Turn-Testset/resolve/5812651dbab429b9a4fab293de7127bfb9a56650/testset/complete/real/complete_real_129.wav",
+    "file": "public/remaining/complete_real_129.wav",
+    "sha256": "e677d3871ef56033ed4394a2bd3171fd6ade7497614ca55ba1d9fa10dda274e4"
+  },
+  {
+    "id": "complete_real_130",
+    "speaker": "<NONE>",
+    "expected": "complete",
+    "url": "https://huggingface.co/datasets/ASLP-lab/Easy-Turn-Testset/resolve/5812651dbab429b9a4fab293de7127bfb9a56650/testset/complete/real/complete_real_130.wav",
+    "file": "public/remaining/complete_real_130.wav",
+    "sha256": "7a10c8de753e03e58f0ce0e45e2ba84e81c0ebf6731ad4401d1ff8a714ce019b"
+  },
+  {
+    "id": "complete_real_131",
+    "speaker": "<NONE>",
+    "expected": "complete",
+    "url": "https://huggingface.co/datasets/ASLP-lab/Easy-Turn-Testset/resolve/5812651dbab429b9a4fab293de7127bfb9a56650/testset/complete/real/complete_real_131.wav",
+    "file": "public/remaining/complete_real_131.wav",
+    "sha256": "bcfa8879fd5a16c212e0ce437f4efb7c7a7ced6b41fe38a889255abd8aae5160"
+  },
+  {
+    "id": "complete_real_132",
+    "speaker": "<NONE>",
+    "expected": "complete",
+    "url": "https://huggingface.co/datasets/ASLP-lab/Easy-Turn-Testset/resolve/5812651dbab429b9a4fab293de7127bfb9a56650/testset/complete/real/complete_real_132.wav",
+    "file": "public/remaining/complete_real_132.wav",
+    "sha256": "f1558e3c4d5b1a916481965be226b5359d00d018f90e1ac562b2ea17a64423b5"
+  },
+  {
+    "id": "complete_real_133",
+    "speaker": "<NONE>",
+    "expected": "complete",
+    "url": "https://huggingface.co/datasets/ASLP-lab/Easy-Turn-Testset/resolve/5812651dbab429b9a4fab293de7127bfb9a56650/testset/complete/real/complete_real_133.wav",
+    "file": "public/remaining/complete_real_133.wav",
+    "sha256": "1093d626f65c82571f863f0b50db66f19b4c81a7a4f5fabe6a8387ffdadb3c4a"
+  },
+  {
+    "id": "complete_real_136",
+    "speaker": "<NONE>",
+    "expected": "complete",
+    "url": "https://huggingface.co/datasets/ASLP-lab/Easy-Turn-Testset/resolve/5812651dbab429b9a4fab293de7127bfb9a56650/testset/complete/real/complete_real_136.wav",
+    "file": "public/remaining/complete_real_136.wav",
+    "sha256": "34605ec50880ee9baa208b0f3218abef4ecf7b06a883fce780733776933d7b50"
+  },
+  {
+    "id": "complete_real_137",
+    "speaker": "<NONE>",
+    "expected": "complete",
+    "url": "https://huggingface.co/datasets/ASLP-lab/Easy-Turn-Testset/resolve/5812651dbab429b9a4fab293de7127bfb9a56650/testset/complete/real/complete_real_137.wav",
+    "file": "public/remaining/complete_real_137.wav",
+    "sha256": "8784df929925d2940640cec31809a099e6a2bd9b3e36d651ba25c2e8d24a499f"
+  },
+  {
+    "id": "complete_real_139",
+    "speaker": "<NONE>",
+    "expected": "complete",
+    "url": "https://huggingface.co/datasets/ASLP-lab/Easy-Turn-Testset/resolve/5812651dbab429b9a4fab293de7127bfb9a56650/testset/complete/real/complete_real_139.wav",
+    "file": "public/remaining/complete_real_139.wav",
+    "sha256": "2d8a29cdebefc501ca19d1ad10009614bd8c802478927ec668d3e296b0523635"
+  },
+  {
+    "id": "complete_real_141",
+    "speaker": "<NONE>",
+    "expected": "complete",
+    "url": "https://huggingface.co/datasets/ASLP-lab/Easy-Turn-Testset/resolve/5812651dbab429b9a4fab293de7127bfb9a56650/testset/complete/real/complete_real_141.wav",
+    "file": "public/remaining/complete_real_141.wav",
+    "sha256": "48709bbb69b3253450d4c82aff7c7c5075d29e7a0987cfe3bfa6fb4e272fad96"
+  },
+  {
+    "id": "complete_real_142",
+    "speaker": "<NONE>",
+    "expected": "complete",
+    "url": "https://huggingface.co/datasets/ASLP-lab/Easy-Turn-Testset/resolve/5812651dbab429b9a4fab293de7127bfb9a56650/testset/complete/real/complete_real_142.wav",
+    "file": "public/remaining/complete_real_142.wav",
+    "sha256": "2a15743b7528fe62ba463a8f22617f95d56171532c4f37193e903cb9e4e3212b"
+  },
+  {
+    "id": "complete_real_143",
+    "speaker": "<NONE>",
+    "expected": "complete",
+    "url": "https://huggingface.co/datasets/ASLP-lab/Easy-Turn-Testset/resolve/5812651dbab429b9a4fab293de7127bfb9a56650/testset/complete/real/complete_real_143.wav",
+    "file": "public/remaining/complete_real_143.wav",
+    "sha256": "bbcb6de8fb36a7f7ff04607ae5267e8acad58d62c5492c494e43098cd011f565"
+  },
+  {
+    "id": "complete_real_144",
+    "speaker": "<NONE>",
+    "expected": "complete",
+    "url": "https://huggingface.co/datasets/ASLP-lab/Easy-Turn-Testset/resolve/5812651dbab429b9a4fab293de7127bfb9a56650/testset/complete/real/complete_real_144.wav",
+    "file": "public/remaining/complete_real_144.wav",
+    "sha256": "03ba3d112380d57915b8a368dabed986dfe1c4a98db298f045d0e002bd7a0a73"
+  },
+  {
+    "id": "complete_real_145",
+    "speaker": "<NONE>",
+    "expected": "complete",
+    "url": "https://huggingface.co/datasets/ASLP-lab/Easy-Turn-Testset/resolve/5812651dbab429b9a4fab293de7127bfb9a56650/testset/complete/real/complete_real_145.wav",
+    "file": "public/remaining/complete_real_145.wav",
+    "sha256": "bd466ebaa6518d3667a444359b222e232cd85e86f7de849a6e9111345d914772"
+  },
+  {
+    "id": "complete_real_146",
+    "speaker": "<NONE>",
+    "expected": "complete",
+    "url": "https://huggingface.co/datasets/ASLP-lab/Easy-Turn-Testset/resolve/5812651dbab429b9a4fab293de7127bfb9a56650/testset/complete/real/complete_real_146.wav",
+    "file": "public/remaining/complete_real_146.wav",
+    "sha256": "78043e9a697626bb59d3f8f902a60b91b053d0a1be27488f4eb4e74a8f08edce"
+  },
+  {
+    "id": "complete_real_148",
+    "speaker": "<NONE>",
+    "expected": "complete",
+    "url": "https://huggingface.co/datasets/ASLP-lab/Easy-Turn-Testset/resolve/5812651dbab429b9a4fab293de7127bfb9a56650/testset/complete/real/complete_real_148.wav",
+    "file": "public/remaining/complete_real_148.wav",
+    "sha256": "38248b21bd335fa0268e00c23812e88ae92c60fc71a49ccbfdb02c58f3147268"
+  },
+  {
+    "id": "complete_real_149",
+    "speaker": "<NONE>",
+    "expected": "complete",
+    "url": "https://huggingface.co/datasets/ASLP-lab/Easy-Turn-Testset/resolve/5812651dbab429b9a4fab293de7127bfb9a56650/testset/complete/real/complete_real_149.wav",
+    "file": "public/remaining/complete_real_149.wav",
+    "sha256": "83bf7a71ad88db2a0559b48a5d95e0d686b29335e6c61097fd242256e03282d4"
+  },
+  {
+    "id": "complete_real_150",
+    "speaker": "<NONE>",
+    "expected": "complete",
+    "url": "https://huggingface.co/datasets/ASLP-lab/Easy-Turn-Testset/resolve/5812651dbab429b9a4fab293de7127bfb9a56650/testset/complete/real/complete_real_150.wav",
+    "file": "public/remaining/complete_real_150.wav",
+    "sha256": "eb3b12ba5f065eaa06bb25e43972d4278165bc61d74b099763e290efb0a7b533"
+  },
+  {
+    "id": "incomplete_real_001",
+    "speaker": "G00000008",
+    "expected": "incomplete",
+    "url": "https://huggingface.co/datasets/ASLP-lab/Easy-Turn-Testset/resolve/5812651dbab429b9a4fab293de7127bfb9a56650/testset/incomplete/real/incomplete_real_001.wav",
+    "file": "public/remaining/incomplete_real_001.wav",
+    "sha256": "625e5ed716642e8fe155b7beb43e8f10c4b9e1a710df2d6abcfd66444a9fe372"
+  },
+  {
+    "id": "incomplete_real_002",
+    "speaker": "G00000007",
+    "expected": "incomplete",
+    "url": "https://huggingface.co/datasets/ASLP-lab/Easy-Turn-Testset/resolve/5812651dbab429b9a4fab293de7127bfb9a56650/testset/incomplete/real/incomplete_real_002.wav",
+    "file": "public/remaining/incomplete_real_002.wav",
+    "sha256": "cec40c53e1f4fd16a97b066bc2e7c0f87439a86b4cf2b2d0476e74a00b80a68d"
+  },
+  {
+    "id": "incomplete_real_003",
+    "speaker": "G00000007",
+    "expected": "incomplete",
+    "url": "https://huggingface.co/datasets/ASLP-lab/Easy-Turn-Testset/resolve/5812651dbab429b9a4fab293de7127bfb9a56650/testset/incomplete/real/incomplete_real_003.wav",
+    "file": "public/remaining/incomplete_real_003.wav",
+    "sha256": "ce05345380fb50e64983d4bf4d0a30d98d3552579167d018fec22301fd725872"
+  },
+  {
+    "id": "incomplete_real_004",
+    "speaker": "G00000007",
+    "expected": "incomplete",
+    "url": "https://huggingface.co/datasets/ASLP-lab/Easy-Turn-Testset/resolve/5812651dbab429b9a4fab293de7127bfb9a56650/testset/incomplete/real/incomplete_real_004.wav",
+    "file": "public/remaining/incomplete_real_004.wav",
+    "sha256": "1810620fdbaf7598e829a7091d5020318f9494dffbba38b33de992a565fcba3d"
+  },
+  {
+    "id": "incomplete_real_006",
+    "speaker": "G00000007",
+    "expected": "incomplete",
+    "url": "https://huggingface.co/datasets/ASLP-lab/Easy-Turn-Testset/resolve/5812651dbab429b9a4fab293de7127bfb9a56650/testset/incomplete/real/incomplete_real_006.wav",
+    "file": "public/remaining/incomplete_real_006.wav",
+    "sha256": "f2d5507f9a86e4dc9a1bc2741adf105a10b7a94edd8c7ad6c52e8cf633b6da4b"
+  },
+  {
+    "id": "incomplete_real_007",
+    "speaker": "G00000007",
+    "expected": "incomplete",
+    "url": "https://huggingface.co/datasets/ASLP-lab/Easy-Turn-Testset/resolve/5812651dbab429b9a4fab293de7127bfb9a56650/testset/incomplete/real/incomplete_real_007.wav",
+    "file": "public/remaining/incomplete_real_007.wav",
+    "sha256": "861a02861f2feded921c25db3181e525b3a84329903a80c6938f2395b2efc7cc"
+  },
+  {
+    "id": "incomplete_real_008",
+    "speaker": "G00000008",
+    "expected": "incomplete",
+    "url": "https://huggingface.co/datasets/ASLP-lab/Easy-Turn-Testset/resolve/5812651dbab429b9a4fab293de7127bfb9a56650/testset/incomplete/real/incomplete_real_008.wav",
+    "file": "public/remaining/incomplete_real_008.wav",
+    "sha256": "a677739d9a9e219ed62d731511d1afcb58afad33933b230837e9a55f931e00a4"
+  },
+  {
+    "id": "incomplete_real_009",
+    "speaker": "G00000008",
+    "expected": "incomplete",
+    "url": "https://huggingface.co/datasets/ASLP-lab/Easy-Turn-Testset/resolve/5812651dbab429b9a4fab293de7127bfb9a56650/testset/incomplete/real/incomplete_real_009.wav",
+    "file": "public/remaining/incomplete_real_009.wav",
+    "sha256": "6a57d8f3e2e615422620eb5b283a9aaa0e768f00f8d0fbe70cd6d22099d769a2"
+  },
+  {
+    "id": "incomplete_real_013",
+    "speaker": "G00000007",
+    "expected": "incomplete",
+    "url": "https://huggingface.co/datasets/ASLP-lab/Easy-Turn-Testset/resolve/5812651dbab429b9a4fab293de7127bfb9a56650/testset/incomplete/real/incomplete_real_013.wav",
+    "file": "public/remaining/incomplete_real_013.wav",
+    "sha256": "06fbbaf7c54ed50e6c40ee9f91bd3c6dd663259560f4dc9b65248dceaf6b8d73"
+  },
+  {
+    "id": "incomplete_real_016",
+    "speaker": "G00000007",
+    "expected": "incomplete",
+    "url": "https://huggingface.co/datasets/ASLP-lab/Easy-Turn-Testset/resolve/5812651dbab429b9a4fab293de7127bfb9a56650/testset/incomplete/real/incomplete_real_016.wav",
+    "file": "public/remaining/incomplete_real_016.wav",
+    "sha256": "cb606eb9d0d45109efdab6effd4d80c2917e640ec29b1fcf35ae947b8a3e6960"
+  },
+  {
+    "id": "incomplete_real_018",
+    "speaker": "G00000007",
+    "expected": "incomplete",
+    "url": "https://huggingface.co/datasets/ASLP-lab/Easy-Turn-Testset/resolve/5812651dbab429b9a4fab293de7127bfb9a56650/testset/incomplete/real/incomplete_real_018.wav",
+    "file": "public/remaining/incomplete_real_018.wav",
+    "sha256": "0fc77b5e11218b57d89db50dc1c67f91a48edadf5ce016fc322f96d1002ad4f4"
+  },
+  {
+    "id": "incomplete_real_019",
+    "speaker": "G00000007",
+    "expected": "incomplete",
+    "url": "https://huggingface.co/datasets/ASLP-lab/Easy-Turn-Testset/resolve/5812651dbab429b9a4fab293de7127bfb9a56650/testset/incomplete/real/incomplete_real_019.wav",
+    "file": "public/remaining/incomplete_real_019.wav",
+    "sha256": "546aeb941a68007812e22ed66c7a2b7ed72887b91bdb609d1fa8e9d0e2589c49"
+  },
+  {
+    "id": "incomplete_real_021",
+    "speaker": "G00000008",
+    "expected": "incomplete",
+    "url": "https://huggingface.co/datasets/ASLP-lab/Easy-Turn-Testset/resolve/5812651dbab429b9a4fab293de7127bfb9a56650/testset/incomplete/real/incomplete_real_021.wav",
+    "file": "public/remaining/incomplete_real_021.wav",
+    "sha256": "8095dea9984818933266dbdace4b0b2dc36749ad16163ed6158d5c9cb644b52c"
+  },
+  {
+    "id": "incomplete_real_022",
+    "speaker": "G00000007",
+    "expected": "incomplete",
+    "url": "https://huggingface.co/datasets/ASLP-lab/Easy-Turn-Testset/resolve/5812651dbab429b9a4fab293de7127bfb9a56650/testset/incomplete/real/incomplete_real_022.wav",
+    "file": "public/remaining/incomplete_real_022.wav",
+    "sha256": "21ab91e19ae4c3e974f24124a7341b5d4e2f588d0b9f75e36db7b42b63fd578b"
+  },
+  {
+    "id": "incomplete_real_023",
+    "speaker": "G00000008",
+    "expected": "incomplete",
+    "url": "https://huggingface.co/datasets/ASLP-lab/Easy-Turn-Testset/resolve/5812651dbab429b9a4fab293de7127bfb9a56650/testset/incomplete/real/incomplete_real_023.wav",
+    "file": "public/remaining/incomplete_real_023.wav",
+    "sha256": "42bec0b64246b110001118b2acf09af7eb11d2aa16208d1a07ac10787260e844"
+  },
+  {
+    "id": "incomplete_real_024",
+    "speaker": "G00000007",
+    "expected": "incomplete",
+    "url": "https://huggingface.co/datasets/ASLP-lab/Easy-Turn-Testset/resolve/5812651dbab429b9a4fab293de7127bfb9a56650/testset/incomplete/real/incomplete_real_024.wav",
+    "file": "public/remaining/incomplete_real_024.wav",
+    "sha256": "b7bfb744f426d88699dc08a223e7d00d7f6c790ee2fb9971e7e60efd069638bb"
+  },
+  {
+    "id": "incomplete_real_025",
+    "speaker": "G00000008",
+    "expected": "incomplete",
+    "url": "https://huggingface.co/datasets/ASLP-lab/Easy-Turn-Testset/resolve/5812651dbab429b9a4fab293de7127bfb9a56650/testset/incomplete/real/incomplete_real_025.wav",
+    "file": "public/remaining/incomplete_real_025.wav",
+    "sha256": "85e1e9b3e919f8feb077a9844c1208b3c2a2607aa86cd382223853d7c3cf091c"
+  },
+  {
+    "id": "incomplete_real_026",
+    "speaker": "G00000008",
+    "expected": "incomplete",
+    "url": "https://huggingface.co/datasets/ASLP-lab/Easy-Turn-Testset/resolve/5812651dbab429b9a4fab293de7127bfb9a56650/testset/incomplete/real/incomplete_real_026.wav",
+    "file": "public/remaining/incomplete_real_026.wav",
+    "sha256": "d1e97600d29893b4562e29388b3ba13fecf738339dd2e955da7777e7e1f5a8f9"
+  },
+  {
+    "id": "incomplete_real_027",
+    "speaker": "G00000008",
+    "expected": "incomplete",
+    "url": "https://huggingface.co/datasets/ASLP-lab/Easy-Turn-Testset/resolve/5812651dbab429b9a4fab293de7127bfb9a56650/testset/incomplete/real/incomplete_real_027.wav",
+    "file": "public/remaining/incomplete_real_027.wav",
+    "sha256": "42819ffab84c734996d98532da6ceb26b611b1bf50527bd9749f66cc16dc6e20"
+  },
+  {
+    "id": "incomplete_real_028",
+    "speaker": "G00000007",
+    "expected": "incomplete",
+    "url": "https://huggingface.co/datasets/ASLP-lab/Easy-Turn-Testset/resolve/5812651dbab429b9a4fab293de7127bfb9a56650/testset/incomplete/real/incomplete_real_028.wav",
+    "file": "public/remaining/incomplete_real_028.wav",
+    "sha256": "c1c0f115c3cb48f5bb85ec223ca1d1f0b8fe3df3c917ac70c0087c93a08a35bf"
+  },
+  {
+    "id": "incomplete_real_029",
+    "speaker": "G00000007",
+    "expected": "incomplete",
+    "url": "https://huggingface.co/datasets/ASLP-lab/Easy-Turn-Testset/resolve/5812651dbab429b9a4fab293de7127bfb9a56650/testset/incomplete/real/incomplete_real_029.wav",
+    "file": "public/remaining/incomplete_real_029.wav",
+    "sha256": "70b25c3c1f7597626c17ba654626b8ef8fb132cbeb38f757f888a09bc9b890fd"
+  },
+  {
+    "id": "incomplete_real_030",
+    "speaker": "G00000007",
+    "expected": "incomplete",
+    "url": "https://huggingface.co/datasets/ASLP-lab/Easy-Turn-Testset/resolve/5812651dbab429b9a4fab293de7127bfb9a56650/testset/incomplete/real/incomplete_real_030.wav",
+    "file": "public/remaining/incomplete_real_030.wav",
+    "sha256": "4d44edb83a0e9ad778ec2eec8907020b10e0da6c64a6f5d0cb58713b2f5793f9"
+  },
+  {
+    "id": "incomplete_real_031",
+    "speaker": "G00000008",
+    "expected": "incomplete",
+    "url": "https://huggingface.co/datasets/ASLP-lab/Easy-Turn-Testset/resolve/5812651dbab429b9a4fab293de7127bfb9a56650/testset/incomplete/real/incomplete_real_031.wav",
+    "file": "public/remaining/incomplete_real_031.wav",
+    "sha256": "9b159042dd988493f2a80e83d0237c2cc903db3c59f0b9122250aad0202e8391"
+  },
+  {
+    "id": "incomplete_real_033",
+    "speaker": "G00000363",
+    "expected": "incomplete",
+    "url": "https://huggingface.co/datasets/ASLP-lab/Easy-Turn-Testset/resolve/5812651dbab429b9a4fab293de7127bfb9a56650/testset/incomplete/real/incomplete_real_033.wav",
+    "file": "public/remaining/incomplete_real_033.wav",
+    "sha256": "9b133f3bdb316951446f8067a8a9397a6380ff90c23b1840ebfd83b6f9342b6a"
+  },
+  {
+    "id": "incomplete_real_034",
+    "speaker": "G00000363",
+    "expected": "incomplete",
+    "url": "https://huggingface.co/datasets/ASLP-lab/Easy-Turn-Testset/resolve/5812651dbab429b9a4fab293de7127bfb9a56650/testset/incomplete/real/incomplete_real_034.wav",
+    "file": "public/remaining/incomplete_real_034.wav",
+    "sha256": "761147a25788016638475e86b9f8c6917d86c57376abf318757285b035ceaca1"
+  },
+  {
+    "id": "incomplete_real_035",
+    "speaker": "G00000363",
+    "expected": "incomplete",
+    "url": "https://huggingface.co/datasets/ASLP-lab/Easy-Turn-Testset/resolve/5812651dbab429b9a4fab293de7127bfb9a56650/testset/incomplete/real/incomplete_real_035.wav",
+    "file": "public/remaining/incomplete_real_035.wav",
+    "sha256": "a84b133af4922ef9c5591a0d86d7f7cfe8ab9512ec8bc13bc784e6e28fc62056"
+  },
+  {
+    "id": "incomplete_real_036",
+    "speaker": "G00000363",
+    "expected": "incomplete",
+    "url": "https://huggingface.co/datasets/ASLP-lab/Easy-Turn-Testset/resolve/5812651dbab429b9a4fab293de7127bfb9a56650/testset/incomplete/real/incomplete_real_036.wav",
+    "file": "public/remaining/incomplete_real_036.wav",
+    "sha256": "ccddbdf7e116d892a6f6b8ba5a4ea497b7b851046eb62166e7810cdf90c41660"
+  },
+  {
+    "id": "incomplete_real_039",
+    "speaker": "G00000363",
+    "expected": "incomplete",
+    "url": "https://huggingface.co/datasets/ASLP-lab/Easy-Turn-Testset/resolve/5812651dbab429b9a4fab293de7127bfb9a56650/testset/incomplete/real/incomplete_real_039.wav",
+    "file": "public/remaining/incomplete_real_039.wav",
+    "sha256": "d24936643be7cd7ccd77c971a1e93bd06230458cfe2d79bbbc90862584776cb9"
+  },
+  {
+    "id": "incomplete_real_043",
+    "speaker": "G00000363",
+    "expected": "incomplete",
+    "url": "https://huggingface.co/datasets/ASLP-lab/Easy-Turn-Testset/resolve/5812651dbab429b9a4fab293de7127bfb9a56650/testset/incomplete/real/incomplete_real_043.wav",
+    "file": "public/remaining/incomplete_real_043.wav",
+    "sha256": "9e4a73396400ed264048f95cf87bd257393abae1292a37e8b72d80f849da506e"
+  },
+  {
+    "id": "incomplete_real_044",
+    "speaker": "G00000363",
+    "expected": "incomplete",
+    "url": "https://huggingface.co/datasets/ASLP-lab/Easy-Turn-Testset/resolve/5812651dbab429b9a4fab293de7127bfb9a56650/testset/incomplete/real/incomplete_real_044.wav",
+    "file": "public/remaining/incomplete_real_044.wav",
+    "sha256": "2f533ab8c6f6d6b90636eed01d65b9e891972e50def542f682057bbd220c577f"
+  },
+  {
+    "id": "incomplete_real_047",
+    "speaker": "G00000646",
+    "expected": "incomplete",
+    "url": "https://huggingface.co/datasets/ASLP-lab/Easy-Turn-Testset/resolve/5812651dbab429b9a4fab293de7127bfb9a56650/testset/incomplete/real/incomplete_real_047.wav",
+    "file": "public/remaining/incomplete_real_047.wav",
+    "sha256": "f780ebecd52f1fcb76f53f2217926d9d9e6d824c68ae51c70d91fd6e1e9fd082"
+  },
+  {
+    "id": "incomplete_real_049",
+    "speaker": "G00000646",
+    "expected": "incomplete",
+    "url": "https://huggingface.co/datasets/ASLP-lab/Easy-Turn-Testset/resolve/5812651dbab429b9a4fab293de7127bfb9a56650/testset/incomplete/real/incomplete_real_049.wav",
+    "file": "public/remaining/incomplete_real_049.wav",
+    "sha256": "18f427c50959970496e0410f033553e2ca9c0cad1bac8fdcdb05587f5e280272"
+  },
+  {
+    "id": "incomplete_real_054",
+    "speaker": "G00000645",
+    "expected": "incomplete",
+    "url": "https://huggingface.co/datasets/ASLP-lab/Easy-Turn-Testset/resolve/5812651dbab429b9a4fab293de7127bfb9a56650/testset/incomplete/real/incomplete_real_054.wav",
+    "file": "public/remaining/incomplete_real_054.wav",
+    "sha256": "b7be7703d775c3b291d13cf7369fff43eaaa85dcbd20aaf7ca1f43f9989938d6"
+  },
+  {
+    "id": "incomplete_real_057",
+    "speaker": "G00000645",
+    "expected": "incomplete",
+    "url": "https://huggingface.co/datasets/ASLP-lab/Easy-Turn-Testset/resolve/5812651dbab429b9a4fab293de7127bfb9a56650/testset/incomplete/real/incomplete_real_057.wav",
+    "file": "public/remaining/incomplete_real_057.wav",
+    "sha256": "3f7164cada80d517ffd5c14ac5a8c1e30832641780cf3bfa88044f5f972a8434"
+  },
+  {
+    "id": "incomplete_real_058",
+    "speaker": "G00000646",
+    "expected": "incomplete",
+    "url": "https://huggingface.co/datasets/ASLP-lab/Easy-Turn-Testset/resolve/5812651dbab429b9a4fab293de7127bfb9a56650/testset/incomplete/real/incomplete_real_058.wav",
+    "file": "public/remaining/incomplete_real_058.wav",
+    "sha256": "0369b539af0a96f5f499e66e48fa39905a997ca80552a949c1311542eefb5f6a"
+  },
+  {
+    "id": "incomplete_real_059",
+    "speaker": "G00000645",
+    "expected": "incomplete",
+    "url": "https://huggingface.co/datasets/ASLP-lab/Easy-Turn-Testset/resolve/5812651dbab429b9a4fab293de7127bfb9a56650/testset/incomplete/real/incomplete_real_059.wav",
+    "file": "public/remaining/incomplete_real_059.wav",
+    "sha256": "aea990a4eb31c430a2a50bb91bf757df1f9f8f0ea12aaa1307cca7b4bd21cca3"
+  },
+  {
+    "id": "incomplete_real_061",
+    "speaker": "G00000646",
+    "expected": "incomplete",
+    "url": "https://huggingface.co/datasets/ASLP-lab/Easy-Turn-Testset/resolve/5812651dbab429b9a4fab293de7127bfb9a56650/testset/incomplete/real/incomplete_real_061.wav",
+    "file": "public/remaining/incomplete_real_061.wav",
+    "sha256": "32c6830e3962d9b6ee5f8dd1dde7ec38d60d206721edc4d4ca49e1ce9e78ac82"
+  },
+  {
+    "id": "incomplete_real_062",
+    "speaker": "G00000646",
+    "expected": "incomplete",
+    "url": "https://huggingface.co/datasets/ASLP-lab/Easy-Turn-Testset/resolve/5812651dbab429b9a4fab293de7127bfb9a56650/testset/incomplete/real/incomplete_real_062.wav",
+    "file": "public/remaining/incomplete_real_062.wav",
+    "sha256": "3f22c31c71f6470554058f89faee22515c4261ea1a50ff0d7c8cb5376fee8fef"
+  },
+  {
+    "id": "incomplete_real_063",
+    "speaker": "G00000646",
+    "expected": "incomplete",
+    "url": "https://huggingface.co/datasets/ASLP-lab/Easy-Turn-Testset/resolve/5812651dbab429b9a4fab293de7127bfb9a56650/testset/incomplete/real/incomplete_real_063.wav",
+    "file": "public/remaining/incomplete_real_063.wav",
+    "sha256": "f7b5d2f077ad652af3ca5ebfbcc9a37e9890eb0aec57dfba87837f73dab01c1c"
+  },
+  {
+    "id": "incomplete_real_066",
+    "speaker": "G00000645",
+    "expected": "incomplete",
+    "url": "https://huggingface.co/datasets/ASLP-lab/Easy-Turn-Testset/resolve/5812651dbab429b9a4fab293de7127bfb9a56650/testset/incomplete/real/incomplete_real_066.wav",
+    "file": "public/remaining/incomplete_real_066.wav",
+    "sha256": "cd3cedda4f8d1e4e7d1ed06a2c18c322caba3ee898273a428e863ef3084e6611"
+  },
+  {
+    "id": "incomplete_real_067",
+    "speaker": "G00000645",
+    "expected": "incomplete",
+    "url": "https://huggingface.co/datasets/ASLP-lab/Easy-Turn-Testset/resolve/5812651dbab429b9a4fab293de7127bfb9a56650/testset/incomplete/real/incomplete_real_067.wav",
+    "file": "public/remaining/incomplete_real_067.wav",
+    "sha256": "bb468a2bbc8d29d2439054bafbf4c0b8291f49e49a634ef60eb9e1e004f6f49c"
+  },
+  {
+    "id": "incomplete_real_068",
+    "speaker": "G00000645",
+    "expected": "incomplete",
+    "url": "https://huggingface.co/datasets/ASLP-lab/Easy-Turn-Testset/resolve/5812651dbab429b9a4fab293de7127bfb9a56650/testset/incomplete/real/incomplete_real_068.wav",
+    "file": "public/remaining/incomplete_real_068.wav",
+    "sha256": "55463312f431210f4a2f6ef51ddb4116a94dae3cdd3d2ea5ec521823456836e5"
+  },
+  {
+    "id": "incomplete_real_069",
+    "speaker": "G00000614",
+    "expected": "incomplete",
+    "url": "https://huggingface.co/datasets/ASLP-lab/Easy-Turn-Testset/resolve/5812651dbab429b9a4fab293de7127bfb9a56650/testset/incomplete/real/incomplete_real_069.wav",
+    "file": "public/remaining/incomplete_real_069.wav",
+    "sha256": "00bdcac1264dac247c6bb4988e07588130726e04208f02a93b9f836f4bff075f"
+  },
+  {
+    "id": "incomplete_real_072",
+    "speaker": "G00000613",
+    "expected": "incomplete",
+    "url": "https://huggingface.co/datasets/ASLP-lab/Easy-Turn-Testset/resolve/5812651dbab429b9a4fab293de7127bfb9a56650/testset/incomplete/real/incomplete_real_072.wav",
+    "file": "public/remaining/incomplete_real_072.wav",
+    "sha256": "126ee442a837a20e6014b148774e4ed41bdde08a876c838692f66be80343993b"
+  },
+  {
+    "id": "incomplete_real_073",
+    "speaker": "G00000614",
+    "expected": "incomplete",
+    "url": "https://huggingface.co/datasets/ASLP-lab/Easy-Turn-Testset/resolve/5812651dbab429b9a4fab293de7127bfb9a56650/testset/incomplete/real/incomplete_real_073.wav",
+    "file": "public/remaining/incomplete_real_073.wav",
+    "sha256": "04452e267aafa66f4713a860fda29d7a7267a04f64b5ea1ee26281a24a08873e"
+  },
+  {
+    "id": "incomplete_real_074",
+    "speaker": "G00000614",
+    "expected": "incomplete",
+    "url": "https://huggingface.co/datasets/ASLP-lab/Easy-Turn-Testset/resolve/5812651dbab429b9a4fab293de7127bfb9a56650/testset/incomplete/real/incomplete_real_074.wav",
+    "file": "public/remaining/incomplete_real_074.wav",
+    "sha256": "bc5c19c48473ce326ef7f0b2f6fa9d099e31a38a7fe1e9fb9be3527253f2f576"
+  },
+  {
+    "id": "incomplete_real_075",
+    "speaker": "G00000614",
+    "expected": "incomplete",
+    "url": "https://huggingface.co/datasets/ASLP-lab/Easy-Turn-Testset/resolve/5812651dbab429b9a4fab293de7127bfb9a56650/testset/incomplete/real/incomplete_real_075.wav",
+    "file": "public/remaining/incomplete_real_075.wav",
+    "sha256": "02880b0a07ac9423bb5a62c010ff4f01d0360718cf21a8bb23e7064c4cc9963b"
+  },
+  {
+    "id": "incomplete_real_076",
+    "speaker": "G00000613",
+    "expected": "incomplete",
+    "url": "https://huggingface.co/datasets/ASLP-lab/Easy-Turn-Testset/resolve/5812651dbab429b9a4fab293de7127bfb9a56650/testset/incomplete/real/incomplete_real_076.wav",
+    "file": "public/remaining/incomplete_real_076.wav",
+    "sha256": "b91eddcad3e4c825d3fa48bd54556e546031a0be6aaf6bd2a34f35b10ed004d8"
+  },
+  {
+    "id": "incomplete_real_077",
+    "speaker": "G00000613",
+    "expected": "incomplete",
+    "url": "https://huggingface.co/datasets/ASLP-lab/Easy-Turn-Testset/resolve/5812651dbab429b9a4fab293de7127bfb9a56650/testset/incomplete/real/incomplete_real_077.wav",
+    "file": "public/remaining/incomplete_real_077.wav",
+    "sha256": "8054fee8a0193c65f050f8f96c1a22b2ba125815631f135b7df541b4aea604b4"
+  },
+  {
+    "id": "incomplete_real_078",
+    "speaker": "G00000613",
+    "expected": "incomplete",
+    "url": "https://huggingface.co/datasets/ASLP-lab/Easy-Turn-Testset/resolve/5812651dbab429b9a4fab293de7127bfb9a56650/testset/incomplete/real/incomplete_real_078.wav",
+    "file": "public/remaining/incomplete_real_078.wav",
+    "sha256": "26bcb17e201cfe46c24bccc4c72658ee26b45ef9579169a69e50c4b0024b14c8"
+  },
+  {
+    "id": "incomplete_real_079",
+    "speaker": "G00000613",
+    "expected": "incomplete",
+    "url": "https://huggingface.co/datasets/ASLP-lab/Easy-Turn-Testset/resolve/5812651dbab429b9a4fab293de7127bfb9a56650/testset/incomplete/real/incomplete_real_079.wav",
+    "file": "public/remaining/incomplete_real_079.wav",
+    "sha256": "100bd44d7d256d221b80567854d125482193e18f5292a94eacb8a4a0b58b2e91"
+  },
+  {
+    "id": "incomplete_real_082",
+    "speaker": "G00000175",
+    "expected": "incomplete",
+    "url": "https://huggingface.co/datasets/ASLP-lab/Easy-Turn-Testset/resolve/5812651dbab429b9a4fab293de7127bfb9a56650/testset/incomplete/real/incomplete_real_082.wav",
+    "file": "public/remaining/incomplete_real_082.wav",
+    "sha256": "637663369b17bc7a26e38f9a29c3f0a02b809a3e7326b948c06e75df5d9b1468"
+  },
+  {
+    "id": "incomplete_real_083",
+    "speaker": "G00000174",
+    "expected": "incomplete",
+    "url": "https://huggingface.co/datasets/ASLP-lab/Easy-Turn-Testset/resolve/5812651dbab429b9a4fab293de7127bfb9a56650/testset/incomplete/real/incomplete_real_083.wav",
+    "file": "public/remaining/incomplete_real_083.wav",
+    "sha256": "285c4347a2829635a35fea805d9c8cb217939dd75bc30d5c0351f7589571723f"
+  },
+  {
+    "id": "incomplete_real_086",
+    "speaker": "G00000531",
+    "expected": "incomplete",
+    "url": "https://huggingface.co/datasets/ASLP-lab/Easy-Turn-Testset/resolve/5812651dbab429b9a4fab293de7127bfb9a56650/testset/incomplete/real/incomplete_real_086.wav",
+    "file": "public/remaining/incomplete_real_086.wav",
+    "sha256": "6a1295bdfdf159a4e650bb188756464ae5db21e9596f81a27b9d573d2c97b6af"
+  },
+  {
+    "id": "incomplete_real_088",
+    "speaker": "G00000084",
+    "expected": "incomplete",
+    "url": "https://huggingface.co/datasets/ASLP-lab/Easy-Turn-Testset/resolve/5812651dbab429b9a4fab293de7127bfb9a56650/testset/incomplete/real/incomplete_real_088.wav",
+    "file": "public/remaining/incomplete_real_088.wav",
+    "sha256": "c604edee807400b825392d468a38614d6e3aff0e6cc732353f3a59df2bd5071a"
+  },
+  {
+    "id": "incomplete_real_089",
+    "speaker": "G00000085",
+    "expected": "incomplete",
+    "url": "https://huggingface.co/datasets/ASLP-lab/Easy-Turn-Testset/resolve/5812651dbab429b9a4fab293de7127bfb9a56650/testset/incomplete/real/incomplete_real_089.wav",
+    "file": "public/remaining/incomplete_real_089.wav",
+    "sha256": "2641f0562a1333b18b57b5885df0d546f4442abec3acd8e57c7fdb19ef0a7bc3"
+  },
+  {
+    "id": "incomplete_real_090",
+    "speaker": "G00000685",
+    "expected": "incomplete",
+    "url": "https://huggingface.co/datasets/ASLP-lab/Easy-Turn-Testset/resolve/5812651dbab429b9a4fab293de7127bfb9a56650/testset/incomplete/real/incomplete_real_090.wav",
+    "file": "public/remaining/incomplete_real_090.wav",
+    "sha256": "3ad926e5c919d820e0d11a42fac58b8c23509e592c8c98377755ee99fbcd8da1"
+  },
+  {
+    "id": "incomplete_real_091",
+    "speaker": "G00000685",
+    "expected": "incomplete",
+    "url": "https://huggingface.co/datasets/ASLP-lab/Easy-Turn-Testset/resolve/5812651dbab429b9a4fab293de7127bfb9a56650/testset/incomplete/real/incomplete_real_091.wav",
+    "file": "public/remaining/incomplete_real_091.wav",
+    "sha256": "ed5573ac74575cd0d723a3afaaf2d1f0b54ef47086734e308541e1db7d5ff5ce"
+  },
+  {
+    "id": "incomplete_real_092",
+    "speaker": "G00000507",
+    "expected": "incomplete",
+    "url": "https://huggingface.co/datasets/ASLP-lab/Easy-Turn-Testset/resolve/5812651dbab429b9a4fab293de7127bfb9a56650/testset/incomplete/real/incomplete_real_092.wav",
+    "file": "public/remaining/incomplete_real_092.wav",
+    "sha256": "481fede5c19349407f9014e4a0461527377dbef3d6bf9ecb3131e66cffd37cd0"
+  },
+  {
+    "id": "incomplete_real_094",
+    "speaker": "G00000580",
+    "expected": "incomplete",
+    "url": "https://huggingface.co/datasets/ASLP-lab/Easy-Turn-Testset/resolve/5812651dbab429b9a4fab293de7127bfb9a56650/testset/incomplete/real/incomplete_real_094.wav",
+    "file": "public/remaining/incomplete_real_094.wav",
+    "sha256": "f14e485a9f3e069a28d1a82aea0258b7a0be27905a2d47ded4ea6db5bd40817d"
+  },
+  {
+    "id": "incomplete_real_095",
+    "speaker": "G00000580",
+    "expected": "incomplete",
+    "url": "https://huggingface.co/datasets/ASLP-lab/Easy-Turn-Testset/resolve/5812651dbab429b9a4fab293de7127bfb9a56650/testset/incomplete/real/incomplete_real_095.wav",
+    "file": "public/remaining/incomplete_real_095.wav",
+    "sha256": "4a39dd5a4a5f9da7fdc017a5d65e74c404e6f30e60a66733ec6925afd2cd6f90"
+  },
+  {
+    "id": "incomplete_real_096",
+    "speaker": "G00000553",
+    "expected": "incomplete",
+    "url": "https://huggingface.co/datasets/ASLP-lab/Easy-Turn-Testset/resolve/5812651dbab429b9a4fab293de7127bfb9a56650/testset/incomplete/real/incomplete_real_096.wav",
+    "file": "public/remaining/incomplete_real_096.wav",
+    "sha256": "665a5e5a95f42b8ee9006ae792ce43f70e3109a62352c57bf69a45fdbb1ceba0"
+  },
+  {
+    "id": "incomplete_real_097",
+    "speaker": "G00000007",
+    "expected": "incomplete",
+    "url": "https://huggingface.co/datasets/ASLP-lab/Easy-Turn-Testset/resolve/5812651dbab429b9a4fab293de7127bfb9a56650/testset/incomplete/real/incomplete_real_097.wav",
+    "file": "public/remaining/incomplete_real_097.wav",
+    "sha256": "fefd00e565c1b424bc194b2cd0d2d05c462fb1cbd5dcfa9299899c7b7e0b4bc4"
+  },
+  {
+    "id": "incomplete_real_098",
+    "speaker": "G00000395",
+    "expected": "incomplete",
+    "url": "https://huggingface.co/datasets/ASLP-lab/Easy-Turn-Testset/resolve/5812651dbab429b9a4fab293de7127bfb9a56650/testset/incomplete/real/incomplete_real_098.wav",
+    "file": "public/remaining/incomplete_real_098.wav",
+    "sha256": "1058d08817868ed0ee3b4822b64fe85c165f60ba73880ca3b51a276f83282cf9"
+  },
+  {
+    "id": "incomplete_real_099",
+    "speaker": "G00000598",
+    "expected": "incomplete",
+    "url": "https://huggingface.co/datasets/ASLP-lab/Easy-Turn-Testset/resolve/5812651dbab429b9a4fab293de7127bfb9a56650/testset/incomplete/real/incomplete_real_099.wav",
+    "file": "public/remaining/incomplete_real_099.wav",
+    "sha256": "835e51d25541f5c1769b9c35b1ee020df0005f448fbb80b33405e8aee5aef6b2"
+  },
+  {
+    "id": "incomplete_real_100",
+    "speaker": "G00000646",
+    "expected": "incomplete",
+    "url": "https://huggingface.co/datasets/ASLP-lab/Easy-Turn-Testset/resolve/5812651dbab429b9a4fab293de7127bfb9a56650/testset/incomplete/real/incomplete_real_100.wav",
+    "file": "public/remaining/incomplete_real_100.wav",
+    "sha256": "5be5c3524c8b390e69828da13ebb8ebff0b7d6e978c98e65195553d814ed792d"
+  },
+  {
+    "id": "incomplete_real_101",
+    "speaker": "<NONE>",
+    "expected": "incomplete",
+    "url": "https://huggingface.co/datasets/ASLP-lab/Easy-Turn-Testset/resolve/5812651dbab429b9a4fab293de7127bfb9a56650/testset/incomplete/real/incomplete_real_101.wav",
+    "file": "public/remaining/incomplete_real_101.wav",
+    "sha256": "0d9e672d9634e42b9643cd29dd5cf8b51723a46152822cce7ac1de739637b16a"
+  },
+  {
+    "id": "incomplete_real_102",
+    "speaker": "<NONE>",
+    "expected": "incomplete",
+    "url": "https://huggingface.co/datasets/ASLP-lab/Easy-Turn-Testset/resolve/5812651dbab429b9a4fab293de7127bfb9a56650/testset/incomplete/real/incomplete_real_102.wav",
+    "file": "public/remaining/incomplete_real_102.wav",
+    "sha256": "c60239fdb0f94df7991b625c81c6253e19fff4375c94f19b6b2f4250298b8a05"
+  },
+  {
+    "id": "incomplete_real_103",
+    "speaker": "<NONE>",
+    "expected": "incomplete",
+    "url": "https://huggingface.co/datasets/ASLP-lab/Easy-Turn-Testset/resolve/5812651dbab429b9a4fab293de7127bfb9a56650/testset/incomplete/real/incomplete_real_103.wav",
+    "file": "public/remaining/incomplete_real_103.wav",
+    "sha256": "d89757e3c9d41640ecd783cedf0ed18fdd88f9611df2e5c4b0df2a0f8b718ac0"
+  },
+  {
+    "id": "incomplete_real_104",
+    "speaker": "<NONE>",
+    "expected": "incomplete",
+    "url": "https://huggingface.co/datasets/ASLP-lab/Easy-Turn-Testset/resolve/5812651dbab429b9a4fab293de7127bfb9a56650/testset/incomplete/real/incomplete_real_104.wav",
+    "file": "public/remaining/incomplete_real_104.wav",
+    "sha256": "8b9fd0fe4d3c611e6e00a2afdacf7621a151f48ee8e6dd9e003cb4fa1eede467"
+  },
+  {
+    "id": "incomplete_real_105",
+    "speaker": "<NONE>",
+    "expected": "incomplete",
+    "url": "https://huggingface.co/datasets/ASLP-lab/Easy-Turn-Testset/resolve/5812651dbab429b9a4fab293de7127bfb9a56650/testset/incomplete/real/incomplete_real_105.wav",
+    "file": "public/remaining/incomplete_real_105.wav",
+    "sha256": "d869c64a9e1c86fbc7c6130fb7a9b87a9cd38d8287a1c4d467e0ffb806f0ed6c"
+  },
+  {
+    "id": "incomplete_real_106",
+    "speaker": "<NONE>",
+    "expected": "incomplete",
+    "url": "https://huggingface.co/datasets/ASLP-lab/Easy-Turn-Testset/resolve/5812651dbab429b9a4fab293de7127bfb9a56650/testset/incomplete/real/incomplete_real_106.wav",
+    "file": "public/remaining/incomplete_real_106.wav",
+    "sha256": "d7e31334540719a3527e5c11b24185f1811f920c420cc5cb2ecc979e9ac767bb"
+  },
+  {
+    "id": "incomplete_real_107",
+    "speaker": "<NONE>",
+    "expected": "incomplete",
+    "url": "https://huggingface.co/datasets/ASLP-lab/Easy-Turn-Testset/resolve/5812651dbab429b9a4fab293de7127bfb9a56650/testset/incomplete/real/incomplete_real_107.wav",
+    "file": "public/remaining/incomplete_real_107.wav",
+    "sha256": "9f9ca958cca9b4c3a3c6f2c7584454cb2fed18c70dd03689bfe19576c52b094e"
+  },
+  {
+    "id": "incomplete_real_109",
+    "speaker": "<NONE>",
+    "expected": "incomplete",
+    "url": "https://huggingface.co/datasets/ASLP-lab/Easy-Turn-Testset/resolve/5812651dbab429b9a4fab293de7127bfb9a56650/testset/incomplete/real/incomplete_real_109.wav",
+    "file": "public/remaining/incomplete_real_109.wav",
+    "sha256": "0f70f41a93ca686a89ce7543078437af5ff3c5acd3a4e7a7adba49e2541fa4da"
+  },
+  {
+    "id": "incomplete_real_112",
+    "speaker": "<NONE>",
+    "expected": "incomplete",
+    "url": "https://huggingface.co/datasets/ASLP-lab/Easy-Turn-Testset/resolve/5812651dbab429b9a4fab293de7127bfb9a56650/testset/incomplete/real/incomplete_real_112.wav",
+    "file": "public/remaining/incomplete_real_112.wav",
+    "sha256": "42e1c0141d6ba5227013e00dbf342d32bb190e73b617f25ed5cc2553ba6ebce0"
+  },
+  {
+    "id": "incomplete_real_116",
+    "speaker": "<NONE>",
+    "expected": "incomplete",
+    "url": "https://huggingface.co/datasets/ASLP-lab/Easy-Turn-Testset/resolve/5812651dbab429b9a4fab293de7127bfb9a56650/testset/incomplete/real/incomplete_real_116.wav",
+    "file": "public/remaining/incomplete_real_116.wav",
+    "sha256": "868d655c07e2a18ee4c4cd08b30c773a855eb56db51fc33848da0d2ef38fd943"
+  },
+  {
+    "id": "incomplete_real_118",
+    "speaker": "<NONE>",
+    "expected": "incomplete",
+    "url": "https://huggingface.co/datasets/ASLP-lab/Easy-Turn-Testset/resolve/5812651dbab429b9a4fab293de7127bfb9a56650/testset/incomplete/real/incomplete_real_118.wav",
+    "file": "public/remaining/incomplete_real_118.wav",
+    "sha256": "f00968461580808315f1026a7153cf018c09cb03b24bfca8c8005e4e2de03e8f"
+  },
+  {
+    "id": "incomplete_real_120",
+    "speaker": "<NONE>",
+    "expected": "incomplete",
+    "url": "https://huggingface.co/datasets/ASLP-lab/Easy-Turn-Testset/resolve/5812651dbab429b9a4fab293de7127bfb9a56650/testset/incomplete/real/incomplete_real_120.wav",
+    "file": "public/remaining/incomplete_real_120.wav",
+    "sha256": "a22cf75fa8bf7ab602047176812b6cf0bdd9031a3ecb57e125a505264f0c6975"
+  },
+  {
+    "id": "incomplete_real_121",
+    "speaker": "<NONE>",
+    "expected": "incomplete",
+    "url": "https://huggingface.co/datasets/ASLP-lab/Easy-Turn-Testset/resolve/5812651dbab429b9a4fab293de7127bfb9a56650/testset/incomplete/real/incomplete_real_121.wav",
+    "file": "public/remaining/incomplete_real_121.wav",
+    "sha256": "23dd34d9606cc7c93ee5454873615e6ac6341243415e2fae70f2f2db42fb2a53"
+  },
+  {
+    "id": "incomplete_real_122",
+    "speaker": "<NONE>",
+    "expected": "incomplete",
+    "url": "https://huggingface.co/datasets/ASLP-lab/Easy-Turn-Testset/resolve/5812651dbab429b9a4fab293de7127bfb9a56650/testset/incomplete/real/incomplete_real_122.wav",
+    "file": "public/remaining/incomplete_real_122.wav",
+    "sha256": "9c1bc7a408380082f7503df4524d890429a828771e71aa17011594e8e6d735c5"
+  },
+  {
+    "id": "incomplete_real_123",
+    "speaker": "<NONE>",
+    "expected": "incomplete",
+    "url": "https://huggingface.co/datasets/ASLP-lab/Easy-Turn-Testset/resolve/5812651dbab429b9a4fab293de7127bfb9a56650/testset/incomplete/real/incomplete_real_123.wav",
+    "file": "public/remaining/incomplete_real_123.wav",
+    "sha256": "a39b3c096f82aa63ac49937c69c70353d41b7b44f05103e6d2a9dad582a59235"
+  },
+  {
+    "id": "incomplete_real_124",
+    "speaker": "<NONE>",
+    "expected": "incomplete",
+    "url": "https://huggingface.co/datasets/ASLP-lab/Easy-Turn-Testset/resolve/5812651dbab429b9a4fab293de7127bfb9a56650/testset/incomplete/real/incomplete_real_124.wav",
+    "file": "public/remaining/incomplete_real_124.wav",
+    "sha256": "dfbb6d4d2e5107ffdaf0316729f28263141f366584389f13192790b28742d70e"
+  },
+  {
+    "id": "incomplete_real_126",
+    "speaker": "<NONE>",
+    "expected": "incomplete",
+    "url": "https://huggingface.co/datasets/ASLP-lab/Easy-Turn-Testset/resolve/5812651dbab429b9a4fab293de7127bfb9a56650/testset/incomplete/real/incomplete_real_126.wav",
+    "file": "public/remaining/incomplete_real_126.wav",
+    "sha256": "3c5fb24d1acd200aaf5c807945866ddb753126bd37da86e89fb5570bfe32a39f"
+  },
+  {
+    "id": "incomplete_real_127",
+    "speaker": "<NONE>",
+    "expected": "incomplete",
+    "url": "https://huggingface.co/datasets/ASLP-lab/Easy-Turn-Testset/resolve/5812651dbab429b9a4fab293de7127bfb9a56650/testset/incomplete/real/incomplete_real_127.wav",
+    "file": "public/remaining/incomplete_real_127.wav",
+    "sha256": "e8a2701465568906eca73f8faf10c32a00861e3020d348f12792ad0efab2a970"
+  },
+  {
+    "id": "incomplete_real_130",
+    "speaker": "<NONE>",
+    "expected": "incomplete",
+    "url": "https://huggingface.co/datasets/ASLP-lab/Easy-Turn-Testset/resolve/5812651dbab429b9a4fab293de7127bfb9a56650/testset/incomplete/real/incomplete_real_130.wav",
+    "file": "public/remaining/incomplete_real_130.wav",
+    "sha256": "e2fb66ea68e1e92d1f7493f212a011e572c0c246cb48641d0984d453fe2b0720"
+  },
+  {
+    "id": "incomplete_real_131",
+    "speaker": "<NONE>",
+    "expected": "incomplete",
+    "url": "https://huggingface.co/datasets/ASLP-lab/Easy-Turn-Testset/resolve/5812651dbab429b9a4fab293de7127bfb9a56650/testset/incomplete/real/incomplete_real_131.wav",
+    "file": "public/remaining/incomplete_real_131.wav",
+    "sha256": "1cfedfa10bd4cab758ca94cc56c0206925019cc3986f479055210b8cdbe362e9"
+  },
+  {
+    "id": "incomplete_real_133",
+    "speaker": "<NONE>",
+    "expected": "incomplete",
+    "url": "https://huggingface.co/datasets/ASLP-lab/Easy-Turn-Testset/resolve/5812651dbab429b9a4fab293de7127bfb9a56650/testset/incomplete/real/incomplete_real_133.wav",
+    "file": "public/remaining/incomplete_real_133.wav",
+    "sha256": "1e77d72ee6e64e2b1a814ead0a0cb5ac2cc455cbeb8029808b8c8b1aa4d9f160"
+  },
+  {
+    "id": "incomplete_real_134",
+    "speaker": "<NONE>",
+    "expected": "incomplete",
+    "url": "https://huggingface.co/datasets/ASLP-lab/Easy-Turn-Testset/resolve/5812651dbab429b9a4fab293de7127bfb9a56650/testset/incomplete/real/incomplete_real_134.wav",
+    "file": "public/remaining/incomplete_real_134.wav",
+    "sha256": "6eff8f7c4bcdb6f38725dd7dbec2b6138f74196769ad25661213e0f350af15e8"
+  },
+  {
+    "id": "incomplete_real_135",
+    "speaker": "<NONE>",
+    "expected": "incomplete",
+    "url": "https://huggingface.co/datasets/ASLP-lab/Easy-Turn-Testset/resolve/5812651dbab429b9a4fab293de7127bfb9a56650/testset/incomplete/real/incomplete_real_135.wav",
+    "file": "public/remaining/incomplete_real_135.wav",
+    "sha256": "4ab0536a5ebefc82cb6ad5fec4d4b0300366fcb118a94ae2defff6a2612d5f6e"
+  },
+  {
+    "id": "incomplete_real_136",
+    "speaker": "<NONE>",
+    "expected": "incomplete",
+    "url": "https://huggingface.co/datasets/ASLP-lab/Easy-Turn-Testset/resolve/5812651dbab429b9a4fab293de7127bfb9a56650/testset/incomplete/real/incomplete_real_136.wav",
+    "file": "public/remaining/incomplete_real_136.wav",
+    "sha256": "4a4262fff953fe2a5ae74451f1f1cb633d6cef7ed7309f4650af3dff5c5541d1"
+  },
+  {
+    "id": "incomplete_real_137",
+    "speaker": "<NONE>",
+    "expected": "incomplete",
+    "url": "https://huggingface.co/datasets/ASLP-lab/Easy-Turn-Testset/resolve/5812651dbab429b9a4fab293de7127bfb9a56650/testset/incomplete/real/incomplete_real_137.wav",
+    "file": "public/remaining/incomplete_real_137.wav",
+    "sha256": "00f68f17a5348736a48b6bf6f990907e5d3988fc51d481e4debe050e2899183e"
+  },
+  {
+    "id": "incomplete_real_138",
+    "speaker": "<NONE>",
+    "expected": "incomplete",
+    "url": "https://huggingface.co/datasets/ASLP-lab/Easy-Turn-Testset/resolve/5812651dbab429b9a4fab293de7127bfb9a56650/testset/incomplete/real/incomplete_real_138.wav",
+    "file": "public/remaining/incomplete_real_138.wav",
+    "sha256": "2f24f205982e8a808f82378e6b5b5512f0399dd962322dc44353be874d008eb5"
+  },
+  {
+    "id": "incomplete_real_139",
+    "speaker": "<NONE>",
+    "expected": "incomplete",
+    "url": "https://huggingface.co/datasets/ASLP-lab/Easy-Turn-Testset/resolve/5812651dbab429b9a4fab293de7127bfb9a56650/testset/incomplete/real/incomplete_real_139.wav",
+    "file": "public/remaining/incomplete_real_139.wav",
+    "sha256": "540d72f452edec2db964450c5734d7c9aa7df9ecb11518808642e91046c9a8e3"
+  },
+  {
+    "id": "incomplete_real_140",
+    "speaker": "<NONE>",
+    "expected": "incomplete",
+    "url": "https://huggingface.co/datasets/ASLP-lab/Easy-Turn-Testset/resolve/5812651dbab429b9a4fab293de7127bfb9a56650/testset/incomplete/real/incomplete_real_140.wav",
+    "file": "public/remaining/incomplete_real_140.wav",
+    "sha256": "a0c31e46531a2c52dd1dda488523e3071a9760dc48944c80317aa081a92b049e"
+  },
+  {
+    "id": "incomplete_real_141",
+    "speaker": "<NONE>",
+    "expected": "incomplete",
+    "url": "https://huggingface.co/datasets/ASLP-lab/Easy-Turn-Testset/resolve/5812651dbab429b9a4fab293de7127bfb9a56650/testset/incomplete/real/incomplete_real_141.wav",
+    "file": "public/remaining/incomplete_real_141.wav",
+    "sha256": "f1b8974a24904ef0b4cec95a2c58c88ced7e58481e4f36d1ed3ea10eeafde300"
+  },
+  {
+    "id": "incomplete_real_143",
+    "speaker": "<NONE>",
+    "expected": "incomplete",
+    "url": "https://huggingface.co/datasets/ASLP-lab/Easy-Turn-Testset/resolve/5812651dbab429b9a4fab293de7127bfb9a56650/testset/incomplete/real/incomplete_real_143.wav",
+    "file": "public/remaining/incomplete_real_143.wav",
+    "sha256": "030f6e476f37b5d252cf3019cdc7310f14d9dc49fdb878d4240da68caa958baf"
+  },
+  {
+    "id": "incomplete_real_145",
+    "speaker": "<NONE>",
+    "expected": "incomplete",
+    "url": "https://huggingface.co/datasets/ASLP-lab/Easy-Turn-Testset/resolve/5812651dbab429b9a4fab293de7127bfb9a56650/testset/incomplete/real/incomplete_real_145.wav",
+    "file": "public/remaining/incomplete_real_145.wav",
+    "sha256": "c5cbd0736c305fd8b636b6c689354459cea5cd8df9c6e0427fc34af95dd898f3"
+  },
+  {
+    "id": "incomplete_real_146",
+    "speaker": "<NONE>",
+    "expected": "incomplete",
+    "url": "https://huggingface.co/datasets/ASLP-lab/Easy-Turn-Testset/resolve/5812651dbab429b9a4fab293de7127bfb9a56650/testset/incomplete/real/incomplete_real_146.wav",
+    "file": "public/remaining/incomplete_real_146.wav",
+    "sha256": "b3562e74fce24ba775ceaa950f8e497e8ca287968631e65bbb26f54daf3690a2"
+  },
+  {
+    "id": "incomplete_real_147",
+    "speaker": "<NONE>",
+    "expected": "incomplete",
+    "url": "https://huggingface.co/datasets/ASLP-lab/Easy-Turn-Testset/resolve/5812651dbab429b9a4fab293de7127bfb9a56650/testset/incomplete/real/incomplete_real_147.wav",
+    "file": "public/remaining/incomplete_real_147.wav",
+    "sha256": "45dec5e6e5c4cc9ce22ccf0ddeadae0a234f980fbc8610b12cc8b0f11296f29e"
+  },
+  {
+    "id": "incomplete_real_148",
+    "speaker": "<NONE>",
+    "expected": "incomplete",
+    "url": "https://huggingface.co/datasets/ASLP-lab/Easy-Turn-Testset/resolve/5812651dbab429b9a4fab293de7127bfb9a56650/testset/incomplete/real/incomplete_real_148.wav",
+    "file": "public/remaining/incomplete_real_148.wav",
+    "sha256": "9828dc07472152be74dd83eefb287adf1ba4e0cc0b8097745e9f4c6286a843b5"
+  },
+  {
+    "id": "incomplete_real_149",
+    "speaker": "<NONE>",
+    "expected": "incomplete",
+    "url": "https://huggingface.co/datasets/ASLP-lab/Easy-Turn-Testset/resolve/5812651dbab429b9a4fab293de7127bfb9a56650/testset/incomplete/real/incomplete_real_149.wav",
+    "file": "public/remaining/incomplete_real_149.wav",
+    "sha256": "23226357bfb9d78e67e8e2ba3b144eb69fb5033ce1da2cdc085d8e9d7d402226"
+  },
+  {
+    "id": "incomplete_real_150",
+    "speaker": "<NONE>",
+    "expected": "incomplete",
+    "url": "https://huggingface.co/datasets/ASLP-lab/Easy-Turn-Testset/resolve/5812651dbab429b9a4fab293de7127bfb9a56650/testset/incomplete/real/incomplete_real_150.wav",
+    "file": "public/remaining/incomplete_real_150.wav",
+    "sha256": "d05c6d3d5a44624eedfdaf99531d2647577362f1f004122ed323364704bcb14b"
+  }
+]

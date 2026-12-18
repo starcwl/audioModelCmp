@@ -8,7 +8,7 @@ DATA='https://huggingface.co/datasets/ASLP-lab/Easy-Turn-Testset/resolve/'
 API='https://huggingface.co/api/datasets/ASLP-lab/Easy-Turn-Testset'
 p=Path('public')
 rev='5812651dbab429b9a4fab293de7127bfb9a56650'
-def select():
+def select(per_label=48):
     rng=random.Random(21752)
     meta=[]
     for k,f in [('complete','complete_test.list'),('incomplete','incomplete_real_test.list')]:
@@ -16,7 +16,7 @@ def select():
         r=requests.get(u,timeout=25);r.raise_for_status()
         dat=[json.loads(line) for line in r.text.splitlines() if line.strip()]
         dat=sorted((m for m in dat if m['lang']=='<CN>' and m['key'].startswith(k+'_real_')),key=lambda m:m['key'])
-        for m in rng.sample(dat,48):
+        for m in dat if per_label is None else rng.sample(dat,per_label):
             meta.append(dict(id=m['key'], speaker=m['speaker'], expected=k, url=f"{DATA}{rev}/testset/{m['wav'][2:]}",file=f"public/{m['key']}.wav"))
     return meta
 def materialize(m):

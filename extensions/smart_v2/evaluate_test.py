@@ -4,10 +4,22 @@ import unittest
 import numpy as np
 from transformers import Wav2Vec2FeatureExtractor
 
-from extensions.smart_v2.evaluate import predict_row, preprocess
+from extensions.smart_v2.evaluate import predict_row, preprocess, validate_remaining
 
 
 class EvaluateTest(unittest.TestCase):
+    def test_remaining_rejects_overlap_duplicate_and_imbalance(self):
+        samples = [dict(id=f"{label}-{index}", expected=label)
+                   for label in ("complete", "incomplete") for index in range(102)]
+        baseline = [dict(id="baseline", expected="complete")]
+        validate_remaining(samples, baseline)
+        for invalid in ([baseline[0], *samples[1:]],
+                        [samples[1], *samples[1:]],
+                        [dict(samples[0], expected="incomplete"), *samples[1:]],
+                        samples[:-1]):
+            with self.assertRaises(ValueError):
+                validate_remaining(invalid, baseline)
+
     def test_v2_right_padding_mask_and_normalization(self):
         extractor = Wav2Vec2FeatureExtractor(do_normalize=True, padding_side="right")
         audio = np.linspace(-0.2, 0.2, 16000, dtype=np.float32)
